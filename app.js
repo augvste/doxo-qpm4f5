@@ -2394,7 +2394,7 @@ function connecteDp() {
 }
 /* une seule feuille pour se connecter, créer un compte (vue « creer ») et attendre l'e-mail de confirmation (vue « mail ») */
 function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
-  let jetonC = '', c = null;
+  let jetonC = '', c = null, caseVue = false;
   const creer = vue === 'creer', mail = vue === 'mail';
   const deuxCases = `<label class="cpt-case"><input type="checkbox" id="dpc-lu"><span>J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la <a href="https://doxologie.fr/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
     <label class="cpt-case"><input type="checkbox" id="dpc-acc"><span>J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.</span></label>`;
@@ -2409,9 +2409,9 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
     <div class="dp-corr" id="dp-corr" role="alert" hidden></div>
     <button class="dp-envoi${creer ? '' : ' dp-second'}" id="dpc-ok">${mail ? 'Renvoyer l’e-mail' : creer ? 'Créer mon compte' : 'Se connecter'}</button>
     ${creer ? '<button class="dp-envoi dp-second" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>' : ''}
-    <button class="dp-lien" id="dpc-autre">${mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
+    <button class="${vue === 'connexion' ? 'dp-envoi dp-second' : 'dp-lien'}" id="dpc-autre">${mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
     ${creer || mail ? '' : '<a class="dp-lien dp-lien2" href="https://doxologie.fr/fr/compte/mot-de-passe-oublie" target="_blank" rel="noopener">Mot de passe oublié ?</a>'}</div>`, f => {
-    c = IN.captcha($('#dpc-c', f), j => { jetonC = j; });
+    c = IN.captcha($('#dpc-c', f), j => { jetonC = j; }, v => { caseVue = v; });
     const val = s => ($(s, f)?.value || '').trim(), ok = $('#dpc-ok', f), z = $('#dp-corr', f);
     const faute = t => { z.textContent = t; z.hidden = !t; if (t) voirCorr(z); };
     const accepte = () => $('#dpc-lu', f).checked && $('#dpc-acc', f).checked;
@@ -2425,8 +2425,12 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
       if (!mail && (!/^\S+@\S+\.\S+$/.test(e) || !m)) return faute('Indiquez votre e-mail et votre mot de passe.');
       if (creer && (m.length < 8 || !/[a-z]/i.test(m) || !/\d/.test(m))) return faute(ERREURS_DP.weak_password);
       if (creer && !accepte()) return faute('Cochez les deux cases pour créer un compte.');
-      if (IN.avecCaptcha && !jetonC) return faute('Attendez la fin de la vérification, juste au-dessus.');
       faute(''); ok.disabled = true;
+      if (IN.avecCaptcha && !jetonC) {   /* vérification anti-robot, cachée : on l'attend sans rien demander, sauf si Cloudflare montre sa case */
+        for (let i = 0; i < 60 && !jetonC && !caseVue && f.contains(ok); i++) await new Promise(r => setTimeout(r, 250));
+        if (!f.contains(ok)) return;
+        if (!jetonC) { ok.disabled = false; if (!caseVue) c.refaire(); return faute(caseVue ? 'Cochez la case de vérification, juste au-dessus.' : 'La vérification a échoué. Réessayez.'); }
+      }
       try {
         if (mail) { await IN.renvoyerMail(e, jetonC || undefined); ok.disabled = false; c.refaire(); return dire('E-mail renvoyé'); }
         if (creer) { if (!await IN.inscription(p, e, m, jetonC || undefined)) return feuilleConnexionDp(suite, 'mail', { email: e }); }

@@ -5907,7 +5907,7 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .dp-corr{display:grid;gap:3px;margin:6px 0 2px;padding:13px 16px;border-radius:18px;font-size:15px;line-height:1.4;background:#fbe9e7;color:#7a1c14}
 .dp-corr[hidden]{display:none}
 :root:is([data-dx="sombre"],[data-dx="profond"]) .dp-corr{background:#43201c;color:#ffd0c9}
-.dp-captcha:not(:empty){margin-top:10px}
+.dp-captcha.dp-case{margin-top:10px}
 .dp-form .cpt-case{display:flex;gap:12px;align-items:flex-start;margin:9px 4px 0;font-size:14.5px;font-weight:400;line-height:1.4;color:var(--titre)}
 .dp-form .cpt-case input{flex:none;width:24px;height:24px;margin:0;padding:0;border-radius:7px;-webkit-appearance:auto;appearance:auto;accent-color:#141414}
 :root:is([data-dx="sombre"],[data-dx="profond"]) .dp-form .cpt-case input{accent-color:#fff;color-scheme:dark}

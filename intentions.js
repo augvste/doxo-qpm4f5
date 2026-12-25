@@ -61,15 +61,20 @@ async function fonction(corps) {
   catch (e) { if (e.status === 401) oublier(); if (e.code === 'accord') accord = false; throw e; }
 }
 
-/* captcha de Cloudflare : chargé seulement quand on se connecte par e-mail */
+/* captcha de Cloudflare : chargé seulement quand on se connecte par e-mail. Il reste caché (« interaction-only ») :
+   la case n'apparaît que si Cloudflare a un doute, et surCase(true) prévient alors la page. */
 let chargement = null;
-function captcha(boite, surJeton) {
+function captcha(boite, surJeton, surCase = () => {}) {
   if (!REGLAGES.captcha) return { refaire() {} };
   let id = null;
-  chargement = chargement || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ok; s.onerror = () => { chargement = null; ko(); }; document.head.appendChild(s); });
-  chargement.then(() => { if (boite.isConnected) id = window.turnstile.render(boite, { sitekey: REGLAGES.captcha, theme: /sombre|profond/.test(document.documentElement.dataset.dx || '') ? 'dark' : 'light',
-    callback: surJeton, 'expired-callback': () => surJeton(''), 'error-callback': () => surJeton('') }); }).catch(() => surJeton(''));
-  return { refaire() { surJeton(''); if (id != null) window.turnstile.reset(id); } };
+  const voir = oui => { boite.classList.toggle('dp-case', oui); surCase(oui); };
+  const lancer = () => {
+    chargement = chargement || new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ok; s.onerror = () => { chargement = null; ko(); }; document.head.appendChild(s); });
+    chargement.then(() => { if (id == null && boite.isConnected) id = window.turnstile.render(boite, { sitekey: REGLAGES.captcha, appearance: 'interaction-only', theme: /sombre|profond/.test(document.documentElement.dataset.dx || '') ? 'dark' : 'light',
+      callback: j => { voir(false); surJeton(j); }, 'expired-callback': () => surJeton(''), 'error-callback': () => surJeton(''), 'before-interactive-callback': () => voir(true) }); }).catch(() => surJeton(''));
+  };
+  lancer();
+  return { refaire() { surJeton(''); if (id != null) window.turnstile.reset(id); else lancer(); } };
 }
 
 const b64 = o => btoa(String.fromCharCode(...new Uint8Array(o))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
