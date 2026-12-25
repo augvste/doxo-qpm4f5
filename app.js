@@ -2320,7 +2320,7 @@ const majDemandes = () => { const z = $('#dp-liste'); if (z) z.innerHTML = htmlD
 /* « petit » : le même héros en tête de la page des intentions, image et verset exactement au même endroit, sans la phrase ni le bouton */
 /* buissons découpés dans la même illustration, posés devant : fermés sur la page Prières, ils s'écartent en ouvrant les intentions
    (g et d : à gauche et à droite ; 1 : derrière, 2 : devant ; les plans de derrière sont l'autre buisson, retourné) */
-const BUISSONS = [['d1', 'g'], ['g1', 'd'], ['d2', 'd'], ['g2', 'g']].map(([c, i]) => `<img class="iph-bu bu-${c}" src="v/priez-buisson-${i}.webp" alt="">`).join('');
+const BUISSONS = [['d1', 'g'], ['g1', 'd'], ['d2', 'd'], ['g2', 'g']].map(([c, i]) => `<img class="iph-bu bu-${c}" src="v/priez-buisson-${i}.webp?2" alt="">`).join('');
 function herosIntentions(petit) {
   return `<section class="iph${petit ? ' iph-petit' : ''}"><div class="iph-c"><img class="iph-i" src="v/priez-foret.webp" alt="">
     ${BUISSONS}
@@ -5045,6 +5045,64 @@ function continuerHeros(s, nv, retourArr) {
   p.classList.add('part'); p.animate([{ transform: 'none' }, { transform: `translateY(${H - a + 90}px)` }], { duration: D, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).onfinish = fini;
   if (plus && !retourArr) plus.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 340, fill: 'backwards' });
 }
+/* Retour au doigt depuis « Priez les uns pour les autres » : même animation que la flèche, mais elle suit le doigt posé au bord gauche.
+   Le panneau descend, les buissons se referment, la phrase et le bouton reviennent ; relâché trop tôt, tout revient en place.
+   La page des prières est dessinée dessous pendant le geste ; on n'y va vraiment qu'à la fin, sans que rien ne bouge.
+   Le geste du système est retenu (sinon il ferait glisser une image de la page) : un simple toucher au bord reste un toucher. */
+(() => {
+  const BORD = 30, D = 640; let g = null, occupe = false;
+  const possible = t => route.nom === 'priez' && !occupe && t.clientX - app.getBoundingClientRect().left < BORD && !$('#fe, #tuto, .voile-modal') && $('.iph', defile)
+    && ((etat.noeuds[etat.n] || {}).parent || { hash: 'prieres' }).hash === 'prieres' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function preparer() {
+    const s = defile.firstElementChild, hs = $('.iph', s), p = $('.dp-panneau', s), pg = $('.dp-page', s), plus = $('#surcouche .dp-plus'), H = defile.clientHeight, y = defile.scrollTop;
+    const d = document.createElement('div'), nv = document.createElement('div'); d.className = 'page-sortie'; nv.className = 'page'; nv.innerHTML = PAGES.prieres.rendre(); $$('[data-fixe],[data-fond]', nv).forEach(x => x.remove());
+    d.appendChild(nv); defile.before(d); chargementImages(d);
+    const hn = $('.iph', nv), a = hs.offsetHeight, b = hn.offsetHeight, an = [], anime = (x, k, o) => { const n = x.animate(k, { duration: D, easing: 'linear', fill: 'both', ...o }); n.pause(); an.push(n); };
+    const bu = $$('.iph-bu', hn), pose = () => bu.map(x => getComputedStyle(x).transform);
+    hn.classList.add('bu-ouvert'); const ouvert = pose(); hn.classList.remove('bu-ouvert'); hn.classList.add('bu-ferme'); const ferme = pose();
+    bu.forEach((x, i) => anime(x, [{ transform: ouvert[i] }, { transform: ferme[i] }]));
+    anime(hn, [{ height: a + 'px' }, { height: b + 'px' }]);
+    $$('.iph-d,.iph-b', hn).forEach(x => anime(x, [{ opacity: 0 }, { opacity: 0, offset: .25 }, { opacity: 1, offset: .8 }, { opacity: 1 }]));
+    anime(p, [{ transform: 'none' }, { transform: `translateY(${H - a + 90 + y}px)` }]);
+    if (plus) anime(plus, [{ opacity: 1 }, { opacity: 0, offset: .4 }, { opacity: 0 }]);
+    const fond = pg && pg.style.background; if (pg) pg.style.background = 'none'; hs.style.opacity = 0; p.classList.add('part');
+    return { an, poser: k => an.forEach(n => { n.currentTime = Math.min(D - .01, k * D); }), ranger() { an.forEach(n => n.cancel()); d.remove(); hs.style.opacity = ''; p.classList.remove('part'); if (pg) pg.style.background = fond; }, retirer: () => d.remove() };
+  }
+  /* termine (ou annule) le mouvement depuis l'endroit où le doigt l'a laissé */
+  function finir(v, k0, but, apres) {
+    const t0 = performance.now(), T = 180 + 300 * Math.abs(but - k0), pas = t => { const u = Math.min(1, Math.max(0, (t - t0) / T)), e = 1 - Math.pow(1 - u, 3); v.poser(k0 + (but - k0) * e); if (u < 1) requestAnimationFrame(pas); else apres(); };
+    requestAnimationFrame(pas);
+  }
+  document.addEventListener('touchstart', e => {
+    const t = e.touches[0]; if (e.touches.length > 1 || !possible(t) || e.target.closest('input, textarea, select')) return;
+    if (e.cancelable) e.preventDefault();
+    g = { x: t.clientX, y: t.clientY, dernier: t.clientX, t: performance.now(), v: 0, haut: defile.scrollTop, cible: e.target, sens: '', k: 0 };
+  }, { passive: false, capture: true });
+  document.addEventListener('touchmove', e => {
+    if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (e.cancelable) e.preventDefault(); e.stopPropagation();
+    if (!g.sens) { if (Math.hypot(dx, dy) < 8) return; g.sens = dx > Math.abs(dy) ? 'h' : 'v'; if (g.sens === 'h') g.vue = preparer(); }
+    if (g.sens === 'v') { defile.scrollTop = g.haut - dy; return; } /* geste vertical parti du bord : la page défile comme ailleurs */
+    const m = performance.now(); g.v = (t.clientX - g.dernier) / Math.max(1, m - g.t); g.dernier = t.clientX; g.t = m;
+    g.k = Math.min(1, Math.max(0, dx / (defile.clientWidth * .85))); g.vue.poser(g.k);
+  }, { passive: false, capture: true });
+  const lache = annule => e => {
+    if (!g) return; const x = g; g = null; e.stopPropagation(); if (e.cancelable) e.preventDefault();
+    if (!x.sens) { if (!annule) { const c = x.cible.closest('button, a, [data-go], [data-act]'); if (c) c.click(); } return; }
+    if (x.sens === 'v') return;
+    occupe = true;
+    if (annule || !(x.k > .38 || x.v > .45 && x.k > .06)) return finir(x.vue, x.k, 0, () => { x.vue.ranger(); occupe = false; });
+    barreHaut(PAGES.prieres);
+    finir(x.vue, x.k, 1, () => {
+      /* la page des prières prend la place de son dessin : tout en haut, sans fondu */
+      const p = (etat.noeuds[etat.n] || {}).parent; if (p) p.y = 0; positions['#prieres'] = 0; etat.sansFondu = true;
+      addEventListener('hashchange', () => { x.vue.retirer(); occupe = false; }, { once: true });
+      retour();
+    });
+  };
+  document.addEventListener('touchend', lache(false), { passive: false, capture: true });
+  document.addEventListener('touchcancel', lache(true), { capture: true });
+})();
 function rendre(nouvellePage) {
   /* une page encore en train de s'effacer (retour très rapide) : retirée tout de suite, sinon la nouvelle carte se dessinerait dans l'ancienne */
   if (nouvellePage) { $$('.page-sortie, .zoom-ombre').forEach(x => x.remove()); defile.style.backgroundColor = ''; }
