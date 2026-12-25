@@ -4,7 +4,7 @@
 BIBLE.edition.matthieu = {
   source: 'doxologie',
   titre: 'Évangile selon', nom: 'saint Matthieu',
-  icone: { src: 'v/bible/matthieu-hilandar.jpg', credit: 'Icône de la Déisis, monastère de Hilandar (mont Athos), XIVᵉ siècle', droits: 'CC0, Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:The_Apostle_Matthew.jpg' },
+  icone: { src: 'v/bible/matthieu-hilandar.webp', credit: 'Icône de la Déisis, monastère de Hilandar (mont Athos), XIVᵉ siècle', droits: 'CC0, Wikimedia Commons', url: 'https://commons.wikimedia.org/wiki/File:The_Apostle_Matthew.jpg' },
   chapeau: 'L’Évangile du Messie promis, Emmanuel, « Dieu avec nous ».',
   livre: {
     titre: 'Son Évangile',

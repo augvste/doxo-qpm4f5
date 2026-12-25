@@ -82,7 +82,7 @@ const I = {
 };
 const ICONES_MENU = { aujourdhui: 'accueil', carte: 'carte', bible: 'bible', calendrier: 'calendrier', prieres: 'prieres' };
 /* menu du bas : icônes d'origine (pleines pour l'onglet actif, en contour sinon), sans doré — à garder tel quel */
-const icoMenu = (id, plein) => `v/icones/${ICONES_MENU[id]}${plein ? '' : '-contour'}.png?18`; /* Bible : livre fermé, qui s'ouvre quand on y est */
+const icoMenu = (id, plein) => `v/icones/${ICONES_MENU[id]}${plein ? '' : '-contour'}.webp?18`; /* Bible : livre fermé, qui s'ouvre quand on y est */
 const ONGLETS = [
   ['aujourdhui', 'Aujourd’hui', '<path class="rempli" d="M4 10.2 12 3.5l8 6.7V19a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path class="creux" d="M10 21v-4.4a2 2 0 014 0V21"/>'],
   ['carte', 'Explorer', '<path class="rempli" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4" stroke="var(--fond)"/>'],
@@ -107,7 +107,7 @@ const soir = () => { const d = new Date(), n = d.getHours() * 60 + d.getMinutes(
 const paraBloque = () => etat.bilingue && !etat.latinSeul;
 const calLib = () => etat.calendrier === 'julien' ? 'Calendrier julien' : 'Calendrier révisé';
 /* orne = vrai : lettrine ornée (feuillage doré) pour toutes les lettres ; vies des saints */
-const lettrine = (l, orne) => (orne && /^[A-Z]$/.test(l)) || ['C', 'I', 'N'].includes(l) ? `<img class="lettrine orne" src="v/lettrine-orne-${l}.png" alt="${l}">` : ['N', 'C', 'T', 'L', 'J'].includes(l) ? `<img class="lettrine" src="v/lettrine-${l}.svg" alt="${l}">` : `<span class="lettrine-txt">${l}</span>`;
+const lettrine = (l, orne) => (orne && /^[A-Z]$/.test(l)) || ['C', 'I', 'N'].includes(l) ? `<img class="lettrine orne" src="v/lettrine-orne-${l}.webp" alt="${l}">` : ['N', 'C', 'T', 'L', 'J'].includes(l) ? `<img class="lettrine" src="v/lettrine-${l}.svg" alt="${l}">` : `<span class="lettrine-txt">${l}</span>`;
 const SILHOUETTE = '<svg viewBox="0 0 64 80" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="32" cy="30" r="13" fill="currentColor"/><path d="M8 80c0-15 10.7-25 24-25s24 10 24 25z" fill="currentColor"/></svg>';
 const medaillon = (s) => s && s.medaillon ? `<span class="medaillon"><img src="${s.medaillon}" alt=""></span>` : `<span class="medaillon inconnu">${SILHOUETTE}</span>`;
 
@@ -761,7 +761,7 @@ function carteRadio() {
   const onde = Array.from({ length: 44 }, (_, i) => { const c = Math.sin(Math.PI * (i + .5) / 44), b = .35 + .65 * Math.abs(Math.sin(i * 2.3) * Math.cos(i * .7));
     return `<i style="--h:${(18 + 82 * c * b).toFixed(0)}%;--d:${(-(i * 173) % 1300) / 1000}s;--t:${(.9 + ((i * 37) % 9) / 10).toFixed(1)}s"></i>`; }).join('');
   return `<div class="radio${RADIO.joue ? ' joue' : ''}${RADIO.charge ? ' charge' : ''}">
-    <img class="radio-fond" src="v/radio-ange.jpg" alt="">
+    <img class="radio-fond" src="v/radio-ange.webp" alt="">
     <div class="radio-haut"><span class="radio-direct${RADIO.dem ? ' dem' : ''}"><span class="point"></span>${RADIO.dem ? 'À la demande' : 'Direct'}</span><button class="radio-choisir" data-act="radio-demande">${sv('<path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15.5v-9l4 1.5"/><circle cx="15.5" cy="16.5" r="2"/>', 16)}Choisir un chant</button></div>
     <p class="radio-titre">${esc(radioTitreFr())}</p>
     <div class="radio-bas"><span class="radio-onde" aria-hidden="true">${onde}</span>
@@ -775,7 +775,7 @@ function radioPop() {
   /* fenêtre moyenne, minimaliste : petite pochette, « Direct » + titre, choisir un chant, lecture / pause, fermer
      (classes .radio-* reprises : la mise à jour du titre et du bouton se fait toute seule) */
   p.innerHTML = `<div class="radio rm-mini${RADIO.joue ? ' joue' : ''}${RADIO.charge ? ' charge' : ''}">
-    <img class="rm-pochette-s" src="v/radio-ange.jpg" alt="">
+    <img class="rm-pochette-s" src="v/radio-ange.webp" alt="">
     <span class="rm-txt"><span class="radio-direct${RADIO.dem ? ' dem' : ''}"><span class="point"></span>${RADIO.dem ? 'À la demande' : 'Direct'}</span><span class="radio-titre">${esc(radioTitreFr())}</span></span>
     <button class="rm-b" data-act="radio-demande" aria-label="Choisir un chant">${sv('<path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15.5v-9l4 1.5"/><circle cx="15.5" cy="16.5" r="2"/>', 19)}</button>
     <button class="rm-b radio-play" data-act="radio" aria-label="${RADIO.joue ? 'Mettre en pause' : 'Écouter le direct'}">${RADIO.joue ? sv('<path d="M8.5 5v14M15.5 5v14"/>', 22) : sv('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', 22)}</button>
@@ -798,7 +798,7 @@ function radioMaj() {
   let m = $('#radio-mini');
   if (RADIO.joue && !$('#defile .radio')) {   /* (la page qui s'efface ne compte pas) */
     if (!m) { m = document.createElement('div'); m.id = 'radio-mini'; app.appendChild(m); }
-    m.className = 'radio-mini rm-' + lire('radioCoin', 'bg'); m.innerHTML = `<button class="rm-carre" data-act="radio-pop" aria-label="Radio Doxologie" aria-expanded="${!!$('#radio-pop')}"><img src="v/radio-ange.jpg" alt="">${egaliseur}</button>`;
+    m.className = 'radio-mini rm-' + lire('radioCoin', 'bg'); m.innerHTML = `<button class="rm-carre" data-act="radio-pop" aria-label="Radio Doxologie" aria-expanded="${!!$('#radio-pop')}"><img src="v/radio-ange.webp" alt="">${egaliseur}</button>`;
   } else if (m) m.remove();
 }
 /* Petit bloc radio rangé en bas : quand un panneau s'ouvre en bas (sélection d'un verset dans la Bible, fiche de la carte),
@@ -954,7 +954,7 @@ radioTitre(); setInterval(() => { if (RADIO.joue || $('.radio')) radioTitre(); }
 
 /* Bible : bibliothèque des livres et chapitres (maquettes « Lire » et « Chapitres » du canevas) */
 const LIVRES = [{"t":"Livres mosaïques","m":"Pentateuque · 5 livres","l":[["Genèse",50,"genese"],["Exode",40,"exode"],["Lévitique",27,"levitique"],["Nombres",36,"nombres"],["Deutéronome",34,"deuteronome"]],"nt":false},{"t":"Livres historiques","m":"De Josué aux Maccabées · 19 livres","l":[["Josué",24,"josue"],["Juges",21,"juges"],["Ruth",4,"ruth"],["1 Rois",31,"1regnes"],["2 Rois",24,"2regnes"],["3 Rois",22,"3regnes"],["4 Rois",25,"4regnes"],["1 Paralipomènes",29,"1paralipomenes"],["2 Paralipomènes",36,"2paralipomenes"],["1 Esdras",9,"1esdras"],["Esdras",10,"esdras"],["Néhémie",13,"nehemie"],["Esther",10,"esther"],["Judith",16,"judith"],["Tobie",14,"tobie"],["1 Maccabées",16,"1maccabees"],["2 Maccabées",15,"2maccabees"],["3 Maccabées",7,"3maccabees"],["4 Maccabées",18,"4maccabees"]],"nt":false},{"t":"Livres poétiques et sapientiaux","m":"Psautier et Sagesse · 9 livres","l":[["Psautier",151,"psautier"],["Proverbes",31,"proverbes"],["Ecclésiaste",12,"ecclesiaste"],["Cantique des cantiques",8,"cantiquedescantiques"],["Job",42,"job"],["Sagesse de Salomon",19,"sagessedesalomon"],["Sagesse de Sirac",51,"sagessedesirac"],["Psaumes de Salomon",18,"psaumesdesalomon"],["Prière de Manassé",1,"prieredemanasse"]],"nt":false},{"t":"Livres prophétiques","m":"Petits et grands prophètes · 21 livres","l":[["Osée",14,"osee"],["Amos",9,"amos"],["Michée",7,"michee"],["Joël",3,"joel"],["Abdias",1,"abdias"],["Jonas",4,"jonas"],["Nahum",3,"nahum"],["Habacuc",3,"habacuc"],["Sophonie",3,"sophonie"],["Aggée",2,"aggee"],["Zacharie",14,"zacharie"],["Malachie",4,"malachie"],["Isaïe",66,"isaie"],["Jérémie",52,"jeremie"],["Baruch",5,"baruch"],["Lamentations",5,"lamentations"],["Lettre de Jérémie",1,"lettredejeremie"],["Ézéchiel",48,"ezechiel"],["Suzanne",1,"suzanne"],["Daniel",12,"daniel"],["Bel et le dragon",1,"bel"]],"nt":false},{"t":"Évangiles et Actes","m":"Nouveau Testament · 5 livres","l":[["Matthieu",28,"matthieu"],["Marc",16,"marc"],["Luc",24,"luc"],["Jean",21,"jean"],["Actes des Apôtres",28,"actesdesapotres"]],"nt":true},{"t":"Épîtres et Apocalypse","m":"Saint Paul, épîtres catholiques, Apocalypse · 22 livres","l":[["Romains",16,"romains"],["1 Corinthiens",16,"1corinthiens"],["2 Corinthiens",13,"2corinthiens"],["Galates",6,"galates"],["Éphésiens",6,"ephesiens"],["Philippiens",4,"philippiens"],["Colossiens",4,"colossiens"],["1 Thessaloniciens",5,"1thessaloniciens"],["2 Thessaloniciens",3,"2thessaloniciens"],["1 Timothée",6,"1timothee"],["2 Timothée",4,"2timothee"],["Tite",3,"tite"],["Philémon",1,"philemon"],["Hébreux",13,"hebreux"],["Jacques",5,"jacques"],["1 Pierre",5,"1pierre"],["2 Pierre",3,"2pierre"],["1 Jean",5,"1jean"],["2 Jean",1,"2jean"],["3 Jean",1,"3jean"],["Jude",1,"jude"],["Apocalypse",22,"apocalypse"]],"nt":true}];
-const COUV = { genese: 'v/livres/genese.jpg', psautier: 'v/livres/psautier.jpg', matthieu: 'v/bible/matthieu-hilandar.jpg', marc: 'v/bible/marc-tzanes.jpg', luc: 'v/bible/luc-hilandar.jpg', jean: 'v/bible/jean-silence.jpg' };
+const COUV = { genese: 'v/livres/genese.webp', psautier: 'v/livres/psautier.webp', matthieu: 'v/bible/matthieu-hilandar.webp', marc: 'v/bible/marc-tzanes.webp', luc: 'v/bible/luc-hilandar.webp', jean: 'v/bible/jean-silence.webp' };
 const livreDe = id => { for (const g of LIVRES) for (const l of g.l) if (l[2] === id) return { nom: l[0], n: l[1], id, groupe: g }; return null; };
 /* couverture : image si on l'a, sinon couverture typographique (couleur selon le groupe) */
 const couverture = (l, k) => COUV[l[2]] ? `<span class="couv"><img src="${COUV[l[2]]}" alt=""></span>`
@@ -984,7 +984,7 @@ PAGES.livres = { onglet: 'bible', haut: 'retour', image: true, rechercheHaut: tr
       <div class="seg fl-seg lv-seg">${[['tout', 'Toute la Bible'], ['at', 'Ancien'], ['nt', 'Nouveau']].map(([k, t]) => `<button data-act="filtre-livres" data-f="${k}" aria-pressed="${k === filtreLivres}">${t}</button>`).join('')}</div>
       <div class="lv-grille lv-intro"><button class="fl-nom lv-l" data-go="introduction-ecritures"><i class="lv-livre" aria-hidden="true"></i><span class="fl-n">Introduction aux Écritures<small>Avant de lire</small></span></button></div>
       ${filtreLivres === 'at' ? '' : `<section class="lv-ev"><h2>Les Évangiles</h2><div class="lv-ev-p" data-glisse>${['matthieu', 'marc', 'luc', 'jean'].map(l => `<button data-ton="${tonDe(l)}" data-go="evangile-${l}"><img src="${COUV[l]}" alt=""><span><small>saint</small>${nomLivre(l)}</span></button>`).join('')}</div></section>`}
-      <div class="lv-liste">${groupes.map(g => `<section class="lv-g"><div class="lv-gt"><span class="lv-figs">${[...new Set(g.l.map(l => ICONE_LIVRE[l[2]]).filter(Boolean))].slice(0, 3).map(f => `<img src="v/livres/${f}.jpg" alt="" decoding="async">`).join('')}</span><h2>${esc(g.t)}</h2><small>${g.l.length} livre${g.l.length > 1 ? 's' : ''}</small></div>
+      <div class="lv-liste">${groupes.map(g => `<section class="lv-g"><div class="lv-gt"><span class="lv-figs">${[...new Set(g.l.map(l => ICONE_LIVRE[l[2]]).filter(Boolean))].slice(0, 3).map(f => `<img src="v/livres/${f}.webp" alt="" decoding="async">`).join('')}</span><h2>${esc(g.t)}</h2><small>${g.l.length} livre${g.l.length > 1 ? 's' : ''}</small></div>
         <div class="lv-grille">${g.l.map(l => `<button class="fl-nom lv-l${l[2] === R.l ? ' actuel' : ''}" data-ton="${tonDe(l[2])}" data-go="${pageLivre(l[2])}" data-n="${esc(simple(l[0]))}"><span class="fl-n">${esc(l[0])}<small>${l[2] === R.l ? 'En cours' : `${l[1]} ${l[0] === 'Psautier' ? 'psaumes' : l[1] > 1 ? 'chapitres' : 'chapitre'}`}</small></span></button>`).join('')}</div></section>`).join('')}
         <p class="fl-aucun lv-aucun" hidden>Aucun livre ne correspond.</p></div>
     </div>
@@ -1010,7 +1010,7 @@ PAGES.chapitres = { onglet: 'bible', haut: 'retour', image: true, rendre(id) {
   const v = R.v, lus = chapLus(L.id).length, pct = jean ? R.pct : 0;
   chargerTexte(L.id, jean && !R.texte ? () => { if (route.nom === 'chapitres') rendre(); } : null);
   /* image du livre : sa couverture si on l'a, sinon l'icône byzantine de son auteur (comme dans la liste des livres) */
-  const IMG = COUV[L.id] || (ICONE_LIVRE[L.id] ? `v/livres/${ICONE_LIVRE[L.id]}.jpg` : null);
+  const IMG = COUV[L.id] || (ICONE_LIVRE[L.id] ? `v/livres/${ICONE_LIVRE[L.id]}.webp` : null);
   const fl = sv('<path d="M9 6l6 6-6 6"/>', 16);
   const jouer = sv('<path d="M7 4.8v14.4a.9.9 0 001.4.8l11.3-7.2a.9.9 0 000-1.6L8.4 4a.9.9 0 00-1.4.8z" fill="currentColor" stroke="none"/>', 15);
   /* anneau de progression : part du livre déjà lue */
@@ -1103,8 +1103,8 @@ PAGES.aujourdhui = { onglet: 'aujourdhui', image: true, rendre() {
     priere: () => `
   <section class="sec sec-priere">
     <div class="grandes-cartes">
-      ${soir() ? `<button class="grande-carte gc-priere" data-go="priere-soir"><img src="v/prieres-soir.jpg" alt=""><span class="gcp"><span class="eb">À cette heure</span><b>Prières du soir</b><i>Avant le repos</i><span class="gcp-b">Commencer ${I.fleche}</span></span></button>`
-        : `<button class="grande-carte gc-priere gc-matin gc-ville" data-go="priere-matin"><img src="v/prieres-matin.jpg" alt=""><span class="gcp"><span class="eb">À cette heure</span><b>Prières du matin</b><i>Au lever</i><span class="gcp-b">Commencer ${I.fleche}</span></span></button>`}
+      ${soir() ? `<button class="grande-carte gc-priere" data-go="priere-soir"><img src="v/prieres-soir.webp" alt=""><span class="gcp"><span class="eb">À cette heure</span><b>Prières du soir</b><i>Avant le repos</i><span class="gcp-b">Commencer ${I.fleche}</span></span></button>`
+        : `<button class="grande-carte gc-priere gc-matin gc-ville" data-go="priere-matin"><img src="v/prieres-matin.webp" alt=""><span class="gcp"><span class="eb">À cette heure</span><b>Prières du matin</b><i>Au lever</i><span class="gcp-b">Commencer ${I.fleche}</span></span></button>`}
     </div>
   </section>`,
     radio: () => `
@@ -1116,8 +1116,8 @@ PAGES.aujourdhui = { onglet: 'aujourdhui', image: true, rendre() {
   <section class="sec">
     <div class="sec-tete"><div><h2 class="h2">Lectures du jour</h2></div></div>
     <div class="grandes-cartes gc-duo">
-      <button class="grande-carte gc-ecr" data-go="lecture-apotre"><img src="v/ecritures-manuscrit.jpg" alt=""><span class="in"><span class="t">Saintes Écritures<br>du jour</span><span class="st">L’Apôtre et l’Évangile</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button>
-      <button class="grande-carte gc-hymno" data-go="hymnographie"><img src="v/hymno-bloc.jpg" alt=""><span class="in"><span class="t">Hymnographie<br>du jour</span><span class="st">Tropaires et kondakia</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button>
+      <button class="grande-carte gc-ecr" data-go="lecture-apotre"><img src="v/ecritures-manuscrit.webp" alt=""><span class="in"><span class="t">Saintes Écritures<br>du jour</span><span class="st">L’Apôtre et l’Évangile</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button>
+      <button class="grande-carte gc-hymno" data-go="hymnographie"><img src="v/hymno-bloc.webp" alt=""><span class="in"><span class="t">Hymnographie<br>du jour</span><span class="st">Tropaires et kondakia</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button>
     </div>
   </section>`,
     videos: () => `
@@ -1127,22 +1127,22 @@ PAGES.aujourdhui = { onglet: 'aujourdhui', image: true, rendre() {
   </section>`,
     carte: () => `
   <section class="sec">
-    <div class="grandes-cartes"><button class="grande-carte gc-carte-acc" data-go="carte"><img src="v/gaules-carte.jpg" alt=""><span class="in"><span class="sur">Près de vous</span><span class="t">Églises et reliques</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>
+    <div class="grandes-cartes"><button class="grande-carte gc-carte-acc" data-go="carte"><img src="v/gaules-carte.webp" alt=""><span class="in"><span class="sur">Près de vous</span><span class="t">Églises et reliques</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>
   </section>`,
     gaules: () => `
   <section class="sec">
     <div class="sec-tete"><div><h2 class="h2">Découvrez nos saints</h2></div></div>
-    <div class="grandes-cartes"><button class="grande-carte gc-gaules-acc" data-go="gaules"><img src="v/gaules-carte.jpg" alt=""><span class="in"><span class="sur">Collection</span><span class="t">Vies des saints<br>des Gaules</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>
+    <div class="grandes-cartes"><button class="grande-carte gc-gaules-acc" data-go="gaules"><img src="v/gaules-carte.webp" alt=""><span class="in"><span class="sur">Collection</span><span class="t">Vies des saints<br>des Gaules</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>
   </section>`,
     saints: () => `
   <section class="sec">
-    <div class="grandes-cartes"><button class="grande-carte gc-saints-acc" data-go="saints"><img src="v/georges-icone.jpg" alt=""><span class="in"><span class="sur">Synaxaire</span><span class="t">Vies des saints</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>
+    <div class="grandes-cartes"><button class="grande-carte gc-saints-acc" data-go="saints"><img src="v/georges-icone.webp" alt=""><span class="in"><span class="sur">Synaxaire</span><span class="t">Vies des saints</span></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>
   </section>`,
   })}
   <div class="signaler acc-bas"><button data-act="perso-accueil">${sv('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>', 16)}Personnaliser l’accueil</button><button data-act="signaler">${I.drapeau}Signaler un bug ou une erreur</button></div>`;
 }, apres() { animerFete(); validerMeditation(); } };
 function carteVideo(v, montrerCat) {
-  return `<a class="carte-video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><span class="vign"><img src="v/thumbs/${v.id}.jpg" alt="" loading="lazy">${v.d ? `<span class="duree">${esc(v.d)}</span>` : ''}</span><h4>${esc(v.t)}</h4><span class="meta">${montrerCat ? esc(v.who || v.a || '') : esc((v.a || v.who || '') + (v.v ? ' · ' + v.v : ''))}</span></a>`;
+  return `<a class="carte-video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><span class="vign"><img src="v/thumbs/${v.id}.webp" alt="" loading="lazy">${v.d ? `<span class="duree">${esc(v.d)}</span>` : ''}</span><h4>${esc(v.t)}</h4><span class="meta">${montrerCat ? esc(v.who || v.a || '') : esc((v.a || v.who || '') + (v.v ? ' · ' + v.v : ''))}</span></a>`;
 }
 
 /* Vie d'un saint */
@@ -1248,7 +1248,7 @@ PAGES.saints = { onglet: 'aujourdhui', haut: 'retour', rendre() {
     <p class="vs-compte">${nSyn + nGau} saints fêtés ce jour</p>
   </div>
   <div class="seg vs-seg"><button data-act="ong-synaxaire" aria-pressed="${syn}">Synaxaire <em>(${nSyn})</em></button><button data-act="ong-gaulois" aria-pressed="${!syn}">Saints Gaulois <em>(${nGau})</em></button></div>
-  ${syn ? '' : `<button class="gl-carte" data-go="gaules"><img src="v/gaules-carte.jpg" alt=""><span class="in"><span class="sur">Collection</span><span class="t">Vies des saints<br>des Gaules</span></span></button>`}
+  ${syn ? '' : `<button class="gl-carte" data-go="gaules"><img src="v/gaules-carte.webp" alt=""><span class="in"><span class="sur">Collection</span><span class="t">Vies des saints<br>des Gaules</span></span></button>`}
   <p class="groupe-titre vs-source">${syn ? 'Synaxaire du père Macaire de Simonos-Pétra' : 'Les Petits Bollandistes'}</p>
   ${syn ? lignesSyn : lignesGau}`;
 } };
@@ -1266,7 +1266,7 @@ const GAULES_NOV = [
 ];
 const MOIS_C = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
 const MOIS_L = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const VIE_IRENEE = {"id": "irenee", "nom": "Saint Irénée de Lyon", "titre": "Évêque de Lyon, théologien", "dates": "Vers 130/140 – vers 200", "ville": "Lyon", "fete": "Fêté le 23 août", "image": "v/irenee-grec.jpg", "chapeau": "Venu d’Asie Mineure, disciple d’un disciple de l’apôtre Jean, Irénée fut évêque de Lyon et le premier grand théologien de l’Église en Gaule.", "article": [{"h": "De Smyrne à Lyon", "p": ["Irénée naît en Asie Mineure, vers 130-140. Dans une lettre conservée par Eusèbe de Césarée, il se souvient d’avoir écouté, adolescent, l’évêque Polycarpe de Smyrne raconter ce qu’il avait entendu de l’apôtre Jean et des autres témoins du Seigneur. Ce lien direct avec la génération apostolique fonde l’autorité de son témoignage.", "On ne sait pas quand il vint en Gaule. Lyon, carrefour commercial, abritait alors une communauté chrétienne de langue grecque, liée aux Églises d’Asie. Irénée y est prêtre quand éclate la persécution de 177."]}, {"h": "Les martyrs de Lyon", "p": ["En 177, des chrétiens de Lyon et de Vienne sont arrêtés, torturés et exécutés : l’évêque Pothin, presque nonagénaire, meurt en prison ; la jeune esclave Blandine est livrée aux bêtes dans l’amphithéâtre. La lettre que les survivants adressent aux Églises d’Asie et de Phrygie, conservée par Eusèbe, est l’un des plus anciens et des plus bouleversants documents du christianisme en Gaule.", "Irénée, envoyé à Rome pendant la persécution, échappe au martyre. À son retour, il succède à Pothin comme évêque de Lyon."]}, {"h": "Contre les hérésies", "p": ["Irénée affronte les doctrines gnostiques, qui opposaient au Dieu créateur un Dieu supérieur et méprisaient la chair. Dans son grand ouvrage, la « Dénonciation et réfutation de la gnose au nom menteur », dit Contre les hérésies, il expose ces systèmes, puis leur oppose la foi transmise par les apôtres, gardée dans les Églises par la succession des évêques et résumée dans la « règle de vérité ».", "Pour Irénée, un seul et même Dieu crée et sauve. Le Fils de Dieu « récapitule » en lui toute l’histoire humaine : nouvel Adam, il reprend le chemin de l’humanité pour le conduire à son accomplissement. Le salut n’est pas une fuite hors du corps, mais la vie de l’homme tout entier, chair comprise, dans la communion de Dieu."], "citation": ["Factus est quod sumus nos, uti nos perficeret esse quod est ipse.", "Il est devenu ce que nous sommes, pour faire de nous ce qu’il est lui-même.", "Contre les hérésies, V, préface"]}, {"h": "Un artisan de paix", "p": ["Vers 190, l’évêque de Rome Victor veut exclure de la communion les Églises d’Asie, qui célèbrent Pâques à une date différente. Irénée lui écrit pour l’en dissuader : les anciens, rappelle-t-il, avaient gardé la paix malgré ces différences. Eusèbe note qu’il portait bien son nom, qui signifie « pacifique »."]}, {"h": "Mémoire", "p": ["On ignore la date et les circonstances de sa mort ; la tradition qui fait de lui un martyr est tardive. Son tombeau était vénéré dans la crypte de l’église Saint-Irénée de Lyon, saccagée en 1562. Ses œuvres, écrites en grec, ne nous sont parvenues qu’en traduction : latine pour le Contre les hérésies, arménienne pour la Démonstration de la prédication apostolique.", "L’Église orthodoxe le commémore le 23 août comme hiéromartyr ; l’Occident le fête le 28 juin. Sa théologie de la récapitulation et de la divinisation de l’homme est très présente chez les théologiens orthodoxes."]}], "reperes": [["Naissance", "Asie Mineure, vers 130-140"], ["Évêque", "Lyon, après 177"], ["Mort", "Vers 200"], ["Fête", "23 août"]], "oeuvres": [["Contre les hérésies (Adversus haereses)", "Cinq livres ; original grec perdu, traduction latine ancienne complète."], ["Démonstration de la prédication apostolique", "Exposé de la foi ; conservé en arménien."]], "sources": ["Eusèbe de Césarée, Histoire ecclésiastique, V (lettre des Églises de Lyon et de Vienne ; Irénée).", "A. Rousseau, L. Doutreleau et al. (éd., trad.), Irénée de Lyon, Contre les hérésies, Paris, Cerf, Sources chrétiennes 100, 152-153, 210-211, 263-264, 293-294.", "A. Rousseau (éd., trad.), Démonstration de la prédication apostolique, Sources chrétiennes 406, 1995."], "credit": ""};
+const VIE_IRENEE = {"id": "irenee", "nom": "Saint Irénée de Lyon", "titre": "Évêque de Lyon, théologien", "dates": "Vers 130/140 – vers 200", "ville": "Lyon", "fete": "Fêté le 23 août", "image": "v/irenee-grec.webp", "chapeau": "Venu d’Asie Mineure, disciple d’un disciple de l’apôtre Jean, Irénée fut évêque de Lyon et le premier grand théologien de l’Église en Gaule.", "article": [{"h": "De Smyrne à Lyon", "p": ["Irénée naît en Asie Mineure, vers 130-140. Dans une lettre conservée par Eusèbe de Césarée, il se souvient d’avoir écouté, adolescent, l’évêque Polycarpe de Smyrne raconter ce qu’il avait entendu de l’apôtre Jean et des autres témoins du Seigneur. Ce lien direct avec la génération apostolique fonde l’autorité de son témoignage.", "On ne sait pas quand il vint en Gaule. Lyon, carrefour commercial, abritait alors une communauté chrétienne de langue grecque, liée aux Églises d’Asie. Irénée y est prêtre quand éclate la persécution de 177."]}, {"h": "Les martyrs de Lyon", "p": ["En 177, des chrétiens de Lyon et de Vienne sont arrêtés, torturés et exécutés : l’évêque Pothin, presque nonagénaire, meurt en prison ; la jeune esclave Blandine est livrée aux bêtes dans l’amphithéâtre. La lettre que les survivants adressent aux Églises d’Asie et de Phrygie, conservée par Eusèbe, est l’un des plus anciens et des plus bouleversants documents du christianisme en Gaule.", "Irénée, envoyé à Rome pendant la persécution, échappe au martyre. À son retour, il succède à Pothin comme évêque de Lyon."]}, {"h": "Contre les hérésies", "p": ["Irénée affronte les doctrines gnostiques, qui opposaient au Dieu créateur un Dieu supérieur et méprisaient la chair. Dans son grand ouvrage, la « Dénonciation et réfutation de la gnose au nom menteur », dit Contre les hérésies, il expose ces systèmes, puis leur oppose la foi transmise par les apôtres, gardée dans les Églises par la succession des évêques et résumée dans la « règle de vérité ».", "Pour Irénée, un seul et même Dieu crée et sauve. Le Fils de Dieu « récapitule » en lui toute l’histoire humaine : nouvel Adam, il reprend le chemin de l’humanité pour le conduire à son accomplissement. Le salut n’est pas une fuite hors du corps, mais la vie de l’homme tout entier, chair comprise, dans la communion de Dieu."], "citation": ["Factus est quod sumus nos, uti nos perficeret esse quod est ipse.", "Il est devenu ce que nous sommes, pour faire de nous ce qu’il est lui-même.", "Contre les hérésies, V, préface"]}, {"h": "Un artisan de paix", "p": ["Vers 190, l’évêque de Rome Victor veut exclure de la communion les Églises d’Asie, qui célèbrent Pâques à une date différente. Irénée lui écrit pour l’en dissuader : les anciens, rappelle-t-il, avaient gardé la paix malgré ces différences. Eusèbe note qu’il portait bien son nom, qui signifie « pacifique »."]}, {"h": "Mémoire", "p": ["On ignore la date et les circonstances de sa mort ; la tradition qui fait de lui un martyr est tardive. Son tombeau était vénéré dans la crypte de l’église Saint-Irénée de Lyon, saccagée en 1562. Ses œuvres, écrites en grec, ne nous sont parvenues qu’en traduction : latine pour le Contre les hérésies, arménienne pour la Démonstration de la prédication apostolique.", "L’Église orthodoxe le commémore le 23 août comme hiéromartyr ; l’Occident le fête le 28 juin. Sa théologie de la récapitulation et de la divinisation de l’homme est très présente chez les théologiens orthodoxes."]}], "reperes": [["Naissance", "Asie Mineure, vers 130-140"], ["Évêque", "Lyon, après 177"], ["Mort", "Vers 200"], ["Fête", "23 août"]], "oeuvres": [["Contre les hérésies (Adversus haereses)", "Cinq livres ; original grec perdu, traduction latine ancienne complète."], ["Démonstration de la prédication apostolique", "Exposé de la foi ; conservé en arménien."]], "sources": ["Eusèbe de Césarée, Histoire ecclésiastique, V (lettre des Églises de Lyon et de Vienne ; Irénée).", "A. Rousseau, L. Doutreleau et al. (éd., trad.), Irénée de Lyon, Contre les hérésies, Paris, Cerf, Sources chrétiennes 100, 152-153, 210-211, 263-264, 293-294.", "A. Rousseau (éd., trad.), Démonstration de la prédication apostolique, Sources chrétiennes 406, 1995."], "credit": ""};
 PAGES.gaules = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre() {
   /* Vies des saints des Gaules : mêmes codes que les pages de livres (en-tête flouté, vignette, cartes blanches, listes ; pas de doré) */
   const m = etat.moisGaules ?? 10, nov = m === 10;
@@ -1274,7 +1274,7 @@ PAGES.gaules = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre() {
   const jours = [...new Set(GAULES_NOV.map(x => x.j))];
   const ligne = x => `<button class="gl3-s" data-act="bientot"><span class="gl2-ico">${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : SILHOUETTE}</span><span class="gl3-tx"><b>${esc(x.nom)}</b><small>${esc(x.sous)}</small></span>${x.lu ? `<span class="gl3-lu" role="img" aria-label="Vie lue">${sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 16)}</span>` : ''}</button>`;
   return `<section class="gl2-heros">
-    <div class="heros vi-heros"><img src="v/irenee-grec.jpg" alt="Icône de saint Irénée de Lyon"></div>
+    <div class="heros vi-heros"><img src="v/irenee-grec.webp" alt="Icône de saint Irénée de Lyon"></div>
     <div class="gl2-heros-tx pad">
       <p class="vi-eb">Saint du jour</p>
       <h1 class="gl2-heros-nom">Saint Irénée de Lyon</h1>
@@ -1331,7 +1331,7 @@ PAGES.lecture = { onglet: 'aujourdhui', haut: 'retour', retourVers: 'aujourdhui'
     if (i === 0) { const l = t[0].toUpperCase(); return `<p class="lc-v lc-v1">${lettrine(l)}${esc(t.slice(1))}</p>`; /* la lettrine ouvre le premier verset : pas de numéro */ }
     return `<p class="lc-v">${num}${esc(t)}</p>`;
   }).join('');
-  return `<div class="heros lc-heros"><img src="v/ecritures-manuscrit.jpg" alt=""></div>
+  return `<div class="heros lc-heros"><img src="v/ecritures-manuscrit.webp" alt=""></div>
   <div class="lc-tete pad">
     <p class="eb">Saintes Écritures · ${dateCourte(etat.jour)}</p>
     <h1 class="titre2 lc-titre"><span class="l1">${apo ? 'L’Apôtre' : 'L’Évangile'}</span><span class="l2">du jour</span></h1>
@@ -1393,7 +1393,7 @@ function vidRangees() {
   if (cat) ordre.splice(ordre.findIndex(r => r.t === 'Conférences') + 1, 0, cat);
   const rows = ordre.filter(r => etat.filtreVideos === 'Toutes' || r.t === etat.filtreVideos);
   return rows.map(r => `<section style="margin-top:30px"><div class="sec-tete"><div><h2 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em">${esc(r.t)}</h2><div style="color:var(--doux);font-size:15px;margin-top:4px">${r.ranked ? 'Sur toute la chaîne' : r.v.length + ' vidéos'}</div></div>${r.ranked ? '' : `<button class="lien-souligne" data-act="bientot"><span>Voir la playlist</span>${I.fleche}</button>`}</div>
-      <div class="carrousel">${r.v.map(x => `<a class="carte-video" style="width:280px" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener"><span class="vign"><img src="v/thumbs/${x.id}.jpg" alt="" loading="lazy"><span class="duree">${esc(x.d || '')}</span></span><h4 style="font-family:var(--sans);font-weight:700;font-size:17px;color:var(--titre)">${esc(x.t)}</h4><span class="meta">${esc((x.a || '') + (x.v ? ' · ' + x.v : ''))}</span></a>`).join('')}</div></section>`).join('');
+      <div class="carrousel">${r.v.map(x => `<a class="carte-video" style="width:280px" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener"><span class="vign"><img src="v/thumbs/${x.id}.webp" alt="" loading="lazy"><span class="duree">${esc(x.d || '')}</span></span><h4 style="font-family:var(--sans);font-weight:700;font-size:17px;color:var(--titre)">${esc(x.t)}</h4><span class="meta">${esc((x.a || '') + (x.v ? ' · ' + x.v : ''))}</span></a>`).join('')}</div></section>`).join('');
 }
 PAGES.videos = { onglet: 'aujourdhui', haut: 'fermer', cinema: true, rendre() {
   const h = V.hero.slice(0, 4), i = Math.min(etat.videoHero || 0, h.length - 1); /* 4 diapos seulement */
@@ -1406,7 +1406,7 @@ PAGES.videos = { onglet: 'aujourdhui', haut: 'fermer', cinema: true, rendre() {
   return `<div class="page-videos" style="padding-top:102px">
     <div class="vh">
       <div class="vh-fonds" aria-hidden="true">${h.map((x, k) => `<span class="${on(k)}"></span>`).join('')}</div>
-      <div class="pad" data-glisse="hero"><div class="vh-imgs">${h.map((x, k) => `<a class="${on(k).trim()}" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener" tabindex="${k === i ? 0 : -1}"><img src="v/thumbs-hd/${x.id}.jpg" data-petite="v/thumbs/${x.id}.jpg" alt="" onerror="this.onerror=null;this.src=this.dataset.petite"></a>`).join('')}</div></div>
+      <div class="pad" data-glisse="hero"><div class="vh-imgs">${h.map((x, k) => `<a class="${on(k).trim()}" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener" tabindex="${k === i ? 0 : -1}"><img src="v/thumbs-hd/${x.id}.webp" data-petite="v/thumbs/${x.id}.webp" alt="" onerror="this.onerror=null;this.src=this.dataset.petite"></a>`).join('')}</div></div>
       <div class="vh-textes">${h.map((v, k) => `<div class="${on(k).trim()}">
         <p class="eb vh-eb"><img src="v/logo-couleur.svg" alt="">Publication</p>
         <h1 class="vh-t">${esc(v.t).replace(/ ([:;?!»])/g, '\u00a0$1')}</h1>
@@ -1498,7 +1498,7 @@ function chapVoisin(sens) {
 /* texte éditorial : espaces insécables devant la ponctuation haute et dans les guillemets */
 const ty = t => esc(t).replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1');
 /* l'icône d'un chapitre, et la couleur de chaque livre (tirée de son icône ; les teintes sont dans app.css) */
-const sceneDe = (l, c) => { const n = (BI.illustrations[l] || {})[c]; return n ? { src: `v/bible/scenes/${n}.jpg`, ...BI.scenes[n] } : null; };
+const sceneDe = (l, c) => { const n = (BI.illustrations[l] || {})[c]; return n ? { src: `v/bible/scenes/${n}.webp`, ...BI.scenes[n] } : null; };
 /* une couleur par Évangile, et une par catégorie de livres (dans l'ordre de LIVRES) pour tous les autres */
 const TONS_LIVRE = { matthieu: 'ocre', marc: 'vermillon', luc: 'vert', jean: 'prune' }, TONS_GROUPE = ['bleu', 'olive', 'violet', 'grenat', 'ardoise', 'cyan'];
 const tonDe = l => { const L = livreDe(l); return TONS_LIVRE[l] || (L ? TONS_GROUPE[LIVRES.indexOf(L.groupe)] : 'rouge'); };
@@ -1546,7 +1546,7 @@ PAGES.evangile = { onglet: 'bible', haut: 'retour', image: true, rendre(l) {
     <div class="vi-actions">${lisible(l, 1) ? `<button class="vi-b be-lire" data-act="ouvrir-chap" data-livre="${l}" data-chap="${cours ? R.c : 1}">${cours ? `Lire le chapitre ${R.c}` : 'Commencer la lecture'}</button>` : ''}<button class="vi-b" data-go="chapitres-${l}">${L.n} ${l === 'psautier' ? 'psaumes' : L.n > 1 ? 'chapitres' : 'chapitre'}</button></div>
   </div>
   <div class="pad be-pres be-nt">
-    ${intro ? `<section class="be-pere"><h2>Introduction</h2>${auteur(intro)}<blockquote>${court[0] === 'L' ? '<img class="be-fleurie" src="v/lettrine-fleurie-L.png" alt="L">' : `<span class="be-init">${esc(court[0])}</span>`}${riche(court.slice(1).replace(/\{\d+\}/g, ''))}</blockquote>${lienTexte(AT || EP ? l : l + '-introduction', 'Lire l’introduction')}</section>` : ''}
+    ${intro ? `<section class="be-pere"><h2>Introduction</h2>${auteur(intro)}<blockquote>${court[0] === 'L' ? '<img class="be-fleurie" src="v/lettrine-fleurie-L.webp" alt="L">' : `<span class="be-init">${esc(court[0])}</span>`}${riche(court.slice(1).replace(/\{\d+\}/g, ''))}</blockquote>${lienTexte(AT || EP ? l : l + '-introduction', 'Lire l’introduction')}</section>` : ''}
     ${AT || EP ? '' : `<section><h2>L’évangéliste</h2>${pli(A.vies.map(id => { const t = ANC.textes[id]; return `<p class="be-auteur be-d1">${ty(t.auteur)}</p>${t.blocs.map(b => `<p>${riche(b[1].replace(/\{\d+\}/g, ''))}</p>`).join('')}`; }).join(''))}</section>`}
     ${E.livre ? `<section><h2>${ty(E.livre.titre)}</h2>${pli(`${E.livre.p.map(t => `<p>${ty(t)}</p>`).join('')}<p class="be-refs">${ty(E.livre.refs)}</p>`)}</section>` : ''}
     <section class="be-liens"><h2>Avant de lire</h2>${enCarte(lienTexte('priere', 'Prière avant la lecture'))}${AT ? enCarte(lienTexte('ecritures', 'Introduction aux Écritures')) : EP ? (l === 'actesdesapotres' ? ['douze', 'soixante-dix', 'miracles'] : l === 'apocalypse' ? [] : ['livres-apotre']).map(k => enCarte(lienTexte(k))).join('') : enCarte(`<button class="be-lien" data-go="sommaire-${l}">Sommaire traditionnel${FLECHE}</button>`) + enCarte(lienTexte('quatre-evangiles'))}</section>
@@ -1636,7 +1636,7 @@ PAGES.bible = { onglet: 'bible', rendre() {
        </div>`
     : `<button class="btn-gris bib-ref" data-act="deselect"><span class="fermer">${sv('<path d="M6 6l12 12M18 6L6 18"/>', 16)}</span>${refV(selL, pre)}</button>
        <span style="flex:1"></span>
-       ${nc ? `<button class="btn-gris bib-com" data-act="commentaires"><span class="bib-com-av"><img src="v/m-cyrille.jpg" alt=""><img src="v/m-chrysostome.jpg" alt=""></span>Commentaires <span class="bib-com-n">${nc}</span>${sv('<path d="M9 5l7 7-7 7"/>', 14)}</button>`
+       ${nc ? `<button class="btn-gris bib-com" data-act="commentaires"><span class="bib-com-av"><img src="v/m-cyrille.webp" alt=""><img src="v/m-chrysostome.webp" alt=""></span>Commentaires <span class="bib-com-n">${nc}</span>${sv('<path d="M9 5l7 7-7 7"/>', 14)}</button>`
            : `<span class="bib-com bib-com-vide">Pas de commentaire</span>`}`;
   const icCom = k => `<button class="v-com" data-act="com-${k}" aria-label="Commentaires des Pères sur le verset ${k + 1}">${sv('<path d="M4.5 5h15v10.5H10.5L6.5 19v-3.5h-2z"/><path d="M8.5 9h7M8.5 12h4.5"/>', 16)}</button>`;
   /* mode « en continu » : tout le chapitre d'un seul tenant, sans retour à la ligne entre les versets */
@@ -1660,7 +1660,7 @@ PAGES.bible = { onglet: 'bible', rendre() {
 
 /* Calendrier */
 /* icônes des fêtes (à compléter) */
-const FETES_IMG = { '2026-11-21': 'v/fetes/entree-temple.jpg', '2026-12-25': 'v/fetes/nativite.jpg', '2027-01-06': 'v/fetes/theophanie.jpg', '2027-02-02': 'v/fetes/rencontre.jpg', '2026-09-08': 'v/fetes/nativite-mdd.jpg', '2026-09-14': 'v/fetes/exaltation.jpg' };
+const FETES_IMG = { '2026-11-21': 'v/fetes/entree-temple.webp', '2026-12-25': 'v/fetes/nativite.webp', '2027-01-06': 'v/fetes/theophanie.webp', '2027-02-02': 'v/fetes/rencontre.webp', '2026-09-08': 'v/fetes/nativite-mdd.webp', '2026-09-14': 'v/fetes/exaltation.webp' };
 /* Accueil personnalisable : ordre et choix des blocs (gardés sur l'appareil) */
 /* verset du jour : bloc de l'accueil (blocVersetAccueil) */
 /* « Prologue d'Ohrid » (bible/prologue.js) : les jours présents remplacent le verset du jour et ouvrent une page ; les autres jours, verset habituel */
@@ -1683,7 +1683,7 @@ function blocVersetAccueil() {
   const x = versetJour(), ic = ICONE_LIVRE[x.l];
   const part = sv('<path d="M12 14.8V3.6M8.2 7.2L12 3.4l3.8 3.8"/><path d="M8.2 10.4h-.8a2.6 2.6 0 0 0-2.6 2.6v5a2.6 2.6 0 0 0 2.6 2.6h9.2a2.6 2.6 0 0 0 2.6-2.6v-5a2.6 2.6 0 0 0-2.6-2.6h-.8"/>', 20);
   const cop = `<i class="vj-cop" aria-hidden="true">${sv('<rect x="8.6" y="8.6" width="11.8" height="11.8" rx="3.4"/><path d="M15.4 5.4a2.9 2.9 0 0 0-2.8-1.8H6.8a3.2 3.2 0 0 0-3.2 3.2v5.8a2.9 2.9 0 0 0 1.8 2.8"/>', 20)}${sv('<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>', 20)}</i>`; /* deux carrés, puis une coche une fois copié */
-  return `<div class="lv-verset vj" data-ton="${tonDe(x.l)}"><div class="vj-h">${ic ? `<img src="v/livres/${ic}.jpg" alt="" decoding="async" onerror="this.remove()">` : ''}<div><small>Verset du jour</small><b>${esc(x.ref)}</b></div><svg class="vj-gui" viewBox="0 0 44 34" aria-hidden="true"><path d="M18 2C8 5 1 13 1 23.500a8.500 8.500 0 1 0 8.500-8.500c-.6 0-1.200.1-1.800.2C9.200 11 13 7.600 18.800 5.400zM42 2C32 5 25 13 25 23.500a8.500 8.500 0 1 0 8.500-8.500c-.6 0-1.200.1-1.800.2C33.200 11 37 7.600 42.800 5.400z"/></svg></div><p><q>${esc(x.t)}</q></p><div class="vj-b">${x.prologue ? `<button class="vj-go vj-fl${medFaite(x.prologue) ? ' vj-fini' : ''}" data-go="prologue-${x.prologue}"><span>${medFaite(x.prologue) ? 'Méditation terminée' : 'Commencer à méditer'}</span><i aria-hidden="true">${sv(medFaite(x.prologue) ? '<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>' : '<path d="M9.5 6l6 6-6 6"/>', 16)}</i></button><button class="vj-rond" data-act="vj-partager" aria-label="Partager le verset">${part}</button><button class="vj-rond" data-act="vj-copier" aria-label="Copier le verset">${cop}</button>` : `<button class="vj-go" data-act="vj-partager">${part}Partager</button><button data-act="vj-copier">${cop}Copier</button>`}</div></div>`;
+  return `<div class="lv-verset vj" data-ton="${tonDe(x.l)}"><div class="vj-h">${ic ? `<img src="v/livres/${ic}.webp" alt="" decoding="async" onerror="this.remove()">` : ''}<div><small>Verset du jour</small><b>${esc(x.ref)}</b></div><svg class="vj-gui" viewBox="0 0 44 34" aria-hidden="true"><path d="M18 2C8 5 1 13 1 23.500a8.500 8.500 0 1 0 8.500-8.500c-.6 0-1.200.1-1.800.2C9.200 11 13 7.600 18.800 5.400zM42 2C32 5 25 13 25 23.500a8.500 8.500 0 1 0 8.500-8.500c-.6 0-1.200.1-1.800.2C33.200 11 37 7.600 42.800 5.400z"/></svg></div><p><q>${esc(x.t)}</q></p><div class="vj-b">${x.prologue ? `<button class="vj-go vj-fl${medFaite(x.prologue) ? ' vj-fini' : ''}" data-go="prologue-${x.prologue}"><span>${medFaite(x.prologue) ? 'Méditation terminée' : 'Commencer à méditer'}</span><i aria-hidden="true">${sv(medFaite(x.prologue) ? '<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>' : '<path d="M9.5 6l6 6-6 6"/>', 16)}</i></button><button class="vj-rond" data-act="vj-partager" aria-label="Partager le verset">${part}</button><button class="vj-rond" data-act="vj-copier" aria-label="Copier le verset">${cop}</button>` : `<button class="vj-go" data-act="vj-partager">${part}Partager</button><button data-act="vj-copier">${cop}Copier</button>`}</div></div>`;
 }
 /* Prologue du jour en story plein écran, en fil continu : chaque toucher ajoute la suite sous le texte déjà lu ; on remonte librement
    (toucher ramène alors à l'endroit où l'on en était) et les barres du haut ne comptent que ce qui a été dévoilé.
@@ -1714,7 +1714,7 @@ function coqueStory(C, img, ton, nom) {
 PAGES.prologue = { onglet: 'aujourdhui', haut: 'retour', plein: true, rendre(p) {
   const k = String(p || '').slice(0, 5), G = prologueDe(k), suite = String(p).endsWith('-reflexion');
   if (!G) return '<article class="pad be-page be-nt"><h1>Prologue d’Ohrid</h1><p class="be-dates">Pas de texte pour ce jour.</p></article>';
-  const jours = Object.keys(window.PROLOGUE), n = jours.indexOf(k), date = q => `${+q.slice(3)} décembre`, ref = `${nomLivre(G.l)} ${G.c}, ${G.v}`, img = `v/prologue/${k}.jpg?v=1`;
+  const jours = Object.keys(window.PROLOGUE), n = jours.indexOf(k), date = q => `${+q.slice(3)} décembre`, ref = `${nomLivre(G.l)} ${G.c}, ${G.v}`, img = `v/prologue/${k}.webp?v=1`;
   const autres = `<div class="prl-jours">${jours[n - 1] ? `<button data-prl="prologue-${jours[n - 1]}">‹ ${date(jours[n - 1])}</button>` : '<i></i>'}${jours[n + 1] ? `<button data-prl="prologue-${jours[n + 1]}">${date(jours[n + 1])} ›</button>` : ''}</div>`; /* jours d'avant et d'après, à la fin des deux textes */
   const C = suite ? [...texte(ty(G.titre), ecransPg(G.reflexion)), bloc(ty(G.titre), '<div class="prl-bts"><button class="prl-bt prl-plein" data-act="retour">Revenir à l’accueil</button></div>' + autres)] : [
     bloc('Verset', `<div class="prl-ic"><img src="${img}" alt=""></div><div class="prl-bas"><small>${date(k)}</small><h1>Prologue d’Ohrid</h1><p class="prl-accroche">${ty(G.accroche)}</p><p class="prl-sous">${ty(G.sujet)}</p><p class="prl-geste">Toucher pour commencer</p></div>`, 'prl-couv'),
@@ -1774,7 +1774,7 @@ const INTROS = {
   athanase: { cle: 'preface-athanase', chaps: ['L’Ancien Testament', 'Le Nouveau Testament', 'Les colonnes de la foi', 'Avant d’ouvrir chaque livre'] }
 };
 PAGES.introduction = { onglet: 'bible', haut: 'retour', plein: true, rendre(p) {
-  const N = INTROS[p] || INTROS.ecritures, T = ANC.textes[N.cle], img = 'v/bible/partage/transfiguration.jpg', fin = N.chaps[N.chaps.length - 1];
+  const N = INTROS[p] || INTROS.ecritures, T = ANC.textes[N.cle], img = 'v/bible/partage/transfiguration.webp', fin = N.chaps[N.chaps.length - 1];
   const C = [
     bloc(N.chaps[0], `<div class="prl-ic"><img src="${img}" alt=""></div><div class="prl-bas"><small>${p === 'athanase' ? 'En complément' : 'Avant de lire'}</small><h1>${ty(T.t)}</h1><p class="prl-sous">${ty(T.auteur)}</p><p class="prl-geste">Toucher pour commencer</p></div>`, 'prl-couv'),
     ...T.blocs.flatMap((b, i) => texte(N.chaps[i] || fin, ecransPg([b[1]], 400))),
@@ -1808,7 +1808,7 @@ async function dessinerPart(o, fond, format, photo, style, teinte) {
   const r = { ...fondPart(fond)[2] }, choix = teinte && teinte !== 'auto' && ['icones', 'mosaiques', undefined].includes(catPart(fond)?.id) ? teinte : null;
   if (choix && r.plaque) { r.plaque = choix; r.clair = !estClaire(choix); }
   const mode = r.mode, W = 1080, H = format === 'story' ? 1920 : 1350, m = 96, livre = TEINTES_PART[tonDe(o.l)] || '#761932', couleur = fond === 'livre' ? livre : r.c;
-  const [img, logo] = await Promise.all([couleur ? null : fond === 'photo' ? photo : imagePart(`v/bible/partage/${fond}.jpg`), imagePart('v/logo-partage.png'),
+  const [img, logo] = await Promise.all([couleur ? null : fond === 'photo' ? photo : imagePart(`v/bible/partage/${fond}.webp`), imagePart('v/logo-partage.webp'),
     document.fonts.load('500 80px "Crimson Pro"', 'aé«').catch(() => {}), document.fonts.load('600 36px Inter', 'aé').catch(() => {}), document.fonts.load('60px "dominican"', 'Doxologie').catch(() => {})]);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
   const story = format === 'story', bas = story ? 230 : 84, texte = `« ${o.t} »`.replace(/« /g, '«\u00a0').replace(/ ([»;:!?])/g, '\u00a0$1');
@@ -2125,7 +2125,7 @@ PAGES.calendrier = { onglet: 'calendrier', rendre() {
         : `<p class="cal-note">Démo : les saints et les lectures de ce jour ne sont pas encore chargés (seuls le 26 et le 27 novembre le sont).</p>`}
       ${fetesMois.length ? `<p class="eb cal-fm-h">Grandes fêtes du mois</p><div class="cal-liste cal-fm">${fetesMois.map(([k, n]) => `<button data-act="jourcal-${k}">${FETES_IMG[k] ? `<span class="cal-ico"><img src="${FETES_IMG[k]}" alt=""></span>` : `<span class="cal-date"><b>${+k.slice(8)}</b><small>${MOIS_C[+k.slice(5, 7) - 1]}</small></span>`}<span class="cal-nom">${FETES_IMG[k] ? `<small class="cal-nom-d">${+k.slice(8)} ${MOIS[+k.slice(5, 7) - 1]}</small>` : ''}${esc(n)}</span></button>`).join('')}</div>` : ''}
     </div>`;
-  return `<div class="cal" style="padding-top:84px"><img class="cal-fond" data-fond src="v/cal-coupole2.jpg" alt="">
+  return `<div class="cal" style="padding-top:84px"><img class="cal-fond" data-fond src="v/cal-coupole2.webp" alt="">
     <h1 class="h1 pad cal-titre" style="font-size:34px;font-weight:600">Calendrier</h1>
     <div class="cal-carte">
       <div class="cal-tete">
@@ -2151,13 +2151,13 @@ PAGES.prieres = { onglet: 'prieres', image: true, rendre() {
   return `<div class="prr-page">
     ${herosIntentions()}
     <div class="prr-suite">
-    <button class="pr-heure ${s ? 'pr-nuit' : 'pr-aube'}" data-go="priere-${s ? 'soir' : 'matin'}" style="position:relative;display:block;width:calc(100% - 28px);margin:0 14px;height:178px;border-radius:24px;overflow:hidden;box-shadow:var(--ombre);background:${s ? '#4a4a9a' : '#e0876a'}"><img src="v/${s ? 'prieres-soir.jpg' : 'prieres-matin.jpg'}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:relative;display:block;padding:22px 18px;text-align:left;color:#fff"><span class="eb" style="color:rgba(255,255,255,.72)">À cette heure</span><span style="display:block;font-size:20px;font-weight:700;margin-top:3px">Prières du ${s ? 'soir' : 'matin'}</span><span style="display:block;opacity:.85;margin-top:4px;font-size:15px">${s ? 'Avant le repos' : 'Au lever'}</span><span style="display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);font-weight:600">Commencer ${I.fleche}</span></span></button>
+    <button class="pr-heure ${s ? 'pr-nuit' : 'pr-aube'}" data-go="priere-${s ? 'soir' : 'matin'}" style="position:relative;display:block;width:calc(100% - 28px);margin:0 14px;height:178px;border-radius:24px;overflow:hidden;box-shadow:var(--ombre);background:${s ? '#4a4a9a' : '#e0876a'}"><img src="v/${s ? 'prieres-soir.webp' : 'prieres-matin.webp'}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:relative;display:block;padding:22px 18px;text-align:left;color:#fff"><span class="eb" style="color:rgba(255,255,255,.72)">À cette heure</span><span style="display:block;font-size:20px;font-weight:700;margin-top:3px">Prières du ${s ? 'soir' : 'matin'}</span><span style="display:block;opacity:.85;margin-top:4px;font-size:15px">${s ? 'Avant le repos' : 'Au lever'}</span><span style="display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);font-weight:600">Commencer ${I.fleche}</span></span></button>
     ${(id => { const p = D.PRIERES[id], m = id === 'matin'; return `<h2 class="h2 pad pr-c2" style="margin:34px 0 14px">${m ? 'Demain matin' : 'Ce soir'}</h2>
-    <div class="pad pr-g2"><button class="pr-autre${m ? ' matin' : ''}" data-go="priere-${id}"><img src="v/${m ? 'prieres-matin.jpg' : 'prieres-soir.jpg'}" alt=""><span class="pr-autre-t"><b>${p.titre}</b><i>${p.citation}</i><small>${p.ref}</small></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>`; })(s ? 'matin' : 'soir')}
+    <div class="pad pr-g2"><button class="pr-autre${m ? ' matin' : ''}" data-go="priere-${id}"><img src="v/${m ? 'prieres-matin.webp' : 'prieres-soir.webp'}" alt=""><span class="pr-autre-t"><b>${p.titre}</b><i>${p.citation}</i><small>${p.ref}</small></span><span class="gc-fl">${sv('<path d="M9 5l7 7-7 7"/>', 13)}</span></button></div>`; })(s ? 'matin' : 'soir')}
     <h2 class="h2 pad pr-c3" style="margin:34px 0 14px">À table</h2>
     <div class="pad pr-g3" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${['avantRepas', 'apresRepas'].map(id => { const p = D.PRIERES[id]; return `<button data-go="priere-${id}" style="position:relative;display:block;height:214px;border-radius:22px;overflow:hidden;box-shadow:var(--ombre)"><img src="${p.image}" alt="" style="width:100%;height:100%;object-fit:cover"><span style="position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.7))"></span><span style="position:absolute;left:12px;bottom:12px;color:#fff;text-align:left"><span style="display:block;font-weight:700;font-size:20px">${p.titre}</span><span style="display:block;font-size:13px;opacity:.85">${p.sous}</span></span></button>`; }).join('')}</div>
     <h2 class="h2 pad pr-c1" style="margin:34px 0 14px">En un clic</h2>
-    <div class="pad pr-g1" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${carte('initiales', 'v/initiales-chapelet.jpg', 'Prières initiales')}${carte('psaume50', 'v/psaume50.jpg', 'Psaume 50')}${carte('symbole', 'v/credo-main.jpg', 'Credo')}${carte('notrePere', 'v/notre-pere.jpg', 'Notre Père')}${carte('ilEstDigne', 'v/il-est-digne2.jpg', 'Il est digne')}${carte('route', 'v/priere-route.jpg?2', 'Prière pour la route')}${carte('jesus', 'v/ecritures-manuscrit.jpg', 'Prière de Jésus')}${carte('ange', 'v/ange-gardien.jpg', 'Ange gardien')}${carte('ephrem', 'v/ephrem-manuscrit.jpg?2', 'Saint Éphrem')}${carte('defunts', 'v/defunts-calice.jpg', 'Pour les défunts')}${carte('etude', 'v/travail-nazareth.jpg?2', 'Avant l’étude')}</div>
+    <div class="pad pr-g1" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${carte('initiales', 'v/initiales-chapelet.webp', 'Prières initiales')}${carte('psaume50', 'v/psaume50.webp', 'Psaume 50')}${carte('symbole', 'v/credo-main.webp', 'Credo')}${carte('notrePere', 'v/notre-pere.webp', 'Notre Père')}${carte('ilEstDigne', 'v/il-est-digne2.webp', 'Il est digne')}${carte('route', 'v/priere-route.webp?2', 'Prière pour la route')}${carte('jesus', 'v/ecritures-manuscrit.webp', 'Prière de Jésus')}${carte('ange', 'v/ange-gardien.webp', 'Ange gardien')}${carte('ephrem', 'v/ephrem-manuscrit.webp?2', 'Saint Éphrem')}${carte('defunts', 'v/defunts-calice.webp', 'Pour les défunts')}${carte('etude', 'v/travail-nazareth.webp?2', 'Avant l’étude')}</div>
   </div></div>`;
 } };
 PAGES.priere = { onglet: 'prieres', haut: 'retour', image: true, rendre(id) {
@@ -2215,7 +2215,7 @@ const sujetDe = d => estDefunt(d) ? 'defunt' : SUJETS_DP[d.cat] ? d.cat : 'autre
 const priee = d => d.srv ? d.priee : !d.d && lire('demandesPriees', []).includes(cleDemande(d));
 const confDemande = d => /-o$/.test(d.type || '') ? 'Orthodoxe' : d.conf && d.conf !== 'Je ne sais pas' ? d.conf : /-h$/.test(d.type || '') ? 'Hétérodoxe' : '';
 /* photo de la personne qui demande : l'icône de son saint patron, comme dans son compte ; sans prénom, une silhouette */
-const photoDemande = d => d.d ? `<span class="dp-av">${photoProfil()}</span>` : d.srv && imageSaint(d.av) ? `<span class="dp-av"><img src="${esc(imageSaint(d.av))}" alt=""></span>` : !d.srv && d.av ? `<span class="dp-av"><img src="v/avatars/${d.av}.jpg" alt=""></span>` : `<span class="dp-av dp-av-v">${sv(ICO_PERSONNE, 24)}</span>`;
+const photoDemande = d => d.d ? `<span class="dp-av">${photoProfil()}</span>` : d.srv && imageSaint(d.av) ? `<span class="dp-av"><img src="${esc(imageSaint(d.av))}" alt=""></span>` : !d.srv && d.av ? `<span class="dp-av"><img src="v/avatars/${d.av}.webp" alt=""></span>` : `<span class="dp-av dp-av-v">${sv(ICO_PERSONNE, 24)}</span>`;
 const titreDemande = d => d.titre ? `<span class="dp-qui">${esc(d.titre)}</span>` : `<span>Pour</span> <span class="dp-qui">${esc(d.nom || '…')}</span>`;
 /* petite prière selon le sujet, en gris à gauche du bouton (rédaction Doxologie, à relire) */
 const PRIERES_DP = {
@@ -2235,7 +2235,7 @@ function carteDemande(d) {
   const cat = sujetDe(d), defunt = cat === 'defunt', r = rappelDuJour(d), conf = confDemande(d);
   return `<article class="dp-c" data-sujet="${cat}" data-id="${d.id}">
     <div class="dp-h">${photoDemande(d)}<div><b>${d.d ? 'Vous' : d.de ? `<span class="dp-qui">${esc(d.de)}</span>` : 'Anonyme'}</b><p>${d.d ? (d.de ? 'Votre demande' : 'Votre demande anonyme') : d.srv ? 'Demande une prière' : '<span>Demande une prière</span> · <span>Exemple</span>'}</p></div><span class="dp-s">${defunt ? 'Défunt' : SUJETS_DP[cat]}</span>${d.srv && !d.d ? `<button class="dp-sig" data-act="dp-signaler-${d.id}" aria-label="Signaler cette demande">${sv('<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>', 20)}</button>` : ''}</div>
-    <div class="${r ? 'dp-veil' : 'dp-pour'}">${r ? '<img src="v/priez-veilleuse.jpg" alt="">' : ''}<h2>${titreDemande(d)}</h2>${r ? `<p>${ordinal(r)} jour après son décès</p>` : conf ? `<p>${esc(conf)}</p>` : ''}</div>
+    <div class="${r ? 'dp-veil' : 'dp-pour'}">${r ? '<img src="v/priez-veilleuse.webp" alt="">' : ''}<h2>${titreDemande(d)}</h2>${r ? `<p>${ordinal(r)} jour après son décès</p>` : conf ? `<p>${esc(conf)}</p>` : ''}</div>
     ${d.t ? `<p class="dp-txt">${esc(d.t)}</p>` : ''}
     ${defunt && d.deces && !r ? joursHtml(d) : ''}
     ${!d.d ? basDemande(d) : dpFiltre === 'mes' ? `<div class="dp-b"><span>${ETATS_DP[d.etat] || ''}</span><button data-act="dp-retirer-${d.id}">${d.srv ? 'Retirer' : 'Retirer ma demande'}</button></div>` : ''}
@@ -2855,7 +2855,7 @@ PAGES.carte = { onglet: 'carte', plein: true, rendre(mode) {
 }, apres(mode) { dessinerCarte(MODES[mode] ? mode : 'paroisses'); } };
 
 /* icônes des épingles, style iOS : glyphes pleins et arrondis (croix orthodoxe, saint auréolé, flamme de lampade) */
-const icoEglise = () => `<image href="v/icones/paroisse-blanc.png" x="-7.5" y="-7.5" width="15" height="15"/>`;
+const icoEglise = () => `<image href="v/icones/paroisse-blanc.webp" x="-7.5" y="-7.5" width="15" height="15"/>`;
 const icoSaint = `<g fill="#fff"><path d="M0-9.4a4.9 4.9 0 0 1 4.9 4.9H3.3a3.3 3.3 0 0 0-6.6 0H-4.9A4.9 4.9 0 0 1 0-9.4z" opacity=".85"/><circle cy="-3.3" r="2.6"/><path d="M-5.4 7.8c0-3.4 2.4-5.6 5.4-5.6s5.4 2.2 5.4 5.6c0 .6-.4.9-.9.9H-4.5c-.5 0-.9-.3-.9-.9z"/></g>`;
 const icoRelique = () => `<g fill="#fff"><path d="M.4-9.2c.3 2.3 1.8 3.4 3.1 5 1.2 1.5 1.9 3.1 1.9 4.9C5.4 3.9 3 6.6 0 6.6S-5.4 3.9-5.4.7c0-2 1-3.8 2.5-5-.1 1.4.4 2.6 1.4 3.2-.3-3 .4-6.2 1.9-8.1z"/></g>`;
 function dessinerCarte(mode) {
@@ -3165,7 +3165,7 @@ function pelDe(id) {
   const n = etapes.length, f = etapes.filter((_, i) => p.faits[i]).length;
   const villes = p.choix && p.choix.length < 3 && etapes.length ? etapes.slice(0, p.choix.length).map(e => (e.ville || e.nom).split(' · ').pop()) : null;
   const statut = n && (f === n || (f && p.fin && p.fin < isoJr())) ? 'fini' : f || (p.debut && p.debut <= isoJr()) ? 'cours' : 'projet';
-  return { p, x, etapes, n, f, statut, nom: (p.nom || '').trim() || (villes ? [...new Set(villes)].join(' et ') : x ? x.nom : 'Mon pèlerinage'), sous: x ? x.sous : n ? n + ' lieu' + (n > 1 ? 'x' : '') + ' choisi' + (n > 1 ? 's' : '') : 'Sans lieu pour l’instant', famille: x ? x.famille : 'perso', photo: p.photos[0] && !p.exemple ? p.photos[0] : (x && !p.choix && x.photo) || (etapes.find(e => e.photo) || {}).photo || 'v/priere-route.jpg' };
+  return { p, x, etapes, n, f, statut, nom: (p.nom || '').trim() || (villes ? [...new Set(villes)].join(' et ') : x ? x.nom : 'Mon pèlerinage'), sous: x ? x.sous : n ? n + ' lieu' + (n > 1 ? 'x' : '') + ' choisi' + (n > 1 ? 's' : '') : 'Sans lieu pour l’instant', famille: x ? x.famille : 'perso', photo: p.photos[0] && !p.exemple ? p.photos[0] : (x && !p.choix && x.photo) || (etapes.find(e => e.photo) || {}).photo || 'v/priere-route.webp' };
 }
 const STATUTS = { cours: 'En chemin', fini: 'Accompli', projet: 'En projet' };
 const datesPel = p => { if (!p.debut) return 'Dates à choisir'; const c = (d, an) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', ...(an ? { year: 'numeric' } : {}) }); const an = p.debut.slice(0, 4) !== isoJr().slice(0, 4); return !p.fin || p.fin === p.debut ? c(p.debut, 1) : c(p.debut) + ' – ' + c(p.fin, an); };
@@ -3897,8 +3897,8 @@ const SAINTS_PATRONS = () => {
   const l = [];
   Object.values(D.SAINTS).forEach(s => { const n = nomCourt(s.nom).replace(/^(Saint|Sainte|Ste?)\s+/, ''); if (!/ et /.test(n)) l.push([n === 'Séraphim' ? 'Séraphim de Sarov' : n, s.medaillon || '']); }); /* même nom que dans l'accueil (PATRONS_PROPOSES), sinon l'icône n'est pas retrouvée */
   D.SAINTS_GAULOIS.forEach(s => s.image && l.push([s.nom.replace(/^(Saint|Sainte)\s+/, '').replace(/ de (Paris|Reims)$/, ''), s.image]));
-  l.push(['Nicolas de Myre', 'v/m-nicolas.jpg'], ['Irénée de Lyon', 'v/m-irenee.jpg'], ['Pierre', 'v/livres/pierre.jpg'], ['Paul', 'v/livres/paul.jpg'], ['Jean le Théologien', 'v/livres/jean.jpg']);
-  l.push(['Basile le Grand', 'v/m-basle.jpg'], ['Jean Chrysostome', 'v/m-chrysostome.jpg'], ['Cyrille d’Alexandrie', 'v/m-cyrille.jpg'], ['Augustin d’Hippone', 'v/m-augustin.jpg']);
+  l.push(['Nicolas de Myre', 'v/m-nicolas.webp'], ['Irénée de Lyon', 'v/m-irenee.webp'], ['Pierre', 'v/livres/pierre.webp'], ['Paul', 'v/livres/paul.webp'], ['Jean le Théologien', 'v/livres/jean.webp']);
+  l.push(['Basile le Grand', 'v/m-basle.webp'], ['Jean Chrysostome', 'v/m-chrysostome.webp'], ['Cyrille d’Alexandrie', 'v/m-cyrille.webp'], ['Augustin d’Hippone', 'v/m-augustin.webp']);
   ['Séraphim de Sarov', 'Nicolas de Myre', 'Marie', 'Jean le Théologien', 'Irénée de Lyon', 'Catherine', 'Anne', 'Pierre', 'Paul', 'Hélène', 'Nectaire d’Égine', 'Sophie', 'Jean de Changhaï', 'Xénia de Pétersbourg', 'Germain d’Auxerre', 'Paisios l’Athonite'].forEach(n => l.push([n, '']));
   const vu = new Set(); return l.sort((a, b) => !a[1] - !b[1]).filter(([n]) => !vu.has(n) && vu.add(n));
 };
@@ -4236,7 +4236,7 @@ function bibleChercheOuvrir() {
   const q = $('#bc-q'), box = $('#bc-res'), livresIci = LIVRES.flatMap(g => g.l.map(x => x[2])); let portee = 'tout', attente = 0, reste = 0, combien = 40;
   box.style.height = Math.max(200, defile.getBoundingClientRect().bottom - box.getBoundingClientRect().top) + 'px';
   /* petite image du livre, sinon ses initiales sur sa couleur */
-  const image = (l, src) => { src = src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.jpg` : ''); const m = nomLivre(l).match(/^(\d)?\s*(.{2})/); return `<span class="bc-im">${esc((m[1] || '') + m[2])}${src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`; };
+  const image = (l, src) => { src = src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''); const m = nomLivre(l).match(/^(\d)?\s*(.{2})/); return `<span class="bc-im">${esc((m[1] || '') + m[2])}${src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`; };
   const ligne = (l, act, titre, sous, src) => `<button class="bc-ligne" data-ton="${tonDe(l)}" data-act="${act}">${image(l, src)}<span><b>${titre}</b><small>${sous}</small></span>${fleche}</button>`;
   const vide = () => { const rec = lire('bible-cherches', []);
     return `${rec.length ? `<p class="bc-h">Récemment<button type="button" class="bc-oublier">Effacer</button></p><div class="bc-puces">${rec.map(t => `<button type="button" data-bcq="${esc(t)}">${sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>', 15)}<span>${esc(t)}</span></button>`).join('')}</div>` : ''}
@@ -4391,7 +4391,7 @@ function feuilleLivres(deplier) {
   const abrev = n => { const m = n.match(/^(\d)\s+(.*)$/), b = (m ? m[2] : n).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return (m ? m[1] : '') + b[0].toUpperCase() + b[1]; };
   const simple = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const livre = l => `<div class="fl-livre${l[2] === etat.lieu[0] ? ' actuel' : ''}${l[2] === deplier ? ' ouvert' : ''}" data-l="${l[2]}">
-      <button class="fl-nom" data-fl="${l[2]}" aria-expanded="${l[2] === deplier}"><span class="fl-ab">${abrev(l[0])}${ICONE_LIVRE[l[2]] ? `<img src="v/livres/${ICONE_LIVRE[l[2]]}.jpg" alt="" decoding="async" onerror="this.remove()">` : ''}</span><span class="fl-n">${esc(l[0])}${l[2] === etat.lieu[0] ? '<em>En cours</em>' : ''}</span><small>${l[1]}</small><span class="fl-fl">${sv('<path d="M8 10l4 4 4-4"/>', 16)}</span></button>
+      <button class="fl-nom" data-fl="${l[2]}" aria-expanded="${l[2] === deplier}"><span class="fl-ab">${abrev(l[0])}${ICONE_LIVRE[l[2]] ? `<img src="v/livres/${ICONE_LIVRE[l[2]]}.webp" alt="" decoding="async" onerror="this.remove()">` : ''}</span><span class="fl-n">${esc(l[0])}${l[2] === etat.lieu[0] ? '<em>En cours</em>' : ''}</span><small>${l[1]}</small><span class="fl-fl">${sv('<path d="M8 10l4 4 4-4"/>', 16)}</span></button>
       <div class="fl-ch"><div class="fl-grille">${Array.from({ length: l[1] }, (_, i) => `<button data-act="livre-chap" data-livre="${l[2]}" data-chap="${i + 1}"${l[2] === etat.lieu[0] && i + 1 === etat.lieu[1] ? ' class="en-cours"' : ''}>${i + 1}</button>`).join('')}</div></div>
     </div>`;
   const liste = () => { const h = LIVRES.filter(g => test === 'tout' || (test === 'nt') === g.nt).map(g => { const l = g.l.filter(x => !q || simple(x[0]).includes(q)); return l.length ? `<p class="fl-groupe">${esc(g.t)}<span>${l.length}</span></p><div class="fl-carte">${l.map(livre).join('')}</div>` : ''; }).join('');
@@ -4626,7 +4626,7 @@ function feuilleRecherche() {
     ...Object.entries(D.SAINTS).map(([k, x]) => ({ t: x.nom, s: x.type ? `${x.type} · ${x.fete}` : x.fete, c: 'saints', go: 'saint-' + k, im: x.medaillon, ico: SILHOUETTE })),
     ...D.SAINTS_GAULOIS.map(x => { const i = gaulois(x.nom); return { t: x.nom, s: `Saint des Gaules · ${x.lieu}`, c: 'saints', ...(i < 0 ? { go: 'liste-saints' } : { act: 'saint-vie-' + i }), im: x.image, ico: SILHOUETTE }; }),
     ...Object.entries(D.PRIERES).map(([k, x]) => ({ t: x.titre, s: x.sous || 'Prière', c: 'prieres', go: 'priere-' + k, im: x.image, ico: I.coeur, m: 'priere' })),
-    { t: 'Priez les uns pour les autres', s: 'Intentions de prière', c: 'prieres', go: 'priez', im: 'v/priez-cierges.jpg', m: 'demande' },
+    { t: 'Priez les uns pour les autres', s: 'Intentions de prière', c: 'prieres', go: 'priez', im: 'v/priez-cierges.webp', m: 'demande' },
     ...D.PAROISSES.map((x, i) => ({ t: x.nom, s: x.adresse, c: 'eglises', go: 'eglise-' + i, im: x.image, ico: ICO_PG.lieu, m: `eglise paroisse ${x.juridiction}` })),
     ...D.RELIQUES.map((x, i) => ({ t: x.objet, s: `${x.nom} · ${x.lieu}`, c: 'reliques', go: 'relique-' + i, im: x.image, ico: '✣', m: `relique ${x.region}` })),
     { t: 'Calendrier', s: 'Jeûnes et fêtes', c: 'pages', go: 'calendrier', ico: I.cal, m: 'careme' },
@@ -4640,7 +4640,7 @@ function feuilleRecherche() {
   const colle = t => t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»'); /* un guillemet ne reste jamais seul à la ligne */
   const fleche = sv('<path d="M9 6l6 6-6 6"/>', 16);
   const ligne = (x, mots = []) => `<button class="bc-ligne" ${x.go ? `data-go="${x.go}"` : `data-act="${x.act}"`} data-ferme data-garde>${image(x)}<span><b>${mots.length ? marquerMots(colle(x.t), mots) : esc(colle(x.t))}</b><small>${esc(x.s)}</small></span>${fleche}</button>`;
-  const passage = (l, c, k, t) => ({ t, s: `${nomLivre(l)} ${c}${k > 1 ? ', ' + k : ''}`, c: 'bible', act: k > 1 ? `bible-cherche-aller-${l}-${c}-${k - 1}` : `bible-cherche-chap-${l}-${c}`, im: (sceneDe(l, c) || {}).src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.jpg` : ''), ico: esc(nomLivre(l).slice(0, 2)) });
+  const passage = (l, c, k, t) => ({ t, s: `${nomLivre(l)} ${c}${k > 1 ? ', ' + k : ''}`, c: 'bible', act: k > 1 ? `bible-cherche-aller-${l}-${c}-${k - 1}` : `bible-cherche-chap-${l}-${c}`, im: (sceneDe(l, c) || {}).src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''), ico: esc(nomLivre(l).slice(0, 2)) });
   const raccourcis = [['Lectures du jour', 'lecture-apotre'], soir() ? ['Prières du soir', 'priere-soir'] : ['Prières du matin', 'priere-matin'], ['Calendrier', 'calendrier'], ['Vies des saints', 'saints'], ['Églises', 'liste-paroisses']];
   const decouvrir = [L.find(x => x.go === 'saint-' + j.une), passage('luc', 15, 0, 'Le fils prodigue'), L.find(x => x.c === 'reliques' && x.im), L.find(x => x.go === 'priez')].filter(Boolean);
   let cat = 'tout';
@@ -4904,7 +4904,7 @@ function action(a, el) {
   if (/^epingle-/.test(a)) { selPoint(a); LM.fiche = a; }
   if (a.startsWith('epingle-par-')) { const k = +a.slice(12), p = D.PAROISSES[k]; if (!LM.carte) return setTimeout(() => aller('eglise-' + k), 220); tracerItineraire(p.pos);
     return poserFiche(ficheLieu({ img: p.image, nom: nomParoisse(p.nom), sous: p.juridiction, lieu: villeParoisse(p) + ' · ' + fmtKm(km(MA_POS, p.pos)), fav: 'p:' + k, go: 'eglise-' + k, lib: 'Voir l’église', iti: itiFiche('saint-iti-p' + k) })); }
-  if (a.startsWith('epingle-anon-')) { const [la, lo, j] = a.slice(13).split('_'); if (LM.carte) tracerItineraire([+la, +lo]); return poserFiche(ficheLieu({ icone: '<img src="v/icones/paroisse-blanc.png" alt="">', teinte: (D.JURIDICTIONS.find(x => x[0] === decodeURIComponent(j)) || [])[1] || '#8f1d1d', nom: 'Église orthodoxe', sous: decodeURIComponent(j), lieu: (villeDe([+la, +lo]) === 'Autres lieux' ? '' : 'Près de ' + villeDe([+la, +lo]) + ' · ') + fmtKm(km(MA_POS, [+la, +lo])), texte: 'Position donnée à titre d’illustration.' })); }
+  if (a.startsWith('epingle-anon-')) { const [la, lo, j] = a.slice(13).split('_'); if (LM.carte) tracerItineraire([+la, +lo]); return poserFiche(ficheLieu({ icone: '<img src="v/icones/paroisse-blanc.webp" alt="">', teinte: (D.JURIDICTIONS.find(x => x[0] === decodeURIComponent(j)) || [])[1] || '#8f1d1d', nom: 'Église orthodoxe', sous: decodeURIComponent(j), lieu: (villeDe([+la, +lo]) === 'Autres lieux' ? '' : 'Près de ' + villeDe([+la, +lo]) + ' · ') + fmtKm(km(MA_POS, [+la, +lo])), texte: 'Position donnée à titre d’illustration.' })); }
   if (a.startsWith('epingle-saint-')) { const i = +a.slice(14), s = POS_SAINTS[i], inf = INFO_SAINTS[s[2]] || {}, g = inf.g && D.SAINTS_GAULOIS.find(y => y.nom === inf.g), ri = inf.r ? D.RELIQUES.findIndex(r => r.id === inf.r) : -1;
     tracerItineraire([s[0], s[1]]);
     return poserFiche(ficheLieu({ portrait: g && g.image, icone: `<svg viewBox="-12 -12 24 24" width="76" height="76">${icoSaint}</svg>`, teinte: '#b8902a', nom: s[2], sous: inf.t || 'Lieu lié à la vie du saint', texte: inf.x ? (inf.x.length > 80 ? inf.x.slice(0, 80).replace(/[\s,.;:]+\S*$/, '') : inf.x.replace(/[.\s]+$/, '')) + '...' : '', fav: 's:' + i, act: 'saint-vie-' + i, lib: 'Lire sa vie', iti: itiFiche('saint-iti-' + i) })); }
@@ -5151,7 +5151,8 @@ function rendre(nouvellePage) {
   const nv = document.createElement('div');
   nv.className = `page${P.cinema ? ' page-videos' : ''}`; if (P.plein) nv.style.height = '100%';
   { const t = teinteDe(route), h = document.documentElement; if (t) h.dataset.livre = t; else delete h.dataset.livre; if (t && route.nom !== 'bible') h.dataset.fond = route.nom === 'livres' || (route.nom === 'ancien' && ANC.synopses[route.p]) ? 'livres' : ''; else delete h.dataset.fond; }
-  nv.innerHTML = P.rendre(route.p);
+  /* les douze premières images tout de suite ; les suivantes quand on s'en approche */
+  { let n = 0; nv.innerHTML = P.rendre(route.p).replace(/<img (?![^>]*loading=)/g, m => ++n > 12 ? m + 'loading="lazy" ' : m); }
   const fixes = $$('[data-fixe]', nv), fondsNv = $$('[data-fond]', nv);
   fixes.forEach(x => x.remove()); fondsNv.forEach(x => x.remove());
   const copie = nv.cloneNode(true);
@@ -5470,11 +5471,11 @@ function onbFermer(apres) { const o = $('#onb'); if (!o) return; o.classList.rem
 /* Bienvenue : accueil + 6 étapes (compte ou invité, confession, église, saint patron, calendrier, notifications) */
 const BV = { k: 0, mode: '' };
 const BV_N = 6;
-const PATRONS_PROPOSES = [['Séraphim de Sarov', 'Saint Séraphim de Sarov', 'Moine · fêté le 2 janvier', 'v/m-seraphim.jpg'], ['Nicolas de Myre', 'Saint Nicolas de Myre', 'Évêque · fêté le 6 décembre', 'v/m-nicolas.jpg'], ['Geneviève', 'Sainte Geneviève de Paris', 'Vierge · fêtée le 3 janvier', 'v/g-genevieve.jpg'], ['Martin de Tours', 'Saint Martin de Tours', 'Évêque · fêté le 11 novembre', 'v/g-martin.jpg']];
+const PATRONS_PROPOSES = [['Séraphim de Sarov', 'Saint Séraphim de Sarov', 'Moine · fêté le 2 janvier', 'v/m-seraphim.webp'], ['Nicolas de Myre', 'Saint Nicolas de Myre', 'Évêque · fêté le 6 décembre', 'v/m-nicolas.webp'], ['Geneviève', 'Sainte Geneviève de Paris', 'Vierge · fêtée le 3 janvier', 'v/g-genevieve.webp'], ['Martin de Tours', 'Saint Martin de Tours', 'Évêque · fêté le 11 novembre', 'v/g-martin.webp']];
 function patronActuel() { return (etat.compte && etat.compte.patron) || lire('patron', ''); }
 function bienvenue(k = 0, mode = '') {
   BV.k = k; BV.mode = mode;
-  if (k === 0) return onbOuvrir(`<div class="onb-plein"><img class="onb-fond" src="v/bienvenue-martin.jpg?2" alt="">
+  if (k === 0) return onbOuvrir(`<div class="onb-plein"><img class="onb-fond" src="v/bienvenue-martin.webp?2" alt="">
     <div class="onb-bas onb-anim"><img class="onb-logo" src="v/logo-couleur.svg" alt="">
       <h1 class="onb-t1">Bienvenue<em>sur Doxologie</em></h1>
       <p class="onb-p">Les saints du jour, les Écritures, les prières et nos vidéos : la foi orthodoxe au quotidien, en français.</p>
@@ -5514,7 +5515,7 @@ function bienvenue(k = 0, mode = '') {
        <div class="onb-notif"><img src="v/icones-app/icone-notif.png" alt=""><span><small>Doxologie · 18 h 00</small><b>Prières du soir</b>« Que ma prière monte devant toi comme l’encens »</span></div></div>`, '']
   }[k];
   /* une image en tête de chaque étape, comme dans « Nouveautés » */
-  const HERO = { 1: ['v/nicon-mosaique.jpg', '50% 24%'], 2: ['v/fetes/theophanie.jpg', '50% 30%'], 3: ['v/p-nevsky.jpg', '50% 40%'], 4: ['v/irenee-grec.jpg', '50% 22%'], 5: ['v/cal-coupole2.jpg', '50% 45%'], 6: ['v/notre-pere.jpg', '50% 30%'] }[k];
+  const HERO = { 1: ['v/nicon-mosaique.webp', '50% 24%'], 2: ['v/fetes/theophanie.webp', '50% 30%'], 3: ['v/p-nevsky.webp', '50% 40%'], 4: ['v/irenee-grec.webp', '50% 22%'], 5: ['v/cal-coupole2.webp', '50% 45%'], 6: ['v/notre-pere.webp', '50% 30%'] }[k];
   const dernier = k === BV_N, invite = k === 1 && !mode && !etat.compte;
   onbOuvrir(`<div class="onb-page a-hero">
     <div class="onb-hero"><img src="${HERO[0]}" alt="" style="object-position:${HERO[1]}"></div>
@@ -5561,15 +5562,15 @@ function bienvenueFin() {
 
 /* Nouveautés : 5 écrans qu'on fait glisser */
 const NOUV = [
-  { img: 'v/bienvenue-martin.jpg?2', pos: '50% 3%', eb: 'Nouvelle version', t1: 'Doxologie', t2: 'se renouvelle', p: 'Une application repensée pour prier, lire et suivre l’année liturgique, chaque jour.',
+  { img: 'v/bienvenue-martin.webp?2', pos: '50% 3%', eb: 'Nouvelle version', t1: 'Doxologie', t2: 'se renouvelle', p: 'Une application repensée pour prier, lire et suivre l’année liturgique, chaque jour.',
     it: [['theme', 'Un nouveau visage', 'Plus claire, plus légère, avec les modes sombre et noir'], ['livre', 'La Bible repensée', 'Tous les livres, illustrés d’icônes'], ['saint', 'Les saints de nos terres', 'Leurs vies, leurs fêtes, leurs reliques']] },
-  { img: 'v/jean-manuscrit.jpg', pos: '50% 40%', eb: 'Lire', t1: 'La Bible', t2: 'repensée', p: 'Tous les livres, classés comme dans l’Église et illustrés d’icônes, dans un nouveau design.',
+  { img: 'v/jean-manuscrit.webp', pos: '50% 40%', eb: 'Lire', t1: 'La Bible', t2: 'repensée', p: 'Tous les livres, classés comme dans l’Église et illustrés d’icônes, dans un nouveau design.',
     it: [['marque', 'Reprendre où vous en étiez', 'Le chapitre en cours, toujours en haut'], ['croix', 'Grec, slavon, latin', 'Sous chaque verset, à côté du français'], ['coeur', 'Signets, notes, surlignage', 'Gardez les versets qui vous parlent']] },
-  { img: 'v/notre-pere.jpg', pos: '50% 35%', eb: 'Prier', t1: 'Prier', t2: 'au fil du jour', p: 'Une règle de prière simple, qui vous accompagne à chaque heure.',
+  { img: 'v/notre-pere.webp', pos: '50% 35%', eb: 'Prier', t1: 'Prier', t2: 'au fil du jour', p: 'Une règle de prière simple, qui vous accompagne à chaque heure.',
     it: [['soleil', 'Matin et soir', 'La prière proposée à l’heure que vous choisissez'], ['table', 'À table', 'Avant et après le repas'], ['lune', 'Et bien d’autres', 'Pour la route, le Credo, le psaume 50…']] },
-  { img: 'v/gaules-carte.jpg', pos: '72% 24%', eb: 'Saints', t1: 'Les saints', t2: 'de nos terres', p: 'La collection des saints occidentaux, ceux qui ont prié sur notre sol.',
+  { img: 'v/gaules-carte.webp', pos: '72% 24%', eb: 'Saints', t1: 'Les saints', t2: 'de nos terres', p: 'La collection des saints occidentaux, ceux qui ont prié sur notre sol.',
     it: [['saint', 'Leurs vies', 'Racontées simplement, à lire en quelques minutes'], ['plan', 'Leur fête au calendrier', 'Chaque jour, les saints fêtés par l’Église'], ['carte', 'Églises et reliques', 'Où les vénérer, près de chez vous']] },
-  { img: 'v/david.jpg', pos: '50% 18%', eb: 'Et aussi', t1: 'Encore plus', t2: 'simple', p: 'De petits gestes pour aller plus vite, partout dans l’application.',
+  { img: 'v/david.webp', pos: '50% 18%', eb: 'Et aussi', t1: 'Encore plus', t2: 'simple', p: 'De petits gestes pour aller plus vite, partout dans l’application.',
     it: [['loupe', 'Tirez l’accueil vers le bas', 'La recherche s’ouvre en un instant'], ['cloche', 'Notifications à votre heure', 'Matin, soir, jeûnes et fêtes'], ['video', 'Radio et vidéos', 'Les chants et l’enseignement de l’Église']] }
 ];
 function nouveautes() {

@@ -1,5 +1,6 @@
 <meta charset="utf-8">
-<script>(function(){var V='1372';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem('dxMaj')!==t){sessionStorage.setItem('dxMaj',t);location.replace(location.pathname+'?maj='+t+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V='1373';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem('dxMaj')!==t){sessionStorage.setItem('dxMaj',t);location.replace(location.pathname+'?maj='+t+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 
 <title>Doxologie · l’application</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto:wght@400;500&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=1372">
+<link rel="stylesheet" href="app.css?v=1373">
 <style>
 html,body{margin:0;height:100%;background:#e9e5dc}
 :root[data-dx="sombre"] body{background:#0c0c0d}
@@ -80,7 +81,7 @@ html,body{margin:0;height:100%;background:#e9e5dc}
         <div class="bulle" id="bulle" role="status"></div>
         <style>#lancement-video::-webkit-media-controls,#lancement-video::-webkit-media-controls-panel,#lancement-video::-webkit-media-controls-start-playback-button,#lancement-video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}</style>
         <div id="lancement" aria-label="Doxologie" style="position:absolute;inset:0;z-index:200;background:#fbfbfb;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease;cursor:pointer">
-          <video id="lancement-video" src="v/lancement7.mp4?v=1" data-image="v/lancement4-fin.jpg" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;opacity:0"></video>
+          <video id="lancement-video" src="v/lancement7.mp4?v=1" data-image="v/lancement4-fin.webp" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;opacity:0"></video>
           <svg id="lancement-cadre" viewBox="0 0 310 310" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none"><path d="M307 3H3V307H307V3H3V307H307V3" fill="none" stroke="#750001" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt" pathLength="2" stroke-dasharray="0 2"/></svg>
         </div>
       </div>
@@ -108,7 +109,7 @@ html,body{margin:0;height:100%;background:#e9e5dc}
 <script src="bible/scenes.js?v=5"></script>
 <script src="suggestions.js?v=1"></script>
 <script src="lieux-saints.js?v=3"></script>
-<script src="precharge.js?v=608"></script>
+<script src="precharge.js?v=1373"></script>
 <script>
 /* panneau du prototype (ordinateur) */
 const ECRANS = [['aujourdhui','Aujourd’hui'],['saint-alypios','Vie d’un saint'],['saints','Vies des saints du jour'],['lecture-evangile','L’Évangile du jour'],['lecture-apotre','L’Apôtre du jour'],['hymnographie','Hymnographie'],['videos','Nos vidéos'],['carte-paroisses','Carte'],['liste-paroisses','Paroisses'],['liste-saints','Saints gaulois'],['liste-reliques','Reliques'],['bible','Bible'],['calendrier','Calendrier'],['prieres','Prières'],['priere-soir','Prières du soir'],['parametres','Paramètres']];
@@ -134,7 +135,7 @@ addEventListener('resize', ajuster); ajuster();
     /* « Sombre » choisi : gris nuit ; « Noir » ou « Auto » (téléphone en sombre) : noir pur, comme l'app */
     const noir = theme !== 'sombre';
     l.style.background = noir ? '#000' : '#101010';   // même fond que la vidéo
-    v.dataset.image = noir ? 'v/lancement4-noir-fin.jpg' : 'v/lancement4-sombre-fin.jpg'; v.src = noir ? 'v/lancement7-noir.mp4?v=1' : 'v/lancement7-sombre.mp4?v=1';
+    v.dataset.image = noir ? 'v/lancement4-noir-fin.webp' : 'v/lancement4-sombre-fin.webp'; v.src = noir ? 'v/lancement7-noir.mp4?v=1' : 'v/lancement7-sombre.mp4?v=1';
   }
   /* trait rouge du cadre, dessiné en vectoriel par-dessus la vidéo (net à toute taille) et réglé sur son temps :
      un seul trait part du coin en haut à droite, tourne dans le sens inverse des aiguilles d'une montre,
@@ -165,20 +166,24 @@ addEventListener('resize', ajuster); ajuster();
   };
   if (sombre) trait.setAttribute('stroke', '#750001');
   requestAnimationFrame(suivre);
-  /* pendant l'animation du logo, toutes les images de l'app se chargent (6 à la fois) et se décodent :
-     ensuite, chaque page s'affiche sans attendre ses images */
+  /* pendant l'animation du logo : seulement les icônes du menu et ce que montre l'accueil.
+     Le reste de l'app se charge ensuite, deux images à la fois et en priorité basse, pour ne pas retarder la page affichée */
+  const liste = (window.PRECHARGE || []).slice(), menu = liste.filter(a => a.startsWith('v/icones/'));
+  const une = (a, bas) => new Promise(ok => { const im = new Image(); if (bas) im.fetchPriority = 'low'; im.onload = im.onerror = ok; setTimeout(ok, 8000); im.src = a; });
   const charge = new Promise(fin => {
-    const liste = (window.PRECHARGE || []).slice(); let n = 0, enCours = 0;
-    if (!liste.length) return fin();
-    const garde = window.__precharge = [];                       // on garde les images en mémoire
-    const suivante = () => {
-      if (!liste.length) { if (!enCours) fin(); return; }
-      const im = new Image(); im.src = liste.shift(); enCours++; garde.push(im);
-      let vu = false; const ok = () => { if (vu) return; vu = true; enCours--; n++; if (im.decode && im.naturalWidth) im.decode().catch(() => {}); suivante(); };
-      im.onload = im.onerror = ok; setTimeout(ok, 8000); if (im.complete) ok();
-    };
-    setTimeout(() => { for (let k = 0; k < 6; k++) suivante(); }, 150);   // la vidéo démarre d'abord
+    window.__precharge = menu.map(a => une(a));
+    addEventListener('DOMContentLoaded', () => {
+      const vues = [...document.querySelectorAll('#defile img')].filter(i => { const r = i.getBoundingClientRect(); return r.width && r.top < innerHeight && r.left < innerWidth; });
+      Promise.all([...window.__precharge, ...vues.map(i => i.complete ? 0 : new Promise(ok => { i.addEventListener('load', ok); i.addEventListener('error', ok); }))]).then(fin);
+    });
   });
+  const leReste = () => {
+    const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;   // connexion lente ou économie de données : rien d'avance
+    const r = liste.filter(a => !menu.includes(a)), suite = async () => { while (r.length) await une(r.shift(), true); };
+    suite(); suite();
+  };
+  const apres = () => setTimeout(leReste, 6500);                    // après l'animation du logo
+  if (document.readyState === 'complete') apres(); else addEventListener('load', apres);
   const avance = new Image(); avance.src = 'v/logo-couleur.svg';     // logo chargé et décodé d'avance : aucun accroc au départ
   avance.decode && avance.decode().catch(() => {});
   const fermer = () => {
@@ -256,11 +261,11 @@ addEventListener('resize', ajuster); ajuster();
   setTimeout(fermer, 8000);
 })();
 </script>
-<script src="anglais.js?v=1372"></script>
+<script src="anglais.js?v=1373"></script>
 <script src="gaules-img.js?v=508"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="intentions.js?v=1372"></script>
-<script src="app.js?v=1372"></script>
+<script src="intentions.js?v=1373"></script>
+<script src="app.js?v=1373"></script>
 <script>
 /* mise à jour automatique : l'app ajoutée à l'écran d'accueil garde sa propre copie et ne se recharge pas d'elle-même.
    À l'ouverture et à chaque retour dans l'app, on regarde la version en ligne ; si elle est plus récente, on recharge sans cache. */

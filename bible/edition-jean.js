@@ -2,7 +2,7 @@
    Les phrases sous les titres viennent du sommaire traditionnel (bible/introductions.js). */
 BIBLE.edition.jean = {
   source: 'doxologie', titre: 'Évangile selon', nom: "saint Jean",
-  icone: {"src": "v/bible/jean-silence.jpg", "credit": "Icône russe de saint Jean le Théologien en silence, XVIIᵉ siècle", "droits": "Domaine public, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Стый_апостол_и_евангелист_Иоанн_Богослов_XVII.jpg"},
+  icone: {"src": "v/bible/jean-silence.webp", "credit": "Icône russe de saint Jean le Théologien en silence, XVIIᵉ siècle", "droits": "Domaine public, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Стый_апостол_и_евангелист_Иоанн_Богослов_XVII.jpg"},
   chapeau: "« Au commencement était la Parole, et la Parole était avec Dieu. »", chapeauRef: "Jean 1, 1",
   parties: [[1, "Le Verbe et ses premiers témoins"], [5, "Les signes et la lumière"], [11, "Vers la Pâque"], [13, "Le dernier entretien"], [18, "La Passion et la Résurrection"]],
   chapitres: {

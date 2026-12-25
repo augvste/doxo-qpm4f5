@@ -1,4 +1,4 @@
-/* Fonds proposés pour partager un verset en image, rangés par catégorie. Images dans v/bible/partage/<identifiant>.jpg, crédits dans v/bible/partage/credits.txt.
+/* Fonds proposés pour partager un verset en image, rangés par catégorie. Images dans v/bible/partage/<identifiant>.webp, crédits dans v/bible/partage/credits.txt.
    Chaque fond : [identifiant, nom, réglages]. Réglages possibles :
    c : couleur unie ; y : hauteur du cadrage (0 haut, 1 bas) ; credit : crédit obligatoire, écrit sur l'image partagée (ne pas le retirer) ;
    mode : sans mode, image en haut et texte dessous (couleur « bande », sinon celle du livre) ;

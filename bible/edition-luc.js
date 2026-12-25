@@ -2,7 +2,7 @@
    Les phrases sous les titres viennent du sommaire traditionnel (bible/introductions.js). */
 BIBLE.edition.luc = {
   source: 'doxologie', titre: 'Évangile selon', nom: "saint Luc",
-  icone: {"src": "v/bible/luc-hilandar.jpg", "credit": "Icône de la Déisis, monastère de Hilandar (mont Athos), XIVᵉ siècle", "droits": "CC BY-SA 3.0, Wikimedia Commons, image recadrée", "url": "https://commons.wikimedia.org/wiki/File:Evangelist_Lukas_Deesis_Ikone_14_Jh._Hilandar.jpg"},
+  icone: {"src": "v/bible/luc-hilandar.webp", "credit": "Icône de la Déisis, monastère de Hilandar (mont Athos), XIVᵉ siècle", "droits": "CC BY-SA 3.0, Wikimedia Commons, image recadrée", "url": "https://commons.wikimedia.org/wiki/File:Evangelist_Lukas_Deesis_Ikone_14_Jh._Hilandar.jpg"},
   chapeau: "« Car le Fils de l’homme est venu chercher et sauver ce qui était perdu. »", chapeauRef: "Luc 19, 10",
   parties: [[1, "La naissance du Sauveur"], [3, "La mission en Galilée"], [9, "En route vers Jérusalem"], [19, "À Jérusalem"], [22, "La Passion et la Résurrection"]],
   chapitres: {

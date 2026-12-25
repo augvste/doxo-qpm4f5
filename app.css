@@ -402,7 +402,7 @@ a{color:inherit;text-decoration:none}
 .onglets .ico{width:24px;height:24px}
 .onglets .lib{font-size:12px;font-weight:500;line-height:1;color:var(--titre);opacity:.6;transition:opacity .2s}
 .onglets button[aria-current="page"] .lib,:root[data-dx="sombre"] .onglets button[aria-current="page"] .lib{opacity:1;font-weight:600;color:var(--titre)}
-.ico-paroisse{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(v/icones/paroisse.png?1) center/contain no-repeat;mask:url(v/icones/paroisse.png?1) center/contain no-repeat}
+.ico-paroisse{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(v/icones/paroisse.webp?1) center/contain no-repeat;mask:url(v/icones/paroisse.webp?1) center/contain no-repeat}
 
 .bib-barre{position:relative;z-index:2;padding:108px 10px 4px 12px;display:flex;align-items:center;gap:8px}
 .bib-barre.fixe{position:sticky;top:0;z-index:12;background:linear-gradient(var(--fond) 85%,transparent)}
@@ -762,7 +762,7 @@ html:root[data-profond] body{background:#000}
 .dx-charge{position:absolute;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none;background:var(--gris);transition:opacity .35s ease}
 .dx-charge.fini{opacity:0}
 .dx-charge-logo{position:relative;display:block;width:var(--t,46px);height:var(--t,46px);color:var(--doux)}
-.dx-charge-logo::before,.dx-charge-logo::after{content:"";position:absolute;inset:0;-webkit-mask:url("v/logo-relief.png") center/contain no-repeat;mask:url("v/logo-relief.png") center/contain no-repeat}
+.dx-charge-logo::before,.dx-charge-logo::after{content:"";position:absolute;inset:0;-webkit-mask:url("v/logo-relief.webp") center/contain no-repeat;mask:url("v/logo-relief.webp") center/contain no-repeat}
 .dx-charge-logo::before{background:currentColor;opacity:.55}
 .dx-charge-logo::after{background:linear-gradient(110deg,transparent 36%,rgba(212,168,90,.7) 45%,#d4a85a 50%,rgba(212,168,90,.7) 55%,transparent 64%) 120% 0/300% 100% no-repeat;animation:dx-reflet 1.6s cubic-bezier(.45,.05,.35,1) infinite}
 @keyframes dx-reflet{0%{background-position:120% 0}70%,100%{background-position:-20% 0}}
@@ -5203,7 +5203,7 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 .app .be-comp .be-pli.ouvert p:last-child{margin-bottom:0}
 :root .app .lv-intro .lv-l{display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left}
 /* le dessin sert de masque : rouge d'origine en clair, rouge éclairci en sombre */
-.lv-livre{flex:none;width:44px;aspect-ratio:360/219;background:#c01c20;-webkit-mask:url(v/livre-ouvert.png) center/contain no-repeat;mask:url(v/livre-ouvert.png) center/contain no-repeat}
+.lv-livre{flex:none;width:44px;aspect-ratio:360/219;background:#c01c20;-webkit-mask:url(v/livre-ouvert.webp) center/contain no-repeat;mask:url(v/livre-ouvert.webp) center/contain no-repeat}
 :root[data-dx="sombre"] .lv-livre{background:#ff7a70}
 
 /* chapitres d’un livre de l’Ancien Testament : grille des numéros sous la grande icône */
