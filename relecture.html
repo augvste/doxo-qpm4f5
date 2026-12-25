@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Page de l'équipe : relire les demandes de prière en attente ou signalées. Le contenu n'arrive que si le compte connecté
+     figure dans la table « intentions_equipe » de Supabase (voir intentions-serveur/LISEZMOI.md). -->
+<meta charset="utf-8">
+<title>Relecture des demandes · Doxologie</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="v/icones-app/icone-192.png">
+<style>
+:root{--fond:#f4f4f6;--carte:#fff;--titre:#141414;--doux:#66666b;--trait:#d9d9de;--alerte:#fbe9e7;--alerte-t:#7a1c14;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fond:#121214;--carte:#1f1f22;--titre:#fff;--doux:#aeaeb3;--trait:#3a3a3f;--alerte:#43201c;--alerte-t:#ffd0c9}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--titre);font:400 16px/1.45 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:28px;letter-spacing:-.025em;line-height:1.1}
+h2{margin:0;font-size:21px;letter-spacing:-.02em;overflow-wrap:anywhere}
+p{margin:0}.doux{color:var(--doux);font-size:15px}
+#zone{display:grid;gap:14px;margin-top:22px}
+article,form{display:grid;gap:10px;padding:18px;border-radius:22px;background:var(--carte)}
+.motif{justify-self:start;padding:6px 12px;border-radius:12px;font-size:14px;font-weight:600;background:var(--fond)}
+.motif.grave,.erreur{background:var(--alerte);color:var(--alerte-t)}
+.erreur{padding:12px 14px;border-radius:14px}.erreur:empty{display:none}
+.texte{font-size:17px;overflow-wrap:anywhere}
+.b{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{min-height:46px;padding:0 20px;border:0;border-radius:999px;font:600 16px/1 inherit;font-family:inherit;background:var(--fond);color:var(--titre);cursor:pointer}
+button.plein{background:var(--titre);color:var(--carte)}button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid #2b63a3;outline-offset:2px}
+label{font-size:15px;font-weight:600}
+input{width:100%;height:50px;margin-top:6px;padding:0 16px;border:1px solid var(--trait);border-radius:16px;font:400 17px/1 inherit;font-family:inherit;background:var(--carte);color:var(--titre)}
+</style>
+</head>
+<body><main><header><h1>Relecture</h1><button id="sortir" hidden>Se déconnecter</button></header><div id="zone"><p class="doux">Chargement…</p></div></main>
+<script src="intentions.js?v=1364"></script>
+<script>
+(() => {
+'use strict';
+const IN = window.INTENTIONS, zone = document.getElementById('zone'), sortir = document.getElementById('sortir');
+const MOTIFS = IN.motifs, RAISONS = IN.raisons;
+const SUJETS = { sante: 'Santé', travail: 'Travail', foi: 'Foi', autre: 'Autre' };
+/* tout passe par textContent : le texte d'une demande n'est jamais lu comme du code */
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const dit = t => zone.replaceChildren(el('p', 'doux', t));
+
+function connexion(message) {
+  sortir.hidden = true;
+  const f = el('form'), er = el('p', 'erreur', message || ''), g = el('button', 'plein', 'Continuer avec Google'), ok = el('button', '', 'Se connecter');
+  er.setAttribute('role', 'alert'); g.type = 'button';
+  const champ = (t, type, auto) => { const l = el('label', '', t), i = el('input'); i.type = type; i.autocomplete = auto; l.append(i); return [l, i]; };
+  const [le, e] = champ('E-mail', 'email', 'email'), [lm, m] = champ('Mot de passe', 'password', 'current-password'), boite = el('div');
+  f.append(el('p', 'doux', 'Réservé à l’équipe. Utilisez votre compte Doxologie.'), g, le, lm, boite, er, ok); zone.replaceChildren(f);
+  let jeton = ''; const c = IN.captcha(boite, j => { jeton = j; });
+  g.onclick = () => IN.google().catch(() => { er.textContent = 'La connexion avec Google n’a pas abouti.'; });
+  f.onsubmit = async ev => { ev.preventDefault();
+    if (IN.avecCaptcha && !jeton) { er.textContent = 'Attendez la fin de la vérification.'; return; }
+    ok.disabled = true; er.textContent = '';
+    try { await IN.connexion(e.value.trim(), m.value, jeton || undefined); charger(); }
+    catch (x) { ok.disabled = false; c.refaire(); er.textContent = x.code === 'invalid_credentials' ? 'E-mail ou mot de passe incorrect.' : 'La connexion a échoué. Réessayez.'; } };
+}
+function carte(d) {
+  const a = el('article'), detresse = d.motifs.includes('detresse');
+  if (d.motifs.length && d.etat === 'attente') a.append(el('p', 'motif' + (detresse ? ' grave' : ''), d.motifs.map(x => MOTIFS[x] || x).join(' · ')));
+  if (d.signalements) a.append(el('p', 'motif' + (d.etat === 'masquee' ? ' grave' : ''), `${d.signalements} signalement${d.signalements > 1 ? 's' : ''} (${d.raisons.map(r => RAISONS[r] || r).join(', ')}) · ${d.etat === 'masquee' ? 'masquée' : 'encore visible'}`));
+  a.append(el('h2', '', 'Pour ' + d.nom), el('p', 'doux', [d.type === 'defunt' ? `Défunt, le ${d.deces.slice(0, 10).split('-').reverse().join('/')}` : SUJETS[d.cat], d.conf, d.de ? 'demandé par ' + d.de : 'anonyme', new Date(d.cree_le).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })].join(' · ')));
+  if (d.texte) a.append(el('p', 'texte', d.texte));
+  const b = el('div', 'b'), er = el('p', 'erreur');
+  const bouton = (t, dec, plein, question) => { const x = el('button', plein ? 'plein' : '', t); x.onclick = async () => { if (question && !confirm(question)) return; [...b.children].forEach(y => { y.disabled = true; });
+    try { await IN.decider(d.id, dec); dec === 'bloquer' ? charger() : (a.remove(), zone.children.length || dit('Rien à relire.')); } catch (z) { [...b.children].forEach(y => { y.disabled = false; }); er.textContent = z.code === 'introuvable' ? 'Son auteur l’a retirée.' : 'L’action a échoué. Réessayez.'; } }; b.append(x); };
+  bouton(d.etat === 'attente' ? 'Publier' : d.etat === 'masquee' ? 'Remettre' : 'Garder', 'publier', true, detresse ? 'Le filtre craint un danger. Publier quand même cette demande ?' : '');
+  bouton(d.etat === 'attente' ? 'Refuser' : 'Supprimer', 'refuser');
+  bouton('Bloquer l’auteur', 'bloquer', false, 'Bloquer l’auteur ? Toutes ses demandes seront retirées, et il ne pourra plus en déposer.');
+  a.append(b, er); return a;
+}
+async function charger() {
+  if (!IN.connecte()) return connexion();
+  sortir.hidden = false; dit('Chargement…');
+  try { const l = await IN.aRelire(); l.length ? zone.replaceChildren(...l.map(carte)) : dit('Rien à relire.'); }
+  catch (e) { if (e.code === 'non_connecte') return connexion('Reconnectez-vous.'); dit(e.code === 'reserve' ? 'Ce compte ne fait pas partie de l’équipe de relecture.' : 'Impossible de charger les demandes. Rechargez la page.'); }
+}
+sortir.onclick = async () => { await IN.deconnexion(); connexion(); };
+if (!IN.actif) dit('Le partage des demandes n’est pas encore branché.');
+else IN.retourGoogle.then(ok => ok === false ? connexion('La connexion avec Google n’a pas abouti.') : charger());
+})();
+</script>
+</body></html>

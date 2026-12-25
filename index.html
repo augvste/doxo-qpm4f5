@@ -1,0 +1,280 @@
+<meta charset="utf-8">
+<script>(function(){var V='1364';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem('dxMaj')!==t){sessionStorage.setItem('dxMaj',t);location.replace(location.pathname+'?maj='+t+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+
+<title>Doxologie · l’application</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Doxologie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="v/icones-app/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="v/icones-app/icone-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto:wght@400;500&amp;display=swap"></noscript>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="app.css?v=1364">
+<style>
+html,body{margin:0;height:100%;background:#e9e5dc}
+:root[data-dx="sombre"] body{background:#0c0c0d}
+.coque{height:100%;display:flex;align-items:center;justify-content:center;gap:44px;padding:20px;font-family:Inter,system-ui,sans-serif}
+.panneau{width:270px;flex:none;align-self:center;max-height:calc(100vh - 40px);overflow:auto;background:var(--carte);color:var(--texte);border:1px solid var(--trait);border-radius:22px;padding:20px}
+.panneau h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--titre);line-height:1.1}
+.panneau h1 em{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;color:var(--or)}
+.panneau p{font-size:13px;color:var(--doux);line-height:1.5;margin:8px 0 14px}
+.panneau .et{margin:16px 0 6px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--doux)}
+.panneau .s3{display:flex;padding:3px;border-radius:12px;background:var(--gris)}
+.panneau .s3 button{flex:1;height:34px;border-radius:9px;font-size:13.5px;font-weight:600;text-align:center;color:var(--titre)}
+.panneau .s3 button[aria-pressed="true"]{background:var(--titre);color:var(--fond)}
+.panneau .lien{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:9px;font-size:13.5px;color:var(--titre)}
+.panneau .lien:hover{background:var(--gris)}
+.panneau .lien[aria-current="true"]{background:var(--titre);color:var(--fond);font-weight:600}
+.panneau a.ancien{display:block;margin-top:14px;font-size:13px;color:var(--or);font-weight:600}
+.tel{position:relative;flex:none;width:418px;height:872px;border-radius:64px;background:#0b0b0c;padding:14px;box-shadow:0 0 0 2px #2a2a2c,0 40px 80px -30px rgba(0,0,0,.55),inset 0 0 0 1px #3a3a3c;transform-origin:center}
+.ecran{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden}
+.ilot{position:absolute;top:11px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:100;pointer-events:none}
+.statut{position:absolute;left:0;right:0;top:0;height:50px;padding:17px 34px 0 44px;display:flex;justify-content:space-between;font:600 16px Inter,sans-serif;z-index:99;pointer-events:none;color:var(--titre)}
+.statut .ic{display:flex;gap:6px;align-items:center}
+.barre-bas{position:absolute;bottom:8px;left:50%;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:var(--titre);opacity:.85;z-index:99;pointer-events:none}
+@media (max-width:620px){
+  html,body{background:var(--fond)}
+  /* app fixée aux quatre bords : sur iPhone (écran d'accueil, barre d'état transparente), « 100 % » de hauteur
+     oublie la barre d'état et laisse une bande vide en bas */
+  .coque{padding:0;display:block;position:absolute;inset:0;height:auto}
+  /* iOS 26, app ajoutée à l'écran d'accueil (barre d'état transparente) : iOS compte la fenêtre trop courte
+     de la hauteur de la barre d'état et laisse une bande blanche en bas. Contournement : la page est
+     allongée d'autant, et l'app (en position absolue sur la page) la remplit jusqu'en bas. */
+  html{position:relative;height:auto;min-height:calc(100% + env(safe-area-inset-top,0px))}
+  body{height:auto}
+  .panneau,.ilot,.statut,.barre-bas{display:none}
+  .tel{width:100%;height:100%;border-radius:0;padding:0;box-shadow:none;background:transparent;transform:none!important;margin:0!important}
+  .ecran{width:100%;height:100%;border-radius:0}
+  .app .haut{padding-top:calc(env(safe-area-inset-top,0px) + 4px);height:calc(env(safe-area-inset-top,0px) + 58px)}
+  /* menu du bas un peu plus haut sur iPhone, au-dessus de la barre d'accueil */
+  :root{--bas:calc(max(env(safe-area-inset-bottom,0px), 12px) + 14px)}
+}
+</style>
+<div class="coque">
+  <aside class="panneau" aria-label="Commandes du prototype">
+    <h1>Doxologie <em>l’application</em></h1>
+    <p>Prototype interactif repris de l’app iPhone. Touchez l’écran comme sur un téléphone.</p>
+    <div class="et">Apparence</div>
+    <div class="s3" id="s-theme"><button data-t="auto">Auto</button><button data-t="clair">Clair</button><button data-t="sombre">Sombre</button><button data-t="profond">Profond</button></div>
+    <div class="et">Écrans</div>
+    <nav id="p-liste"></nav>
+  </aside>
+  <div class="tel" id="tel">
+    <div class="ecran">
+      <div class="ilot"></div>
+      <div class="statut"><span id="heure">9:41</span><span class="ic">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg>
+      </span></div>
+      <div class="app" id="app">
+        <main class="defile" id="defile"></main>
+        <div id="surcouche"></div>
+        <div class="flou-haut" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <header class="haut" id="haut"></header>
+        <nav class="onglets" id="onglets" aria-label="Navigation de l’application"></nav>
+        <div class="bulle" id="bulle" role="status"></div>
+        <style>#lancement-video::-webkit-media-controls,#lancement-video::-webkit-media-controls-panel,#lancement-video::-webkit-media-controls-start-playback-button,#lancement-video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0}</style>
+        <div id="lancement" aria-label="Doxologie" style="position:absolute;inset:0;z-index:200;background:#fbfbfb;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease;cursor:pointer">
+          <video id="lancement-video" src="v/lancement7.mp4?v=1" data-image="v/lancement4-fin.jpg" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;opacity:0"></video>
+          <svg id="lancement-cadre" viewBox="0 0 310 310" aria-hidden="true" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none"><path d="M307 3H3V307H307V3H3V307H307V3" fill="none" stroke="#750001" stroke-width="6" stroke-linejoin="miter" stroke-linecap="butt" pathLength="2" stroke-dasharray="0 2"/></svg>
+        </div>
+      </div>
+      <div class="barre-bas"></div>
+    </div>
+  </div>
+</div>
+<script src="fond.js?v=508"></script>
+<script src="videos.js?v=508"></script>
+<script src="donnees.js?v=704"></script>
+<script src="bible/bible.js?v=5"></script>
+<script src="bible/edition-matthieu.js?v=2"></script>
+<script src="bible/edition-marc.js?v=1"></script>
+<script src="bible/edition-luc.js?v=1"></script>
+<script src="bible/edition-jean.js?v=1"></script>
+<script src="bible/edition-ancien.js?v=4"></script>
+<script src="bible/edition-nouveau.js?v=3"></script>
+<script src="bible/intertitres.js?v=2"></script>
+<script src="bible/intertitres-ancien.js?v=1"></script>
+<script src="bible/introductions.js?v=3"></script>
+<script src="bible/synopses.js?v=3"></script>
+<script src="bible/versets-jour.js?v=1"></script>
+<script src="bible/prologue.js?v=4"></script>
+<script src="bible/partage-fonds.js?v=2"></script>
+<script src="bible/scenes.js?v=5"></script>
+<script src="suggestions.js?v=1"></script>
+<script src="lieux-saints.js?v=3"></script>
+<script src="precharge.js?v=608"></script>
+<script>
+/* panneau du prototype (ordinateur) */
+const ECRANS = [['aujourdhui','Aujourd’hui'],['saint-alypios','Vie d’un saint'],['saints','Vies des saints du jour'],['lecture-evangile','L’Évangile du jour'],['lecture-apotre','L’Apôtre du jour'],['hymnographie','Hymnographie'],['videos','Nos vidéos'],['carte-paroisses','Carte'],['liste-paroisses','Paroisses'],['liste-saints','Saints gaulois'],['liste-reliques','Reliques'],['bible','Bible'],['calendrier','Calendrier'],['prieres','Prières'],['priere-soir','Prières du soir'],['parametres','Paramètres']];
+document.getElementById('p-liste').innerHTML = ECRANS.map(([h,l]) => `<button class="lien" data-h="${h}">${l}</button>`).join('');
+document.getElementById('p-liste').onclick = e => { const b = e.target.closest('[data-h]'); if (b) window.dxAller(b.dataset.h); };
+window.dxEcran = (nom, p) => { const h = nom + (p ? '-' + p : ''); document.querySelectorAll('#p-liste .lien').forEach(b => b.setAttribute('aria-current', b.dataset.h === h)); };
+window.dxThemeChange = t => document.querySelectorAll('#s-theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+document.getElementById('s-theme').onclick = e => { const b = e.target.closest('[data-t]'); if (b) window.dxTheme(b.dataset.t); };
+function heure(){ const d = new Date(); document.getElementById('heure').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0'); }
+heure(); setInterval(heure, 30000);
+function ajuster(){ const t = document.getElementById('tel'); if (innerWidth <= 620) return; const k = Math.min(1, (innerHeight - 40) / 872); t.style.transform = k < 1 ? `scale(${k})` : ''; t.style.margin = k < 1 ? `${-(872*(1-k))/2}px ${-(418*(1-k))/2}px` : ''; }
+addEventListener('resize', ajuster); ajuster();
+/* animation du logo au lancement : à la fin de la vidéo (ou au toucher), le logo glisse
+   vers sa place dans la barre du haut pendant que le fond blanc s'efface */
+(function(){
+  const l = document.getElementById('lancement'), v = document.getElementById('lancement-video');
+  const app = document.getElementById('app');
+  let fini = false;
+  // fond du lancement selon le thème (même réglage que l'app : Auto, Clair ou Sombre)
+  let theme = 'auto'; try { theme = JSON.parse(localStorage.getItem('dx2-theme')) || 'auto'; } catch (e) {}
+  const sombre = theme === 'sombre' || theme === 'profond' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  if (sombre) {
+    /* « Sombre » choisi : gris nuit ; « Noir » ou « Auto » (téléphone en sombre) : noir pur, comme l'app */
+    const noir = theme !== 'sombre';
+    l.style.background = noir ? '#000' : '#101010';   // même fond que la vidéo
+    v.dataset.image = noir ? 'v/lancement4-noir-fin.jpg' : 'v/lancement4-sombre-fin.jpg'; v.src = noir ? 'v/lancement7-noir.mp4?v=1' : 'v/lancement7-sombre.mp4?v=1';
+  }
+  /* trait rouge du cadre, dessiné en vectoriel par-dessus la vidéo (net à toute taille) et réglé sur son temps :
+     un seul trait part du coin en haut à droite, tourne dans le sens inverse des aiguilles d'une montre,
+     sa queue avance deux fois moins vite que sa tête, et le cadre se ferme au bout de 1,95 s */
+  const cadre = document.getElementById('lancement-cadre'), trait = cadre.querySelector('path');
+  const placer = () => {                          // même cadrage que la vidéo (1080 × 2336, « cover ») : logo de 310 px
+    const W = l.clientWidth, H = l.clientHeight, e = Math.max(W / 1080, H / 2336), t = 310 * e;   // taille réelle de l'écran de lancement
+    cadre.style.width = cadre.style.height = t + 'px';
+    /* la vidéo ne contient que la zone du logo (420 × 420 de l'image d'origine, agrandie 3 fois pour rester nette) : on la pose au centre */
+    const z = 420 * e; v.style.width = v.style.height = z + 'px';
+    v.style.transform = `translate(${(W / 2 - z / 2).toFixed(2)}px,${(H / 2 - z / 2).toFixed(2)}px)`;
+    cadre.style.transform = `translate(${(W / 2 + .5 * e - t / 2).toFixed(2)}px,${(H / 2 - 1.5 * e - t / 2).toFixed(2)}px)`;
+  };
+  placer(); addEventListener('resize', placer);
+  /* sur iPhone, la hauteur de l'écran change encore après le chargement (barres de Safari, écran d'accueil) : on recale le trait */
+  if (window.ResizeObserver) new ResizeObserver(placer).observe(l);
+  if (window.visualViewport) visualViewport.addEventListener('resize', placer);
+  v.addEventListener('loadedmetadata', placer); v.addEventListener('playing', placer);
+  const courbe = x => { const c = (a, b, s) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
+    let lo = 0, hi = 1, s = x; for (let k = 0; k < 30; k++) { s = (lo + hi) / 2; if (c(.25, .45, s) < x) lo = s; else hi = s; } return c(.05, 1, s); };
+  const T0 = 2.15, TD = 1.95;   // vidéo : 0,5 s d'introduction en plus (le D se dessine en entier)
+  const suivre = () => {
+    if (!cadre.isConnected) return;
+    const tau = (v.currentTime - T0) / TD, p = tau <= 0 ? 0 : tau >= 1 ? 1 : courbe(tau);
+    trait.setAttribute('stroke-dasharray', p ? `${p} 3` : '0 3'); trait.setAttribute('stroke-dashoffset', -p);
+    trait.setAttribute('stroke-linecap', p >= 1 ? 'square' : 'butt');   // cadre fermé : le coin de départ (en haut à droite) est rempli, sans encoche
+    requestAnimationFrame(suivre);
+  };
+  if (sombre) trait.setAttribute('stroke', '#750001');
+  requestAnimationFrame(suivre);
+  /* pendant l'animation du logo, toutes les images de l'app se chargent (6 à la fois) et se décodent :
+     ensuite, chaque page s'affiche sans attendre ses images */
+  const charge = new Promise(fin => {
+    const liste = (window.PRECHARGE || []).slice(); let n = 0, enCours = 0;
+    if (!liste.length) return fin();
+    const garde = window.__precharge = [];                       // on garde les images en mémoire
+    const suivante = () => {
+      if (!liste.length) { if (!enCours) fin(); return; }
+      const im = new Image(); im.src = liste.shift(); enCours++; garde.push(im);
+      let vu = false; const ok = () => { if (vu) return; vu = true; enCours--; n++; if (im.decode && im.naturalWidth) im.decode().catch(() => {}); suivante(); };
+      im.onload = im.onerror = ok; setTimeout(ok, 8000); if (im.complete) ok();
+    };
+    setTimeout(() => { for (let k = 0; k < 6; k++) suivante(); }, 150);   // la vidéo démarre d'abord
+  });
+  const avance = new Image(); avance.src = 'v/logo-couleur.svg';     // logo chargé et décodé d'avance : aucun accroc au départ
+  avance.decode && avance.decode().catch(() => {});
+  const fermer = () => {
+    if (fini) return; fini = true;
+    const cible = document.querySelector('#haut .logo img');
+    const ra = app.getBoundingClientRect(), k = ra.width / app.offsetWidth || 1;
+    if (!cible || matchMedia('(prefers-reduced-motion: reduce)').matches) { l.classList.add('part'); l.style.opacity = '0'; setTimeout(() => l.remove(), 480); return; }
+    const rc = cible.getBoundingClientRect();
+    // logo de la vidéo : 154/540 de la largeur, centré à 50 % de la hauteur (cadrage « cover »)
+    const W = app.offsetWidth, H = app.offsetHeight, ech = Math.max(W / 540, H / 1166);
+    const taille = 154 * ech, cx = W / 2, cy = H / 2 + (583 - 583) * ech;
+    // le logo est posé à sa place finale ; on l'anime depuis le centre (transformations seulement)
+    const fx = (rc.left - ra.left) / k, fy = (rc.top - ra.top) / k, fw = rc.width / k, fh = rc.height / k;
+    // le logo (même SVG que la vidéo) garde sa grande taille et se réduit en vol : il reste net
+    const img = document.createElement('img');
+    img.decoding = 'sync'; img.src = 'v/logo-couleur.svg'; img.alt = '';
+    img.style.cssText = `position:absolute;z-index:201;left:0;top:0;width:${taille}px;height:${taille}px;transform-origin:0 0;pointer-events:none;will-change:transform;backface-visibility:hidden`;
+    // position par le centre (px, py) et la taille visible z
+    const P = (px, py, z) => `translate3d(${(px - z / 2).toFixed(2)}px,${(py - z / 2).toFixed(2)}px,0) scale(${(z / taille).toFixed(4)})`;
+    const ex = fx + fw / 2, ey = fy + fh / 2;               // centre d'arrivée
+    img.style.transform = P(cx, cy, taille);
+    app.appendChild(img);
+    cible.style.visibility = 'hidden';
+    // trajet fluide : un seul mouvement continu, en arc léger, du centre jusqu'à sa place dans la barre du haut
+    // (départ doux, vitesse régulière, arrivée très douce ; la taille diminue en même temps, sans à-coup)
+    const duree = 1150, T_FONDU = 300;
+    const bezier = (x1, y1, x2, y2) => x => {                       // courbe d'accélération (comme en CSS)
+      const c = (a, b, s) => 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3;
+      let lo = 0, hi = 1, s = x;
+      for (let k = 0; k < 30; k++) { s = (lo + hi) / 2; if (c(x1, x2, s) < x) lo = s; else hi = s; }
+      return c(y1, y2, s);
+    };
+    const doux = bezier(.36, 0, .22, 1);                                  // démarre en douceur, glisse, se pose lentement
+    const cub = (a, b, c, d, s) => { const r = 1 - s; return r * r * r * a + 3 * r * r * s * b + 3 * r * s * s * c + s * s * s * d; };
+    const c1x = cx - (cx - ex) * .08, c1y = cy - taille * .22;         // il se soulève à peine
+    const c2x = ex + (cx - ex) * .28, c2y = ey + (cy - ey) * .08;      // puis file en arc vers sa place
+    const images = [];
+    for (let n = 0; n <= 240; n++) {
+      const u = doux(n / 240), zt = doux(Math.min(1, n / 240 * 1.08)); // la taille arrive un rien avant la position
+      const x = cub(cx, c1x, c2x, ex, u), y = cub(cy, c1y, c2y, ey, u), z = taille * Math.pow(fw / taille, zt);
+      images.push({ transform: `translate3d(${(x - z / 2).toFixed(3)}px,${(y - z / 2).toFixed(3)}px,0) scale(${(z / taille).toFixed(5)})` });
+    }
+    const finir = () => { cible.style.visibility = ''; img.remove(); l.remove(); };
+    // on attend que le logo soit prêt à l'écran, puis deux images d'affichage, pour partir sans saccade
+    const partir = () => {
+      v.style.visibility = 'hidden'; cadre.style.visibility = 'hidden';
+      l.classList.add('part');                                   // le héros commence maintenant (premier saint depuis le début)
+      app.classList.add('heros-ouverture'); setTimeout(() => app.classList.remove('heros-ouverture'), 6000);   // texte du saint après son image
+      const anim = img.animate(images, { duration: duree, fill: 'forwards' });
+      l.style.willChange = 'opacity'; l.style.transition = `opacity .7s cubic-bezier(.4,0,.2,1) ${T_FONDU / 1000}s`; l.style.opacity = '0';
+      anim.onfinish = finir;
+      setTimeout(finir, duree + 400);
+    };
+    const pret = img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+    let parti = false; const go = () => { if (!parti) { parti = true; partir(); } };
+    Promise.race([pret, new Promise(r => setTimeout(r, 200))]).then(() => { requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 60); });
+  };
+  let attend = false;
+  const auto = () => { if (fini || attend) return; attend = true; Promise.race([charge, new Promise(r => setTimeout(r, 2500))]).then(fermer); };
+  v.addEventListener('ended', auto);
+  // le logo de la vidéo a fini de se dessiner vers 4,1 s : il décolle aussitôt, sans rester figé
+  const FIN_DESSIN = 4.5;
+  let minuterie = 0;
+  const caler = () => { clearTimeout(minuterie); if (fini || v.paused) return; minuterie = setTimeout(auto, Math.max(0, (FIN_DESSIN - v.currentTime) * 1000 / (v.playbackRate || 1))); };
+  const montrer = () => { v.style.opacity = ''; }; v.addEventListener('playing', montrer);
+  /* la vidéo a pu démarrer avant ce script (fichiers en cache) : on la montre et on cale la suite tout de suite */
+  if (!v.paused && v.currentTime > 0) { montrer(); setTimeout(() => { placer(); caler(); }, 0); }   // rien avant la première image : le D se dessine depuis le début
+  v.addEventListener('playing', caler);
+  v.addEventListener('timeupdate', () => { if (v.currentTime >= FIN_DESSIN) auto(); else caler(); });
+  v.addEventListener('error', () => setTimeout(auto, 1200));
+  l.addEventListener('click', fermer);
+  /* lecture refusée (mode économie d'énergie sur iPhone) : on remplace la vidéo par son image finale, sans bouton lecture */
+  const sansVideo = () => { if (!v.isConnected) return; const im = new Image(); im.src = v.dataset.image; im.alt = ''; im.style.cssText = 'width:100%;height:100%;object-fit:cover'; v.replaceWith(im); };
+  const p = v.play && v.play(); if (p && p.catch) p.catch(() => { sansVideo(); setTimeout(auto, 1600); });
+  setTimeout(fermer, 8000);
+})();
+</script>
+<script src="anglais.js?v=1364"></script>
+<script src="gaules-img.js?v=508"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="intentions.js?v=1364"></script>
+<script src="app.js?v=1364"></script>
+<script>
+/* mise à jour automatique : l'app ajoutée à l'écran d'accueil garde sa propre copie et ne se recharge pas d'elle-même.
+   À l'ouverture et à chaque retour dans l'app, on regarde la version en ligne ; si elle est plus récente, on recharge sans cache. */
+(function(){
+  const actuelle = (document.querySelector('script[src^="app.js"]').getAttribute('src').match(/v=(\d+)/) || [])[1];
+  const verifier = () => fetch(location.pathname + '?verif=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
+    const enLigne = (t.match(/app\.js\?v=(\d+)/) || [])[1];
+    if (!(enLigne && actuelle && +enLigne > +actuelle)) return;
+    const l = document.getElementById('lancement'), v = document.getElementById('lancement-video');
+    const tot = !l || !v || v.currentTime < .8;                     // tout début du lancement : on recharge sans que cela se voie
+    if (tot && !(l && l.classList.contains('part'))) location.replace(location.pathname + '?maj=' + enLigne + location.hash);
+    else if (!l) location.replace(location.pathname + '?maj=' + enLigne + location.hash);
+  }).catch(() => {});
+  verifier();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verifier(); });
+})();
+</script>

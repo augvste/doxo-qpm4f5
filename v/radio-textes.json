@@ -1,0 +1,1108 @@
+{
+ "byzantins/001": {
+  "langue": "grec",
+  "original": "Οἱ τὰ Χερουβεὶμ μυστικῶς εἰκονίζοντες,\nκαὶ τῇ ζωοποιῷ Τριάδι τὸν τρισάγιον ὕμνον προσᾴδοντες,\nπᾶσαν τὴν βιωτικὴν ἀποθώμεθα μέριμναν.\n\nὩς τὸν Βασιλέα τῶν ὅλων ὑποδεξόμενοι,\nταῖς ἀγγελικαῖς ἀοράτως δορυφορούμενον τάξεσιν.\nἈλληλούϊα, ἀλληλούϊα, ἀλληλούϊα.",
+  "fr": "Nous qui mystiquement figurons les chérubins\net chantons à la vivifiante Trinité l’hymne trois fois sainte,\ndéposons maintenant tout souci du monde.\n\nAfin de recevoir le Roi de toutes choses,\ninvisiblement escorté des armées angéliques.\nAlléluia, alléluia, alléluia.",
+  "source": "Hymne chérubique, Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Papanikolaou (mélodie contemporaine) ; texte de Justin II, 574",
+  "contexte": "Chantée à la Divine Liturgie pendant la Grande Entrée, quand le prêtre porte le pain et le vin à l'autel. Les fidèles s'unissent aux anges et « déposent tout souci du monde » pour accueillir le Christ qui vient."
+ },
+ "byzantins/002": {
+  "langue": "grec",
+  "original": "Δόξα Πατρὶ καὶ Υἱῷ καὶ Ἁγίῳ Πνεύματι.\nΤαῖς τῶν Ἀποστόλων πρεσβείαις, Ἐλεῆμον,\nἐξάλειψον τὰ πλήθη τῶν ἐμῶν ἐγκλημάτων.\n\nΚαὶ νῦν καὶ ἀεὶ καὶ εἰς τοὺς αἰῶνας τῶν αἰώνων. Ἀμήν.\nΤαῖς τῆς Θεοτόκου πρεσβείαις, Ἐλεῆμον,\nἐξάλειψον τὰ πλήθη τῶν ἐμῶν ἀνομημάτων.\n\nἘλεῆμον, ἐλέησόν με, ὁ Θεός, κατὰ τὸ μέγα ἔλεός σου,\nκαὶ κατὰ τὸ πλῆθος τῶν οἰκτιρμῶν σου ἐξάλειψον τὸ ἀνόμημά μου.\n\nἈναστὰς ὁ Ἰησοῦς ἀπὸ τοῦ τάφου, καθὼς προεῖπεν,\nἔδωκεν ἡμῖν τὴν αἰώνιον ζωὴν καὶ μέγα ἔλεος.",
+  "fr": "Gloire au Père, et au Fils, et au Saint-Esprit.\nPar les prières des Apôtres, ô Miséricordieux,\nefface la multitude de mes fautes.\n\nMaintenant et toujours et aux siècles des siècles. Amen.\nPar les prières de la Mère de Dieu, ô Miséricordieux,\nefface la multitude de mes iniquités.\n\nAie pitié de moi, ô Dieu, toi le Miséricordieux, selon ta grande miséricorde,\net selon l'abondance de ta compassion efface mon iniquité.\n\nJésus, ressuscité du tombeau comme il l'avait annoncé,\nnous a donné la vie éternelle et la grande miséricorde.",
+  "source": "Orthros (matines) du dimanche, après le psaume 50",
+  "aVerifier": true,
+  "auteurDate": "Tradition byzantine, Octoèque",
+  "contexte": "Chantés aux matines du dimanche, après le psaume 50 de pénitence : on y demande le pardon par l'intercession des apôtres et de la Mère de Dieu, avant le canon."
+ },
+ "byzantins/003": {
+  "langue": "grec",
+  "original": "Ἐξεγέρθητι, Κύριε ὁ Θεός μου, ὑψωθήτω ἡ χείρ σου,\nὅτι σὺ βασιλεύσεις εἰς τοὺς αἰῶνας.\n\nΣτίχ. Ἐξομολογήσομαί σοι, Κύριε, ἐν ὅλῃ καρδίᾳ μου,\nδιηγήσομαι πάντα τὰ θαυμάσιά σου.",
+  "fr": "Lève-toi, Seigneur mon Dieu, que ta main se lève,\ncar tu règneras dans les siècles.\n\nVerset. Je te rendrai grâce, Seigneur, de tout mon cœur,\nje raconterai toutes tes merveilles.",
+  "source": "Prokimenon des matines du dimanche, ton 2 (Octoèque ; psaume 9)",
+  "aVerifier": true,
+  "auteurDate": "Tradition byzantine, Octoèque",
+  "contexte": "Chanté aux matines du dimanche, juste avant la lecture de l'Évangile de la Résurrection : un verset de psaume qui annonce et prépare la lecture."
+ },
+ "byzantins/004": {
+  "langue": "grec",
+  "original": "Θεὸς Κύριος καὶ ἐπέφανεν ἡμῖν·\nεὐλογημένος ὁ ἐρχόμενος ἐν ὀνόματι Κυρίου.\n\nΣτίχ. α΄. Ἐξομολογεῖσθε τῷ Κυρίῳ, ὅτι ἀγαθός,\nὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ.\n\nΣτίχ. β΄. Πάντα τὰ ἔθνη ἐκύκλωσάν με,\nκαὶ τῷ ὀνόματι Κυρίου ἠμυνάμην αὐτούς.\n\nΣτίχ. γ΄. Παρὰ Κυρίου ἐγένετο αὕτη,\nκαὶ ἔστι θαυμαστὴ ἐν ὀφθαλμοῖς ἡμῶν.\n\nἈπολυτίκιον. Ἦχος β΄.\nὍτε κατῆλθες πρὸς τὸν θάνατον, ἡ Ζωὴ ἡ ἀθάνατος,\nτότε τὸν ᾅδην ἐνέκρωσας τῇ ἀστραπῇ τῆς Θεότητος·\nὅτε δὲ καὶ τοὺς τεθνεῶτας ἐκ τῶν καταχθονίων ἀνέστησας,\nπᾶσαι αἱ Δυνάμεις τῶν ἐπουρανίων ἐκραύγαζον·\nΖωοδότα Χριστὲ ὁ Θεὸς ἡμῶν, δόξα σοι.\n\nΘεοτοκίον.\nὙπερευλογημένη ὑπάρχεις, Θεοτόκε Παρθένε·\nδιὰ γὰρ τοῦ ἐκ σοῦ σαρκωθέντος ὁ ᾅδης ᾐχμαλώτισται,\nὁ Ἀδὰμ ἀνακέκληται, ἡ κατάρα νενέκρωται,\nἡ Εὔα ἠλευθέρωται, ὁ θάνατος τεθανάτωται,\nκαὶ ἡμεῖς ἐζωοποιήθημεν.\nΔιὸ ἀνυμνοῦντες βοῶμεν· Εὐλογητὸς Χριστὸς ὁ Θεὸς ἡμῶν,\nὁ οὕτως εὐδοκήσας, δόξα σοι.",
+  "fr": "Le Seigneur est Dieu, et il nous est apparu :\nbéni soit celui qui vient au nom du Seigneur.\n\nVerset 1. Rendez grâce au Seigneur, car il est bon,\ncar éternelle est sa miséricorde.\n\nVerset 2. Toutes les nations m'ont encerclé,\net au nom du Seigneur je les ai repoussées.\n\nVerset 3. C'est là l'œuvre du Seigneur,\nune merveille à nos yeux.\n\nTropaire de la Résurrection, ton 2.\nQuand tu descendis vers la mort, toi la Vie immortelle,\ntu mis à mort l'enfer par l'éclair de ta divinité ;\net quand tu ressuscitas les morts des profondeurs de la terre,\ntoutes les Puissances des cieux s'écrièrent :\nChrist notre Dieu, qui donnes la vie, gloire à toi !\n\nThéotokion.\nTu es bénie par-dessus tout, Vierge Mère de Dieu :\npar Celui qui s'est incarné de toi, l'enfer est fait captif,\nAdam est rappelé, la malédiction est abolie,\nÈve est délivrée, la mort est mise à mort,\net nous avons reçu la vie.\nC'est pourquoi nous chantons et nous écrions : Béni sois-tu, Christ notre Dieu,\nà qui il a plu qu'il en soit ainsi, gloire à toi !",
+  "source": "Orthros du dimanche, ton 2 (Octoèque)",
+  "aVerifier": true,
+  "auteurDate": "Octoèque, attribué à saint Jean Damascène, VIIIe s.",
+  "contexte": "Ouverture des matines : « Le Seigneur est Dieu et il nous est apparu » salue la venue du Christ, suivi du tropaire de la Résurrection du ton de la semaine et des cathismes (petits tropaires chantés entre les psaumes)."
+ },
+ "byzantins/005": {
+  "langue": "grec",
+  "original": "Πᾶσα πνοὴ αἰνεσάτω τὸν Κύριον.\nΑἰνεῖτε τὸν Κύριον ἐκ τῶν οὐρανῶν, αἰνεῖτε αὐτὸν ἐν τοῖς ὑψίστοις.\nΣοὶ πρέπει ὕμνος τῷ Θεῷ.\n\nἙωθινὸν ια΄.\nΦανερῶν σεαυτὸν τοῖς Μαθηταῖς, Σωτήρ, μετὰ τὴν Ἀνάστασιν,\nδίδως Σίμωνι τῶν προβάτων τὴν νομήν, εἰς ἀγάπης ἀντέκτισιν,\nτὴν τῆς ποιμαντικῆς ἐπιμέλειαν ἀπαιτῶν· διὸ καὶ ἔλεγες·\nΕἰ φιλεῖς με, Πέτρε, ποίμαινε τὰ ἀρνία μου, ποίμαινε τὰ πρόβατά μου.\nὉ δὲ εὐθὺς τὸ φιλόστοργον ἐπιδεικνύμενος, περὶ τοῦ ἄλλου Μαθητοῦ ἐπυνθάνετο·\nὧν ταῖς πρεσβείαις, Χριστέ, τὴν ποίμνην σου φύλαττε,\nἀπὸ λύκων λυμαινομένων αὐτήν.\n\nΘεοτοκίον.\nὙπερευλογημένη ὑπάρχεις, Θεοτόκε Παρθένε·\nδιὰ γὰρ τοῦ ἐκ σοῦ σαρκωθέντος ὁ ᾅδης ᾐχμαλώτισται,\nὁ Ἀδὰμ ἀνακέκληται, ἡ κατάρα νενέκρωται,\nἡ Εὔα ἠλευθέρωται, ὁ θάνατος τεθανάτωται,\nκαὶ ἡμεῖς ἐζωοποιήθημεν.\nΔιὸ ἀνυμνοῦντες βοῶμεν· Εὐλογητὸς Χριστὸς ὁ Θεὸς ἡμῶν,\nὁ οὕτως εὐδοκήσας, δόξα σοι.\n\nΔοξολογία.\nΔόξα σοι τῷ δείξαντι τὸ φῶς.\nΔόξα ἐν ὑψίστοις Θεῷ, καὶ ἐπὶ γῆς εἰρήνη, ἐν ἀνθρώποις εὐδοκία.\n\nὙμνοῦμέν σε, εὐλογοῦμέν σε, προσκυνοῦμέν σε,\nδοξολογοῦμέν σε, εὐχαριστοῦμέν σοι διὰ τὴν μεγάλην σου δόξαν.\n\nΚύριε Βασιλεῦ, ἐπουράνιε Θεέ, Πάτερ παντοκράτορ·\nΚύριε Υἱὲ μονογενές, Ἰησοῦ Χριστέ, καὶ Ἅγιον Πνεῦμα.\n\nΚύριε ὁ Θεός, ὁ Ἀμνὸς τοῦ Θεοῦ, ὁ Υἱὸς τοῦ Πατρός,\nὁ αἴρων τὴν ἁμαρτίαν τοῦ κόσμου, ἐλέησον ἡμᾶς,\nὁ αἴρων τὰς ἁμαρτίας τοῦ κόσμου.\n\nΠρόσδεξαι τὴν δέησιν ἡμῶν,\nὁ καθήμενος ἐν δεξιᾷ τοῦ Πατρός, καὶ ἐλέησον ἡμᾶς.\n\nὍτι σὺ εἶ μόνος Ἅγιος, σὺ εἶ μόνος Κύριος,\nἸησοῦς Χριστός, εἰς δόξαν Θεοῦ Πατρός. Ἀμήν.\n\nΚαθ' ἑκάστην ἡμέραν εὐλογήσω σε,\nκαὶ αἰνέσω τὸ ὄνομά σου εἰς τὸν αἰῶνα καὶ εἰς τὸν αἰῶνα τοῦ αἰῶνος.\n\nΚαταξίωσον, Κύριε, ἐν τῇ ἡμέρᾳ ταύτῃ\nἀναμαρτήτους φυλαχθῆναι ἡμᾶς.\n\nΕὐλογητὸς εἶ, Κύριε, ὁ Θεὸς τῶν πατέρων ἡμῶν,\nκαὶ αἰνετὸν καὶ δεδοξασμένον τὸ ὄνομά σου εἰς τοὺς αἰῶνας. Ἀμήν.\n\nΓένοιτο, Κύριε, τὸ ἔλεός σου ἐφ' ἡμᾶς,\nκαθάπερ ἠλπίσαμεν ἐπὶ σέ.\n\nΕὐλογητὸς εἶ, Κύριε, δίδαξόν με τὰ δικαιώματά σου. (ἐκ γ΄)\n\nΚύριε, καταφυγὴ ἐγενήθης ἡμῖν ἐν γενεᾷ καὶ γενεᾷ.\nἘγὼ εἶπα· Κύριε, ἐλέησόν με, ἴασαι τὴν ψυχήν μου, ὅτι ἥμαρτόν σοι.\n\nΚύριε, πρὸς σὲ κατέφυγον,\nδίδαξόν με τοῦ ποιεῖν τὸ θέλημά σου, ὅτι σὺ εἶ ὁ Θεός μου.\n\nὍτι παρὰ σοὶ πηγὴ ζωῆς, ἐν τῷ φωτί σου ὀψόμεθα φῶς.\nΠαράτεινον τὸ ἔλεός σου τοῖς γινώσκουσί σε.\n\nἍγιος ὁ Θεός, Ἅγιος ἰσχυρός, Ἅγιος ἀθάνατος, ἐλέησον ἡμᾶς. (ἐκ γ΄)\n\nΔόξα Πατρὶ καὶ Υἱῷ καὶ Ἁγίῳ Πνεύματι,\nκαὶ νῦν καὶ ἀεὶ καὶ εἰς τοὺς αἰῶνας τῶν αἰώνων. Ἀμήν.\nἍγιος ἀθάνατος, ἐλέησον ἡμᾶς.\n\nἍγιος ὁ Θεός, Ἅγιος ἰσχυρός, Ἅγιος ἀθάνατος, ἐλέησον ἡμᾶς.\n\nἈναστὰς ἐκ τοῦ μνημείου, καὶ τὰ δεσμὰ διαρρήξας τοῦ ᾅδου,\nἔλυσας τὸ κατάκριμα τοῦ θανάτου, Κύριε,\nπάντας ἐκ τῶν παγίδων τοῦ ἐχθροῦ ῥυσάμενος·\nἐμφανίσας σεαυτὸν τοῖς Ἀποστόλοις σου, ἐξαπέστειλας αὐτοὺς ἐπὶ τὸ κήρυγμα·\nκαὶ δι' αὐτῶν τὴν εἰρήνην σου παρέσχες τῇ οἰκουμένῃ, μόνε πολυέλεε.",
+  "fr": "Que tout ce qui respire loue le Seigneur.\nLouez le Seigneur du haut des cieux, louez-le dans les hauteurs.\nÀ toi, ô Dieu, convient la louange.\n\nÉothinon 11.\nTe manifestant à tes disciples après la Résurrection, ô Sauveur,\ntu confies à Simon la garde des brebis, en retour de son amour,\nlui demandant de prendre soin du troupeau ; c'est pourquoi tu disais :\nSi tu m'aimes, Pierre, pais mes agneaux, pais mes brebis.\nEt lui, montrant aussitôt sa tendre affection, interrogea au sujet de l'autre disciple.\nPar leurs prières, ô Christ, garde ton troupeau\ndes loups qui veulent le ravager.\n\nThéotokion.\nTu es bénie par-dessus tout, Vierge Mère de Dieu :\npar Celui qui s'est incarné de toi, l'enfer est fait captif,\nAdam est rappelé, la malédiction est abolie,\nÈve est délivrée, la mort est mise à mort,\net nous avons reçu la vie.\nC'est pourquoi nous chantons et nous écrions : Béni sois-tu, Christ notre Dieu,\nà qui il a plu qu'il en soit ainsi, gloire à toi !\n\nGrande Doxologie.\nGloire à toi qui nous as montré la lumière.\nGloire à Dieu au plus haut des cieux, et sur la terre paix, bienveillance parmi les hommes.\n\nNous te chantons, nous te bénissons, nous t'adorons,\nnous te glorifions, nous te rendons grâce pour ta grande gloire.\n\nSeigneur Roi, Dieu céleste, Père tout-puissant ;\nSeigneur Fils unique, Jésus-Christ, et Saint-Esprit.\n\nSeigneur Dieu, Agneau de Dieu, Fils du Père,\ntoi qui ôtes le péché du monde, aie pitié de nous,\ntoi qui ôtes les péchés du monde.\n\nReçois notre prière,\ntoi qui sièges à la droite du Père, et aie pitié de nous.\n\nCar toi seul es saint, toi seul es Seigneur,\nJésus-Christ, pour la gloire de Dieu le Père. Amen.\n\nChaque jour je te bénirai,\net je louerai ton nom pour les siècles et les siècles des siècles.\n\nDaigne, Seigneur, en ce jour,\nnous garder sans péché.\n\nTu es béni, Seigneur, Dieu de nos pères,\nton nom est loué et glorifié dans les siècles. Amen.\n\nQue ta miséricorde, Seigneur, soit sur nous,\nselon l'espérance que nous avons mise en toi.\n\nTu es béni, Seigneur, enseigne-moi tes préceptes. (3 fois)\n\nSeigneur, tu as été notre refuge de génération en génération.\nJ'ai dit : Seigneur, aie pitié de moi, guéris mon âme, car j'ai péché contre toi.\n\nSeigneur, vers toi je me suis réfugié,\nenseigne-moi à faire ta volonté, car tu es mon Dieu.\n\nCar en toi est la source de la vie, dans ta lumière nous verrons la lumière.\nÉtends ta miséricorde sur ceux qui te connaissent.\n\nSaint Dieu, Saint Fort, Saint Immortel, aie pitié de nous. (3 fois)\n\nGloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours et aux siècles des siècles. Amen.\nSaint Immortel, aie pitié de nous.\n\nSaint Dieu, Saint Fort, Saint Immortel, aie pitié de nous.\n\nRessuscité du tombeau, ayant brisé les liens de l'enfer,\ntu as aboli la condamnation de la mort, Seigneur,\narrachant tous les hommes aux pièges de l'ennemi ;\nt'étant montré à tes apôtres, tu les as envoyés prêcher,\net par eux tu as donné ta paix au monde, toi seul plein de miséricorde.",
+  "source": "Orthros du dimanche : Laudes (ps. 148), doxastikon de l'Éothinon 11 (Léon le Sage), Grande Doxologie",
+  "aVerifier": true,
+  "auteurDate": "Éothinon : Léon VI le Sage, IXe s. ; Grande Doxologie : IVe s.",
+  "contexte": "Fin des matines du dimanche : les Laudes (psaumes 148 à 150) puis la Grande Doxologie, chantée au lever du jour pour rendre gloire à Dieu « qui nous a montré la lumière »."
+ },
+ "byzantins/006": {
+  "langue": "grec",
+  "original": "Καταβασία ᾠδῆς η΄ (τοῦ Σταυροῦ).\nΕὐλογεῖτε, Παῖδες, τῆς Τριάδος ἰσάριθμοι, δημιουργὸν Πατέρα Θεόν·\nὑμνεῖτε τὸν συγκαταβάντα Λόγον, καὶ τὸ πῦρ εἰς δρόσον μεταποιήσαντα·\nκαὶ ὑπερυψοῦτε τὸ πᾶσι ζωὴν παρέχον, Πνεῦμα πανάγιον, εἰς τοὺς αἰῶνας.\n\nΤὴν τιμιωτέραν τῶν Χερουβεὶμ\nκαὶ ἐνδοξοτέραν ἀσυγκρίτως τῶν Σεραφείμ,\nτὴν ἀδιαφθόρως Θεὸν Λόγον τεκοῦσαν,\nτὴν ὄντως Θεοτόκον, σὲ μεγαλύνομεν.",
+  "fr": "Catavasie de la 8e ode (de la Croix).\nJeunes gens, égaux en nombre à la Trinité, bénissez Dieu le Père créateur ;\nchantez le Verbe descendu, qui changea le feu en rosée ;\net exaltez l'Esprit très saint qui donne à tous la vie, dans les siècles.\n\nPlus vénérable que les Chérubins,\nincomparablement plus glorieuse que les Séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvraiment Mère de Dieu, nous te magnifions.",
+  "source": "Catavasies de la Croix (saint Cosmas de Maïouma) ; hymne « Plus vénérable que les Chérubins »",
+  "aVerifier": true,
+  "auteurDate": "Saint Cosmas de Maïouma, VIIIe s.",
+  "contexte": "Catavasies chantées aux matines pendant la période de la Croix (Exaltation, 14 septembre) ; la 9e ode est suivie de l'hymne « Plus vénérable que les Chérubins » en l'honneur de la Mère de Dieu."
+ },
+ "byzantins/007": {
+  "langue": "grec",
+  "original": "Ἅγιος Κύριος ὁ Θεὸς ἡμῶν. (ἐκ γ΄)\n\nΣτίχ. Ὑψοῦτε Κύριον τὸν Θεὸν ἡμῶν,\nκαὶ προσκυνεῖτε τῷ ὑποποδίῳ τῶν ποδῶν αὐτοῦ, ὅτι ἅγιός ἐστι.",
+  "fr": "Saint est le Seigneur notre Dieu. (3 fois)\n\nVerset. Exaltez le Seigneur notre Dieu,\net prosternez-vous devant l'escabeau de ses pieds, car il est saint.",
+  "source": "Orthros du dimanche : exapostilaire fixe (ps. 98)",
+  "aVerifier": true,
+  "auteurDate": "Tradition byzantine ; exapostilaires attribués à Constantin VII, Xe s.",
+  "contexte": "Chantés aux matines du dimanche après le canon : ils font écho à l'Évangile de la Résurrection lu ce jour-là (onze Évangiles qui reviennent en cycle)."
+ },
+ "byzantins/009": {
+  "langue": "grec",
+  "original": "Ἀπολυτίκιον. Ἦχος β΄.\nὍτε κατῆλθες πρὸς τὸν θάνατον, ἡ Ζωὴ ἡ ἀθάνατος,\nτότε τὸν ᾅδην ἐνέκρωσας τῇ ἀστραπῇ τῆς Θεότητος·\nὅτε δὲ καὶ τοὺς τεθνεῶτας ἐκ τῶν καταχθονίων ἀνέστησας,\nπᾶσαι αἱ Δυνάμεις τῶν ἐπουρανίων ἐκραύγαζον·\nΖωοδότα Χριστὲ ὁ Θεὸς ἡμῶν, δόξα σοι.\n\nΘεοτοκίον.\nὙπερευλογημένη ὑπάρχεις, Θεοτόκε Παρθένε·\nδιὰ γὰρ τοῦ ἐκ σοῦ σαρκωθέντος ὁ ᾅδης ᾐχμαλώτισται,\nὁ Ἀδὰμ ἀνακέκληται, ἡ κατάρα νενέκρωται,\nἡ Εὔα ἠλευθέρωται, ὁ θάνατος τεθανάτωται,\nκαὶ ἡμεῖς ἐζωοποιήθημεν.\nΔιὸ ἀνυμνοῦντες βοῶμεν· Εὐλογητὸς Χριστὸς ὁ Θεὸς ἡμῶν,\nὁ οὕτως εὐδοκήσας, δόξα σοι.",
+  "fr": "Tropaire de la Résurrection, ton 2.\nQuand tu descendis vers la mort, toi la Vie immortelle,\ntu mis à mort l'enfer par l'éclair de ta divinité ;\net quand tu ressuscitas les morts des profondeurs de la terre,\ntoutes les Puissances des cieux s'écrièrent :\nChrist notre Dieu, qui donnes la vie, gloire à toi !\n\nThéotokion.\nTu es bénie par-dessus tout, Vierge Mère de Dieu :\npar Celui qui s'est incarné de toi, l'enfer est fait captif,\nAdam est rappelé, la malédiction est abolie,\nÈve est délivrée, la mort est mise à mort,\net nous avons reçu la vie.\nC'est pourquoi nous chantons et nous écrions : Béni sois-tu, Christ notre Dieu,\nà qui il a plu qu'il en soit ainsi, gloire à toi !",
+  "source": "Octoèque, ton 2 : tropaire de la Résurrection et théotokion",
+  "aVerifier": true,
+  "auteurDate": "Octoèque, attribué à saint Jean Damascène, VIIIe s.",
+  "contexte": "Tropaire de la Résurrection du ton 2, chanté à la fin des vêpres du samedi soir et aux matines du dimanche ; le théotokion qui suit est adressé à la Mère de Dieu."
+ },
+ "byzantins/010": {
+  "langue": "grec",
+  "original": "Θεοτοκίον δογματικόν. Ἦχος β΄.\nΠαρῆλθεν ἡ σκιὰ τοῦ νόμου, τῆς χάριτος ἐλθούσης·\nὡς γὰρ ἡ βάτος οὐκ ἐκαίετο καιομένη,\nοὕτω Παρθένος ἔτεκες, καὶ Παρθένος ἔμεινας·\nἀντὶ στύλου πυρός, δίκαιος ἀνέτειλεν Ἥλιος·\nἀντὶ Μωϋσέως, Χριστός, ἡ σωτηρία τῶν ψυχῶν ἡμῶν.\n\nΦῶς ἱλαρὸν ἁγίας δόξης, ἀθανάτου Πατρός,\nοὐρανίου, ἁγίου, μάκαρος, Ἰησοῦ Χριστέ,\nἐλθόντες ἐπὶ τὴν ἡλίου δύσιν, ἰδόντες φῶς ἑσπερινόν,\nὑμνοῦμεν Πατέρα, Υἱόν, καὶ Ἅγιον Πνεῦμα, Θεόν.\nἌξιόν σε ἐν πᾶσι καιροῖς ὑμνεῖσθαι φωναῖς αἰσίαις,\nΥἱὲ Θεοῦ, ζωὴν ὁ διδούς· διὸ ὁ κόσμος σὲ δοξάζει.\n\nΠροκείμενον. Ἦχος πλ. β΄.\nὉ Κύριος ἐβασίλευσεν, εὐπρέπειαν ἐνεδύσατο.\nΣτίχ. Ἐνεδύσατο Κύριος δύναμιν καὶ περιεζώσατο.\nΣτίχ. Καὶ γὰρ ἐστερέωσε τὴν οἰκουμένην, ἥτις οὐ σαλευθήσεται.\nΣτίχ. Τῷ οἴκῳ σου πρέπει ἁγίασμα, Κύριε, εἰς μακρότητα ἡμερῶν.",
+  "fr": "Théotokion dogmatique, ton 2.\nL'ombre de la Loi est passée, la grâce est venue :\ncomme le buisson brûlait sans se consumer,\nainsi, Vierge, tu as enfanté et tu es restée vierge ;\nau lieu de la colonne de feu s'est levé le Soleil de justice ;\nau lieu de Moïse, le Christ, salut de nos âmes.\n\nLumière joyeuse de la sainte gloire du Père immortel,\ncéleste, saint, bienheureux, ô Jésus-Christ,\nparvenus au coucher du soleil, contemplant la lumière du soir,\nnous chantons le Père, le Fils et le Saint-Esprit, Dieu.\nIl est digne qu'en tout temps tu sois chanté par des voix saintes,\nFils de Dieu, qui donnes la vie : aussi le monde te glorifie.\n\nProkimenon, ton 6.\nLe Seigneur règne, il s'est revêtu de majesté.\nVerset. Le Seigneur s'est revêtu de force, il s'en est ceint.\nVerset. Il a affermi le monde, qui ne sera pas ébranlé.\nVerset. À ta maison convient la sainteté, Seigneur, pour la longueur des jours.",
+  "source": "Vêpres du samedi soir : théotokion dogmatique du ton 2 (Octoèque), hymne « Phos hilaron », prokimenon (ps. 92)",
+  "aVerifier": true,
+  "auteurDate": "« Lumière joyeuse » : IIIe s. ; théotokion : Octoèque",
+  "contexte": "Vêpres du samedi soir : le théotokion dogmatique résume la foi en l'Incarnation, puis « Lumière joyeuse », la plus ancienne hymne chrétienne connue, est chantée à l'allumage des lampes du soir."
+ },
+ "byzantins/011": {
+  "langue": "grec",
+  "original": "Ἐκ βαθέων ἐκέκραξά σοι, Κύριε· Κύριε, εἰσάκουσον τῆς φωνῆς μου.\nΓενηθήτω τὰ ὦτά σου προσέχοντα εἰς τὴν φωνὴν τῆς δεήσεώς μου.\n\nἘὰν ἀνομίας παρατηρήσῃς, Κύριε, Κύριε, τίς ὑποστήσεται;\nὅτι παρὰ σοὶ ὁ ἱλασμός ἐστιν.\n\nἝνεκεν τοῦ ὀνόματός σου ὑπέμεινά σε, Κύριε,\nὑπέμεινεν ἡ ψυχή μου εἰς τὸν λόγον σου,\nἤλπισεν ἡ ψυχή μου ἐπὶ τὸν Κύριον.\n\nἈπὸ φυλακῆς πρωΐας μέχρι νυκτός,\nἀπὸ φυλακῆς πρωΐας ἐλπισάτω Ἰσραὴλ ἐπὶ τὸν Κύριον.\n\nὍτι παρὰ τῷ Κυρίῳ τὸ ἔλεος, καὶ πολλὴ παρ' αὐτῷ λύτρωσις,\nκαὶ αὐτὸς λυτρώσεται τὸν Ἰσραὴλ ἐκ πασῶν τῶν ἀνομιῶν αὐτοῦ.\n\nΑἰνεῖτε τὸν Κύριον, πάντα τὰ ἔθνη, ἐπαινέσατε αὐτόν, πάντες οἱ λαοί.\n\nὍτι ἐκραταιώθη τὸ ἔλεος αὐτοῦ ἐφ' ἡμᾶς,\nκαὶ ἡ ἀλήθεια τοῦ Κυρίου μένει εἰς τὸν αἰῶνα.",
+  "fr": "Des profondeurs je crie vers toi, Seigneur ; Seigneur, écoute ma voix.\nQue tes oreilles soient attentives à la voix de ma supplication.\n\nSi tu retiens les fautes, Seigneur, Seigneur, qui subsistera ?\nMais auprès de toi est le pardon.\n\nÀ cause de ton nom je t'ai attendu, Seigneur,\nmon âme a attendu ta parole,\nmon âme a espéré dans le Seigneur.\n\nDepuis la garde du matin jusqu'à la nuit,\ndepuis la garde du matin, qu'Israël espère dans le Seigneur.\n\nCar auprès du Seigneur est la miséricorde, auprès de lui l'abondante rédemption ;\nc'est lui qui rachètera Israël de toutes ses iniquités.\n\nLouez le Seigneur, toutes les nations ; acclamez-le, tous les peuples.\n\nCar sa miséricorde s'est affermie sur nous,\net la vérité du Seigneur demeure à jamais.",
+  "source": "Vêpres du samedi soir : versets des psaumes 129 et 116 du lucernaire",
+  "aVerifier": true,
+  "auteurDate": "Octoèque, attribué à saint Jean Damascène, VIIIe s.",
+  "contexte": "Stichères chantées aux vêpres du samedi soir entre les versets des psaumes du soir (« Seigneur, je crie vers toi ») ; elles célèbrent déjà la Résurrection du dimanche."
+ },
+ "byzantins/013": {
+  "langue": "grec",
+  "original": "Δόξα σοι τῷ δείξαντι τὸ φῶς.\nΔόξα ἐν ὑψίστοις Θεῷ, καὶ ἐπὶ γῆς εἰρήνη, ἐν ἀνθρώποις εὐδοκία.\n\nὙμνοῦμέν σε, εὐλογοῦμέν σε, προσκυνοῦμέν σε,\nδοξολογοῦμέν σε, εὐχαριστοῦμέν σοι διὰ τὴν μεγάλην σου δόξαν.\n\nΚύριε Βασιλεῦ, ἐπουράνιε Θεέ, Πάτερ παντοκράτορ·\nΚύριε Υἱὲ μονογενές, Ἰησοῦ Χριστέ, καὶ Ἅγιον Πνεῦμα.\n\nΚύριε ὁ Θεός, ὁ Ἀμνὸς τοῦ Θεοῦ, ὁ Υἱὸς τοῦ Πατρός,\nὁ αἴρων τὴν ἁμαρτίαν τοῦ κόσμου, ἐλέησον ἡμᾶς,\nὁ αἴρων τὰς ἁμαρτίας τοῦ κόσμου.\n\nΠρόσδεξαι τὴν δέησιν ἡμῶν,\nὁ καθήμενος ἐν δεξιᾷ τοῦ Πατρός, καὶ ἐλέησον ἡμᾶς.\n\nὍτι σὺ εἶ μόνος Ἅγιος, σὺ εἶ μόνος Κύριος,\nἸησοῦς Χριστός, εἰς δόξαν Θεοῦ Πατρός. Ἀμήν.\n\nΚαθ' ἑκάστην ἡμέραν εὐλογήσω σε,\nκαὶ αἰνέσω τὸ ὄνομά σου εἰς τὸν αἰῶνα καὶ εἰς τὸν αἰῶνα τοῦ αἰῶνος.\n\nΚαταξίωσον, Κύριε, ἐν τῇ ἡμέρᾳ ταύτῃ\nἀναμαρτήτους φυλαχθῆναι ἡμᾶς.\n\nΕὐλογητὸς εἶ, Κύριε, ὁ Θεὸς τῶν πατέρων ἡμῶν,\nκαὶ αἰνετὸν καὶ δεδοξασμένον τὸ ὄνομά σου εἰς τοὺς αἰῶνας. Ἀμήν.\n\nΓένοιτο, Κύριε, τὸ ἔλεός σου ἐφ' ἡμᾶς,\nκαθάπερ ἠλπίσαμεν ἐπὶ σέ.\n\nΕὐλογητὸς εἶ, Κύριε, δίδαξόν με τὰ δικαιώματά σου. (ἐκ γ΄)\n\nΚύριε, καταφυγὴ ἐγενήθης ἡμῖν ἐν γενεᾷ καὶ γενεᾷ.\nἘγὼ εἶπα· Κύριε, ἐλέησόν με, ἴασαι τὴν ψυχήν μου, ὅτι ἥμαρτόν σοι.\n\nΚύριε, πρὸς σὲ κατέφυγον,\nδίδαξόν με τοῦ ποιεῖν τὸ θέλημά σου, ὅτι σὺ εἶ ὁ Θεός μου.\n\nὍτι παρὰ σοὶ πηγὴ ζωῆς, ἐν τῷ φωτί σου ὀψόμεθα φῶς.\nΠαράτεινον τὸ ἔλεός σου τοῖς γινώσκουσί σε.\n\nἍγιος ὁ Θεός, Ἅγιος ἰσχυρός, Ἅγιος ἀθάνατος, ἐλέησον ἡμᾶς. (ἐκ γ΄)\n\nΔόξα Πατρὶ καὶ Υἱῷ καὶ Ἁγίῳ Πνεύματι,\nκαὶ νῦν καὶ ἀεὶ καὶ εἰς τοὺς αἰῶνας τῶν αἰώνων. Ἀμήν.\nἍγιος ἀθάνατος, ἐλέησον ἡμᾶς.\n\nἍγιος ὁ Θεός, Ἅγιος ἰσχυρός, Ἅγιος ἀθάνατος, ἐλέησον ἡμᾶς.",
+  "fr": "Gloire à toi qui nous as montré la lumière.\nGloire à Dieu au plus haut des cieux, et sur la terre paix, bienveillance parmi les hommes.\n\nNous te chantons, nous te bénissons, nous t'adorons,\nnous te glorifions, nous te rendons grâce pour ta grande gloire.\n\nSeigneur Roi, Dieu céleste, Père tout-puissant ;\nSeigneur Fils unique, Jésus-Christ, et Saint-Esprit.\n\nSeigneur Dieu, Agneau de Dieu, Fils du Père,\ntoi qui ôtes le péché du monde, aie pitié de nous,\ntoi qui ôtes les péchés du monde.\n\nReçois notre prière,\ntoi qui sièges à la droite du Père, et aie pitié de nous.\n\nCar toi seul es saint, toi seul es Seigneur,\nJésus-Christ, pour la gloire de Dieu le Père. Amen.\n\nChaque jour je te bénirai,\net je louerai ton nom pour les siècles et les siècles des siècles.\n\nDaigne, Seigneur, en ce jour,\nnous garder sans péché.\n\nTu es béni, Seigneur, Dieu de nos pères,\nton nom est loué et glorifié dans les siècles. Amen.\n\nQue ta miséricorde, Seigneur, soit sur nous,\nselon l'espérance que nous avons mise en toi.\n\nTu es béni, Seigneur, enseigne-moi tes préceptes. (3 fois)\n\nSeigneur, tu as été notre refuge de génération en génération.\nJ'ai dit : Seigneur, aie pitié de moi, guéris mon âme, car j'ai péché contre toi.\n\nSeigneur, vers toi je me suis réfugié,\nenseigne-moi à faire ta volonté, car tu es mon Dieu.\n\nCar en toi est la source de la vie, dans ta lumière nous verrons la lumière.\nÉtends ta miséricorde sur ceux qui te connaissent.\n\nSaint Dieu, Saint Fort, Saint Immortel, aie pitié de nous. (3 fois)\n\nGloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours et aux siècles des siècles. Amen.\nSaint Immortel, aie pitié de nous.\n\nSaint Dieu, Saint Fort, Saint Immortel, aie pitié de nous.",
+  "source": "Grande Doxologie, Orthros",
+  "auteurDate": "Georges Violakis (1820-1911) ; texte du IVe s.",
+  "contexte": "La Grande Doxologie conclut les matines des dimanches et des fêtes, au lever du soleil : « Gloire à toi qui nous as montré la lumière »."
+ },
+ "byzantins/014": {
+  "langue": "grec",
+  "original": "Κύριε, ἐκέκραξα πρὸς σέ, εἰσάκουσόν μου·\nεἰσάκουσόν μου, Κύριε.\n\nΚύριε, ἐκέκραξα πρὸς σέ, εἰσάκουσόν μου·\nπρόσχες τῇ φωνῇ τῆς δεήσεώς μου,\nἐν τῷ κεκραγέναι με πρὸς σέ·\nεἰσάκουσόν μου, Κύριε.\n\nΚατευθυνθήτω ἡ προσευχή μου ὡς θυμίαμα ἐνώπιόν σου·\nἔπαρσις τῶν χειρῶν μου θυσία ἑσπερινή·\nεἰσάκουσόν μου, Κύριε.\n\nἘξάγαγε ἐκ φυλακῆς τὴν ψυχήν μου,\nτοῦ ἐξομολογήσασθαι τῷ ὀνόματί σου.",
+  "fr": "Seigneur, je crie vers toi, exauce-moi ;\nexauce-moi, Seigneur.\n\nSeigneur, je crie vers toi, exauce-moi ;\nsois attentif à la voix de ma supplication\nquand je crie vers toi ;\nexauce-moi, Seigneur.\n\nQue ma prière s'élève comme l'encens devant toi,\net l'élévation de mes mains comme le sacrifice du soir ;\nexauce-moi, Seigneur.\n\nFais sortir mon âme de sa prison,\nafin que je rende grâce à ton nom.",
+  "source": "Vêpres : psaumes 140 et 141 (lucernaire)",
+  "aVerifier": true,
+  "auteurDate": "Psaumes 140 et 141 ; stichères de l'Octoèque",
+  "contexte": "Début des vêpres, à l'heure des lampes : le psaume « Que ma prière monte comme l'encens » est chanté pendant l'encensement de toute l'église."
+ },
+ "byzantins/015": {
+  "langue": "grec",
+  "original": "Ὅσοι εἰς Χριστὸν ἐβαπτίσθητε, Χριστὸν ἐνεδύσασθε.\nἈλληλούϊα.",
+  "fr": "Vous tous qui avez été baptisés en Christ, vous avez revêtu le Christ.\nAlléluia.",
+  "source": "Hymne remplaçant le Trisagion (Galates 3, 27), Divine Liturgie des grandes fêtes",
+  "aVerifier": true,
+  "auteurDate": "Galates 3, 27 ; usage liturgique ancien",
+  "contexte": "Remplace le « Dieu saint » (Trisagion) à la Liturgie des fêtes de baptême des premiers siècles : Nativité, Théophanie, Pâques et sa semaine, Pentecôte, samedi de Lazare et grand samedi."
+ },
+ "byzantins/016": {
+  "langue": "grec",
+  "original": "Χριστὸς ἀνέστη ἐκ νεκρῶν,\nθανάτῳ θάνατον πατήσας,\nκαὶ τοῖς ἐν τοῖς μνήμασι\nζωὴν χαρισάμενος.",
+  "fr": "Le Christ est ressuscité des morts,\npar sa mort il a vaincu la mort,\net à ceux qui sont dans les tombeaux\nil a donné la vie.",
+  "source": "Tropaire de Pâques",
+  "aVerifier": true,
+  "auteurDate": "Tropaire anonyme, premiers siècles",
+  "contexte": "Le tropaire de Pâques, chanté sans cesse de la nuit pascale jusqu'à l'Ascension : il ouvre chaque office et remplace les prières habituelles du début."
+ },
+ "byzantins/017": {
+  "langue": "grec",
+  "original": "Κύριε, ἐκέκραξα πρὸς σέ, εἰσάκουσόν μου·\nεἰσάκουσόν μου, Κύριε.\n\nΚύριε, ἐκέκραξα πρὸς σέ, εἰσάκουσόν μου·\nπρόσχες τῇ φωνῇ τῆς δεήσεώς μου,\nἐν τῷ κεκραγέναι με πρὸς σέ·\nεἰσάκουσόν μου, Κύριε.\n\nΚατευθυνθήτω ἡ προσευχή μου ὡς θυμίαμα ἐνώπιόν σου·\nἔπαρσις τῶν χειρῶν μου θυσία ἑσπερινή·\nεἰσάκουσόν μου, Κύριε.",
+  "fr": "Seigneur, je crie vers toi, exauce-moi ;\nexauce-moi, Seigneur.\n\nSeigneur, je crie vers toi, exauce-moi ;\nsois attentif à la voix de ma supplication\nquand je crie vers toi ;\nexauce-moi, Seigneur.\n\nQue ma prière s'élève comme l'encens devant toi,\net l'élévation de mes mains comme le sacrifice du soir ;\nexauce-moi, Seigneur.",
+  "source": "Vêpres : psaume 140 (lucernaire)",
+  "aVerifier": true,
+  "auteurDate": "Psaume 140 ; mélodie de l'Octoèque, ton 1",
+  "contexte": "Début des vêpres : « Seigneur, je crie vers toi » accompagne l'encensement du soir, comme l'offrande de l'encens au Temple."
+ },
+ "byzantins/018": {
+  "langue": "grec",
+  "original": "Θεοτόκε Παρθένε, χαῖρε, κεχαριτωμένη Μαρία, ὁ Κύριος μετὰ σοῦ.\nΕὐλογημένη σὺ ἐν γυναιξί, καὶ εὐλογημένος ὁ καρπὸς τῆς κοιλίας σου,\nὅτι Σωτῆρα ἔτεκες τῶν ψυχῶν ἡμῶν.",
+  "fr": "Mère de Dieu, Vierge, réjouis-toi, Marie pleine de grâce, le Seigneur est avec toi.\nTu es bénie entre les femmes, et béni est le fruit de ton sein,\ncar tu as enfanté le Sauveur de nos âmes.",
+  "source": "Tropaire à la Mère de Dieu (Luc 1, 28.42), vêpres",
+  "auteurDate": "Pierre Bérékétis (vers 1665-1725) ; texte de Luc 1, 28.42",
+  "contexte": "« Réjouis-toi, Mère de Dieu et Vierge », la salutation de l'ange, chantée à la fin des vêpres de veille ; la mise en musique de Bérékétis est l'une des plus célèbres."
+ },
+ "byzantins/019": {
+  "langue": "grec",
+  "original": "Αἰνεῖτε τὸ ὄνομα Κυρίου, αἰνεῖτε, δοῦλοι, Κύριον. Ἀλληλούϊα.\nΟἱ ἑστῶτες ἐν οἴκῳ Κυρίου, ἐν αὐλαῖς οἴκου Θεοῦ ἡμῶν. Ἀλληλούϊα.\nΕὐλογητὸς Κύριος ἐκ Σιών, ὁ κατοικῶν Ἱερουσαλήμ. Ἀλληλούϊα.\n\nἘξομολογεῖσθε τῷ Κυρίῳ, ὅτι ἀγαθός. Ἀλληλούϊα.\nὍτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ. Ἀλληλούϊα.",
+  "fr": "Louez le nom du Seigneur, louez le Seigneur, vous ses serviteurs. Alléluia.\nVous qui vous tenez dans la maison du Seigneur, dans les parvis de la maison de notre Dieu. Alléluia.\nBéni soit le Seigneur depuis Sion, lui qui habite Jérusalem. Alléluia.\n\nRendez grâce au Seigneur, car il est bon. Alléluia.\nCar éternelle est sa miséricorde. Alléluia.",
+  "source": "Polyéléos des matines : psaumes 134 et 135",
+  "aVerifier": true,
+  "auteurDate": "Psaumes 134 et 135 ; tradition athonite",
+  "contexte": "Le polyéléos (« beaucoup de miséricorde ») est chanté aux matines des dimanches et des fêtes : on allume toutes les lampes de l'église et on loue Dieu « car éternelle est sa miséricorde »."
+ },
+ "byzantins/020": {
+  "langue": "grec",
+  "original": "Θεοτόκε Παρθένε, χαῖρε, κεχαριτωμένη Μαρία, ὁ Κύριος μετὰ σοῦ.\nΕὐλογημένη σὺ ἐν γυναιξί, καὶ εὐλογημένος ὁ καρπὸς τῆς κοιλίας σου,\nὅτι Σωτῆρα ἔτεκες τῶν ψυχῶν ἡμῶν.",
+  "fr": "Mère de Dieu, Vierge, réjouis-toi, Marie pleine de grâce, le Seigneur est avec toi.\nTu es bénie entre les femmes, et béni est le fruit de ton sein,\ncar tu as enfanté le Sauveur de nos âmes.",
+  "source": "Vêpres de saint Georges (doxastikon) ; tropaire « Θεοτόκε Παρθένε »",
+  "aVerifier": true,
+  "auteurDate": "Jacques le Protopsalte (mort en 1800)",
+  "contexte": "Doxastikon chanté aux vêpres de la fête de saint Georges (23 avril), suivi du tropaire « Réjouis-toi, Mère de Dieu et Vierge »."
+ },
+ "byzantins/021": {
+  "langue": "grec",
+  "original": "Οἱ τὰ Χερουβεὶμ μυστικῶς εἰκονίζοντες,\nκαὶ τῇ ζωοποιῷ Τριάδι τὸν τρισάγιον ὕμνον προσᾴδοντες,\nπᾶσαν τὴν βιωτικὴν ἀποθώμεθα μέριμναν.\n\nὩς τὸν Βασιλέα τῶν ὅλων ὑποδεξόμενοι,\nταῖς ἀγγελικαῖς ἀοράτως δορυφορούμενον τάξεσιν.\nἈλληλούϊα, ἀλληλούϊα, ἀλληλούϊα.",
+  "fr": "Nous qui mystiquement figurons les chérubins\net chantons à la vivifiante Trinité l’hymne trois fois sainte,\ndéposons maintenant tout souci du monde.\n\nAfin de recevoir le Roi de toutes choses,\ninvisiblement escorté des armées angéliques.\nAlléluia, alléluia, alléluia.",
+  "source": "Hymne chérubique, Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Tradition byzantine, ton 3 ; texte de Justin II, 574",
+  "contexte": "Chantée à la Divine Liturgie pendant la Grande Entrée, quand le prêtre porte le pain et le vin à l'autel. Les fidèles s'unissent aux anges et « déposent tout souci du monde » pour accueillir le Christ qui vient."
+ },
+ "byzantins/022": {
+  "langue": "grec",
+  "original": "Γεύσασθε καὶ ἴδετε ὅτι χρηστὸς ὁ Κύριος.\nἈλληλούϊα.",
+  "fr": "Goûtez et voyez combien le Seigneur est bon.\nAlléluia.",
+  "source": "Chant de communion de la Liturgie des Présanctifiés (ps. 33, 9)",
+  "aVerifier": true,
+  "auteurDate": "Psaume 33, 9",
+  "contexte": "Chant de communion de la Liturgie des Présanctifiés, célébrée le soir des mercredis et vendredis du Grand Carême : « Goûtez et voyez combien le Seigneur est bon »."
+ },
+ "byzantins/024": {
+  "langue": "grec",
+  "original": "Ὡς ἐμεγαλύνθη τὰ ἔργα σου, Κύριε·\nπάντα ἐν σοφίᾳ ἐποίησας.\nΔόξα σοι, Κύριε, ὁ ποιήσας τὰ πάντα.",
+  "fr": "Que tes œuvres sont grandes, Seigneur !\nTu as tout fait avec sagesse.\nGloire à toi, Seigneur, qui as fait toutes choses.",
+  "source": "Psaume 103 (psaume introductif des vêpres), verset 24",
+  "aVerifier": true,
+  "auteurDate": "Psaume 103 ; tradition athonite (Vatopédi)",
+  "contexte": "Psaume de la Création qui ouvre chaque office des vêpres : on y contemple Dieu qui « a tout fait avec sagesse », au commencement du jour liturgique, le soir."
+ },
+ "byzantins/025": {
+  "langue": "grec",
+  "original": "Ἄξιόν ἐστιν ὡς ἀληθῶς μακαρίζειν σε τὴν Θεοτόκον,\nτὴν ἀειμακάριστον καὶ παναμώμητον\nκαὶ μητέρα τοῦ Θεοῦ ἡμῶν.\n\nΤὴν τιμιωτέραν τῶν Χερουβεὶμ\nκαὶ ἐνδοξοτέραν ἀσυγκρίτως τῶν Σεραφείμ,\nτὴν ἀδιαφθόρως Θεὸν Λόγον τεκοῦσαν,\nτὴν ὄντως Θεοτόκον, σὲ μεγαλύνομεν.",
+  "fr": "Il est vraiment digne de te dire bienheureuse, ô Mère de Dieu,\ntoujours bienheureuse et toute immaculée,\nMère de notre Dieu.\n\nPlus vénérable que les Chérubins,\nincomparablement plus glorieuse que les Séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvraiment Mère de Dieu, nous te magnifions.",
+  "source": "Hymne à la Mère de Dieu, Divine Liturgie",
+  "auteurDate": "Mélodie anonyme, ton 6 ; « Plus vénérable » : saint Cosmas de Maïouma, VIIIe s. ; « Il est digne » : Mont Athos, Xe s.",
+  "contexte": "Chanté à la Divine Liturgie juste après la consécration, en l'honneur de la Mère de Dieu. Il remplace d'autres hymnes mariales aux grandes fêtes."
+ },
+ "byzantins/026": {
+  "langue": "grec",
+  "original": "Κράτημα (τεριρὲμ), ἦχος πλ. α΄, Πέτρου Χρυσάφη\n(ἐκ τοῦ « Ἀναστάσεως ἡμέρα »)",
+  "fr": "Chant sans paroles (kratima) : vocalises sur des syllabes (« te-ri-rem »), ton plagal 1, de Pierre Chrysaphis.",
+  "source": "Kratima de Pierre Chrysaphis",
+  "auteurDate": "Chrysaphès, période post-byzantine",
+  "contexte": "Le kratima est une longue vocalise sur des syllabes sans sens (« terirem ») qui prolonge un chant solennel : elle évoque le chant sans paroles des anges et laisse le temps aux gestes du prêtre."
+ },
+ "byzantins/027": {
+  "langue": "grec",
+  "original": "Εἱρμός (κανὼν α΄).\nΧριστὸς γεννᾶται, δοξάσατε· Χριστὸς ἐξ οὐρανῶν, ἀπαντήσατε·\nΧριστὸς ἐπὶ γῆς, ὑψώθητε. Ἄσατε τῷ Κυρίῳ πᾶσα ἡ γῆ,\nκαὶ ἐν εὐφροσύνῃ ἀνυμνήσατε, λαοί, ὅτι δεδόξασται.\n\nΕἱρμός (κανὼν β΄, ἰαμβικός).\nἜσωσε λαὸν θαυματουργῶν Δεσπότης,\nὑγρὸν θαλάσσης κῦμα χερσώσας πάλαι·\nἑκὼν δὲ τεχθεὶς ἐκ Κόρης, τρίβον βατὴν πόλου τίθησιν ἡμῖν·\nὃν κατ' οὐσίαν ἶσόν τε Πατρί, καὶ βροτοῖς δοξάζομεν.",
+  "fr": "Hirmos (premier canon).\nLe Christ naît : glorifiez-le ! Le Christ vient des cieux : allez à sa rencontre !\nLe Christ est sur la terre : élevez-vous ! Chante au Seigneur, terre entière,\net vous, peuples, célébrez-le dans la joie, car il s'est couvert de gloire.\n\nHirmos (second canon, iambique).\nLe Maître, faisant des merveilles, sauva jadis son peuple\nen changeant en terre ferme les flots de la mer ;\nné volontairement de la Vierge, il nous ouvre un chemin vers le ciel ;\nlui qui est égal au Père par l'essence et semblable aux mortels, nous le glorifions.",
+  "source": "Canons de la Nativité, 1re ode (saint Cosmas de Maïouma ; canon iambique attribué à saint Jean Damascène)",
+  "aVerifier": true,
+  "auteurDate": "Saint Cosmas de Maïouma et saint Jean Damascène, VIIIe s.",
+  "contexte": "Première ode des deux canons de la Nativité, chantée aux matines de Noël et dès le 21 novembre (Entrée de la Mère de Dieu au Temple) : « Le Christ naît, glorifiez-le »."
+ },
+ "byzantins/028": {
+  "langue": "grec",
+  "original": "Ἄξιόν ἐστιν ὡς ἀληθῶς μακαρίζειν σε τὴν Θεοτόκον,\nτὴν ἀειμακάριστον καὶ παναμώμητον\nκαὶ μητέρα τοῦ Θεοῦ ἡμῶν.\n\nΤὴν τιμιωτέραν τῶν Χερουβεὶμ\nκαὶ ἐνδοξοτέραν ἀσυγκρίτως τῶν Σεραφείμ,\nτὴν ἀδιαφθόρως Θεὸν Λόγον τεκοῦσαν,\nτὴν ὄντως Θεοτόκον, σὲ μεγαλύνομεν.",
+  "fr": "Il est vraiment digne de te dire bienheureuse, ô Mère de Dieu,\ntoujours bienheureuse et toute immaculée,\nMère de notre Dieu.\n\nPlus vénérable que les Chérubins,\nincomparablement plus glorieuse que les Séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvraiment Mère de Dieu, nous te magnifions.",
+  "source": "Hymne à la Mère de Dieu, Divine Liturgie",
+  "aVerifier": true,
+  "auteurDate": "Théophane le chantre ; « Plus vénérable » : saint Cosmas de Maïouma, VIIIe s. ; « Il est digne » : Mont Athos, Xe s.",
+  "contexte": "Chanté à la Divine Liturgie juste après la consécration, en l'honneur de la Mère de Dieu. Il remplace d'autres hymnes mariales aux grandes fêtes."
+ },
+ "byzantins/029": {
+  "langue": "grec",
+  "original": "Ὁ Ἄγγελος ἐβόα τῇ Κεχαριτωμένῃ· Ἁγνὴ Παρθένε, χαῖρε,\nκαὶ πάλιν ἐρῶ, χαῖρε· ὁ σὸς Υἱὸς ἀνέστη τριήμερος ἐκ τάφου,\nκαὶ τοὺς νεκροὺς ἐγείρας· λαοί, ἀγάλλεσθε.\n\nΦωτίζου, φωτίζου, ἡ νέα Ἱερουσαλήμ·\nἡ γὰρ δόξα Κυρίου ἐπὶ σὲ ἀνέτειλε.\nΧόρευε νῦν καὶ ἀγάλλου, Σιών·\nσὺ δὲ, ἁγνή, τέρπου, Θεοτόκε, ἐν τῇ ἐγέρσει τοῦ τόκου σου.",
+  "fr": "L'ange s'écriait vers la pleine de grâce : Vierge pure, réjouis-toi,\net je le redis : réjouis-toi ! Ton Fils est ressuscité du tombeau le troisième jour,\net il a relevé les morts : peuples, soyez dans l'allégresse !\n\nResplendis, resplendis, nouvelle Jérusalem,\ncar la gloire du Seigneur s'est levée sur toi.\nDanse maintenant et exulte, Sion ;\net toi, Mère de Dieu toute pure, réjouis-toi de la résurrection de ton Fils.",
+  "source": "Temps pascal : mégalynaire et hirmos de la 9e ode du canon de Pâques (saint Jean Damascène)",
+  "aVerifier": true,
+  "auteurDate": "Saint Jean Damascène, VIIIe s.",
+  "contexte": "Chanté pendant tout le temps pascal à la place du « Il est digne » : l'ange annonce à la Mère de Dieu la Résurrection de son Fils."
+ },
+ "byzantins/030": {
+  "langue": "grec",
+  "original": "Ἀναστάσεως ἡμέρα, λαμπρυνθῶμεν, λαοί·\nΠάσχα Κυρίου, Πάσχα·\nἐκ γὰρ θανάτου πρὸς ζωήν, καὶ ἐκ γῆς πρὸς οὐρανόν,\nΧριστὸς ὁ Θεὸς ἡμᾶς διεβίβασεν, ἐπινίκιον ᾄδοντας.",
+  "fr": "Jour de la Résurrection, peuples, rayonnons de joie !\nPâque du Seigneur, Pâque !\nCar de la mort à la vie, et de la terre au ciel,\nle Christ Dieu nous a fait passer, nous qui chantons l'hymne de victoire.",
+  "source": "Canon de Pâques, hirmos de la 1re ode (saint Jean Damascène)",
+  "aVerifier": true,
+  "auteurDate": "Saint Jean Damascène, VIIIe s.",
+  "contexte": "Premier hirmos du canon de Pâques, chanté aux matines de la nuit pascale et pendant toute la semaine lumineuse : « Jour de la Résurrection, peuples, rayonnons de joie »."
+ },
+ "byzantins/031": {
+  "langue": "grec",
+  "original": "Ἐπὶ σοὶ χαίρει, Κεχαριτωμένη, πᾶσα ἡ κτίσις,\nἀγγέλων τε τὸ σύστημα καὶ ἀνθρώπων τὸ γένος·\nἡγιασμένε ναὲ καὶ παράδεισε λογικέ, παρθενικὸν καύχημα,\nἐξ ἧς Θεὸς ἐσαρκώθη καὶ παιδίον γέγονεν,\nὁ πρὸ αἰώνων ὑπάρχων Θεὸς ἡμῶν·\nτὴν γὰρ σὴν μήτραν θρόνον ἐποίησε,\nκαὶ τὴν σὴν γαστέρα πλατυτέραν οὐρανῶν ἀπειργάσατο.\nἘπὶ σοὶ χαίρει, Κεχαριτωμένη, πᾶσα ἡ κτίσις· δόξα σοι.",
+  "fr": "En toi se réjouit, ô pleine de grâce, toute la création,\nl'assemblée des anges et le genre humain ;\ntemple sanctifié, paradis spirituel, gloire des vierges,\nde qui Dieu s'est incarné et s'est fait petit enfant,\nlui, notre Dieu qui est avant les siècles ;\ncar il a fait de ton sein son trône,\net l'a rendu plus vaste que les cieux.\nEn toi se réjouit, ô pleine de grâce, toute la création : gloire à toi !",
+  "source": "Hymne à la Mère de Dieu, Liturgie de saint Basile le Grand",
+  "aVerifier": true,
+  "auteurDate": "Saint Jean Damascène, VIIIe s.",
+  "contexte": "Remplace le « Il est digne » à la Liturgie de saint Basile (dimanches du Carême, veilles de Noël et de la Théophanie, jeudi et samedi saints) : toute la Création se réjouit en la Mère de Dieu."
+ },
+ "byzantins/032": {
+  "langue": "grec",
+  "original": "Ἄξιόν ἐστιν ὡς ἀληθῶς μακαρίζειν σε τὴν Θεοτόκον,\nτὴν ἀειμακάριστον καὶ παναμώμητον\nκαὶ μητέρα τοῦ Θεοῦ ἡμῶν.\n\nΤὴν τιμιωτέραν τῶν Χερουβεὶμ\nκαὶ ἐνδοξοτέραν ἀσυγκρίτως τῶν Σεραφείμ,\nτὴν ἀδιαφθόρως Θεὸν Λόγον τεκοῦσαν,\nτὴν ὄντως Θεοτόκον, σὲ μεγαλύνομεν.",
+  "fr": "Il est vraiment digne de te dire bienheureuse, ô Mère de Dieu,\ntoujours bienheureuse et toute immaculée,\nMère de notre Dieu.\n\nPlus vénérable que les Chérubins,\nincomparablement plus glorieuse que les Séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvraiment Mère de Dieu, nous te magnifions.",
+  "source": "Hymne à la Mère de Dieu, Divine Liturgie",
+  "auteurDate": "Nectaire Vlachos (XXe s.) ; « Plus vénérable » : saint Cosmas de Maïouma, VIIIe s. ; « Il est digne » : Mont Athos, Xe s.",
+  "contexte": "Chanté à la Divine Liturgie juste après la consécration, en l'honneur de la Mère de Dieu. Il remplace d'autres hymnes mariales aux grandes fêtes."
+ },
+ "byzantins/033": {
+  "langue": "grec",
+  "original": "Δόξα σοι τῷ δείξαντι τὸ φῶς.\nΔόξα ἐν ὑψίστοις Θεῷ, καὶ ἐπὶ γῆς εἰρήνη, ἐν ἀνθρώποις εὐδοκία.\n\nὙμνοῦμέν σε, εὐλογοῦμέν σε, προσκυνοῦμέν σε,\nδοξολογοῦμέν σε, εὐχαριστοῦμέν σοι διὰ τὴν μεγάλην σου δόξαν.\n\nΚύριε Βασιλεῦ, ἐπουράνιε Θεέ, Πάτερ παντοκράτορ·\nΚύριε Υἱὲ μονογενές, Ἰησοῦ Χριστέ, καὶ Ἅγιον Πνεῦμα.\n\nΚύριε ὁ Θεός, ὁ Ἀμνὸς τοῦ Θεοῦ, ὁ Υἱὸς τοῦ Πατρός,\nὁ αἴρων τὴν ἁμαρτίαν τοῦ κόσμου, ἐλέησον ἡμᾶς,\nὁ αἴρων τὰς ἁμαρτίας τοῦ κόσμου.\n\nΠρόσδεξαι τὴν δέησιν ἡμῶν,\nὁ καθήμενος ἐν δεξιᾷ τοῦ Πατρός, καὶ ἐλέησον ἡμᾶς.\n\nὍτι σὺ εἶ μόνος Ἅγιος, σὺ εἶ μόνος Κύριος,\nἸησοῦς Χριστός, εἰς δόξαν Θεοῦ Πατρός. Ἀμήν.\n\nΚαθ' ἑκάστην ἡμέραν εὐλογήσω σε,\nκαὶ αἰνέσω τὸ ὄνομά σου εἰς τὸν αἰῶνα καὶ εἰς τὸν αἰῶνα τοῦ αἰῶνος.\n\nΚαταξίωσον, Κύριε, ἐν τῇ ἡμέρᾳ ταύτῃ\nἀναμαρτήτους φυλαχθῆναι ἡμᾶς.\n\nΕὐλογητὸς εἶ, Κύριε, ὁ Θεὸς τῶν πατέρων ἡμῶν,\nκαὶ αἰνετὸν καὶ δεδοξασμένον τὸ ὄνομά σου εἰς τοὺς αἰῶνας. Ἀμήν.\n\nΓένοιτο, Κύριε, τὸ ἔλεός σου ἐφ' ἡμᾶς,\nκαθάπερ ἠλπίσαμεν ἐπὶ σέ.\n\nΕὐλογητὸς εἶ, Κύριε, δίδαξόν με τὰ δικαιώματά σου. (ἐκ γ΄)\n\nΚύριε, καταφυγὴ ἐγενήθης ἡμῖν ἐν γενεᾷ καὶ γενεᾷ.\nἘγὼ εἶπα· Κύριε, ἐλέησόν με, ἴασαι τὴν ψυχήν μου, ὅτι ἥμαρτόν σοι.\n\nΚύριε, πρὸς σὲ κατέφυγον,\nδίδαξόν με τοῦ ποιεῖν τὸ θέλημά σου, ὅτι σὺ εἶ ὁ Θεός μου.\n\nὍτι παρὰ σοὶ πηγὴ ζωῆς, ἐν τῷ φωτί σου ὀψόμεθα φῶς.\nΠαράτεινον τὸ ἔλεός σου τοῖς γινώσκουσί σε.\n\nἍγιος ὁ Θεός, Ἅγιος ἰσχυρός, Ἅγιος ἀθάνατος, ἐλέησον ἡμᾶς. (ἐκ γ΄)\n\nΔόξα Πατρὶ καὶ Υἱῷ καὶ Ἁγίῳ Πνεύματι,\nκαὶ νῦν καὶ ἀεὶ καὶ εἰς τοὺς αἰῶνας τῶν αἰώνων. Ἀμήν.\nἍγιος ἀθάνατος, ἐλέησον ἡμᾶς.\n\nἍγιος ὁ Θεός, Ἅγιος ἰσχυρός, Ἅγιος ἀθάνατος, ἐλέησον ἡμᾶς.",
+  "fr": "Gloire à toi qui nous as montré la lumière.\nGloire à Dieu au plus haut des cieux, et sur la terre paix, bienveillance parmi les hommes.\n\nNous te chantons, nous te bénissons, nous t'adorons,\nnous te glorifions, nous te rendons grâce pour ta grande gloire.\n\nSeigneur Roi, Dieu céleste, Père tout-puissant ;\nSeigneur Fils unique, Jésus-Christ, et Saint-Esprit.\n\nSeigneur Dieu, Agneau de Dieu, Fils du Père,\ntoi qui ôtes le péché du monde, aie pitié de nous,\ntoi qui ôtes les péchés du monde.\n\nReçois notre prière,\ntoi qui sièges à la droite du Père, et aie pitié de nous.\n\nCar toi seul es saint, toi seul es Seigneur,\nJésus-Christ, pour la gloire de Dieu le Père. Amen.\n\nChaque jour je te bénirai,\net je louerai ton nom pour les siècles et les siècles des siècles.\n\nDaigne, Seigneur, en ce jour,\nnous garder sans péché.\n\nTu es béni, Seigneur, Dieu de nos pères,\nton nom est loué et glorifié dans les siècles. Amen.\n\nQue ta miséricorde, Seigneur, soit sur nous,\nselon l'espérance que nous avons mise en toi.\n\nTu es béni, Seigneur, enseigne-moi tes préceptes. (3 fois)\n\nSeigneur, tu as été notre refuge de génération en génération.\nJ'ai dit : Seigneur, aie pitié de moi, guéris mon âme, car j'ai péché contre toi.\n\nSeigneur, vers toi je me suis réfugié,\nenseigne-moi à faire ta volonté, car tu es mon Dieu.\n\nCar en toi est la source de la vie, dans ta lumière nous verrons la lumière.\nÉtends ta miséricorde sur ceux qui te connaissent.\n\nSaint Dieu, Saint Fort, Saint Immortel, aie pitié de nous. (3 fois)\n\nGloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours et aux siècles des siècles. Amen.\nSaint Immortel, aie pitié de nous.\n\nSaint Dieu, Saint Fort, Saint Immortel, aie pitié de nous.",
+  "source": "Grande Doxologie, Orthros",
+  "auteurDate": "Jean Chassanidis (contemporain) ; texte du IVe s.",
+  "contexte": "La Grande Doxologie conclut les matines des dimanches et des fêtes, au lever du soleil : « Gloire à toi qui nous as montré la lumière »."
+ },
+ "polyphoniques/001": {
+  "langue": "slavon",
+  "original": "Иже херувимы тайно образующе,\nи Животворящей Троице\nтрисвятую песнь припевающе,\nвсякое ныне житейское\nотложим попечение.\n\nАминь.\n\nЯко да Царя всех подымем,\nангельскими невидимо\nдориносима чинми.\nАллилуиа, аллилуиа, аллилуиа.",
+  "fr": "Nous qui mystiquement figurons les chérubins\net chantons à la vivifiante Trinité l’hymne trois fois sainte,\ndéposons maintenant tout souci du monde.\n\nAmen.\n\nAfin de recevoir le Roi de toutes choses,\ninvisiblement escorté des armées angéliques.\nAlléluia, alléluia, alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Chantée à la Divine Liturgie pendant la Grande Entrée, quand le prêtre porte le pain et le vin à l'autel. Les fidèles s'unissent aux anges et « déposent tout souci du monde » pour accueillir le Christ qui vient."
+ },
+ "polyphoniques/002": {
+  "langue": "slavon",
+  "original": "Слава Отцу и Сыну и Святому Духу,\nи ныне и присно и во веки веков. Аминь.\n\nЕдинородный Сыне и Слове Божий,\nБезсмертен Сый,\nи изволивый спасения нашего ради\nвоплотитися от Святыя Богородицы\nи Приснодевы Марии,\nнепреложно вочеловечивыйся,\nраспныйся же, Христе Боже,\nсмертию смерть поправый,\nЕдин Сый Святыя Троицы,\nспрославляемый Отцу и Святому Духу,\nспаси нас.",
+  "fr": "Gloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles. Amen.\n\nFils unique et Verbe de Dieu,\ntoi qui es immortel\net qui as daigné, pour notre salut,\nt'incarner de la sainte Mère de Dieu\net toujours Vierge Marie,\ndevenu homme sans changement,\ntoi qui fus crucifié, ô Christ Dieu,\net qui par ta mort as terrassé la mort,\ntoi qui es l'un de la sainte Trinité,\nglorifié avec le Père et le Saint-Esprit,\nsauve-nous.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945) ; texte attribué à Justinien, VIe s.",
+  "contexte": "Chanté à chaque Divine Liturgie à la fin de la deuxième antienne : une confession de foi en l'Incarnation et en la Trinité, « Fils unique et Verbe de Dieu »."
+ },
+ "polyphoniques/003": {
+  "langue": "slavon",
+  "original": "Приидите, поклонимся и припадем ко Христу.\nСпаси ны, Сыне Божий,\nвоскресый из мертвых,\nпоющия Ти: аллилуиа.",
+  "fr": "Venez, adorons le Christ\net prosternons-nous devant lui.\nSauve-nous, ô Fils de Dieu,\nressuscité des morts,\nnous qui te chantons : Alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Chanté à la Petite Entrée de la Divine Liturgie, quand le prêtre entre dans le sanctuaire avec l'Évangile : « Venez, adorons et prosternons-nous devant le Christ »."
+ },
+ "polyphoniques/004": {
+  "langue": "slavon",
+  "original": "Святый Боже, Святый Крепкий,\nСвятый Безсмертный, помилуй нас. (трижды)\n\nСлава Отцу и Сыну и Святому Духу,\nи ныне и присно и во веки веков. Аминь.\n\nСвятый Безсмертный, помилуй нас.\n\nСвятый Боже, Святый Крепкий,\nСвятый Безсмертный, помилуй нас.",
+  "fr": "Dieu saint, saint fort,\nsaint immortel, aie pitié de nous. (trois fois)\n\nGloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles. Amen.\n\nSaint immortel, aie pitié de nous.\n\nDieu saint, saint fort,\nsaint immortel, aie pitié de nous.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945) ; texte du Ve s.",
+  "contexte": "Le « Dieu saint » (Trisagion), chanté à chaque Liturgie avant les lectures : l'hymne des anges, connue depuis le concile de Chalcédoine (451)."
+ },
+ "polyphoniques/005": {
+  "langue": "slavon",
+  "original": "Хор: И духови твоему.\n\nАллилуиа, аллилуиа, аллилуиа. (трижды)\n\nХор: Слава Тебе, Господи, слава Тебе.",
+  "fr": "Chœur : Et à ton esprit.\n\nAlléluia, alléluia, alléluia. (trois fois)\n\nChœur : Gloire à toi, Seigneur, gloire à toi.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Alléluia de la Liturgie, chanté avant l'Évangile pendant l'encensement, puis l'acclamation « Gloire à toi, Seigneur » qui accueille la lecture."
+ },
+ "polyphoniques/006": {
+  "langue": "slavon",
+  "original": "Иже херувимы тайно образующе,\nи Животворящей Троице\nтрисвятую песнь припевающе,\nвсякое ныне житейское\nотложим попечение.\n\nАминь.\n\nЯко да Царя всех подымем,\nангельскими невидимо\nдориносима чинми.\nАллилуиа, аллилуиа, аллилуиа.",
+  "fr": "Nous qui mystiquement figurons les chérubins\net chantons à la vivifiante Trinité l’hymne trois fois sainte,\ndéposons maintenant tout souci du monde.\n\nAmen.\n\nAfin de recevoir le Roi de toutes choses,\ninvisiblement escorté des armées angéliques.\nAlléluia, alléluia, alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Chantée à la Divine Liturgie pendant la Grande Entrée, quand le prêtre porte le pain et le vin à l'autel. Les fidèles s'unissent aux anges et « déposent tout souci du monde » pour accueillir le Christ qui vient."
+ },
+ "polyphoniques/007": {
+  "langue": "slavon",
+  "original": "Диакон: Исполним молитву нашу Господеви.\nХор: Господи, помилуй.\n\nДиакон: О предложенных Честных Дарех\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О святем храме сем, и с верою,\nблагоговением и страхом Божиим входящих в онь,\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О избавитися нам от всякия скорби,\nгнева и нужды, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Дне всего совершенна, свята, мирна и безгрешна\nу Господа просим.\nХор: Подай, Господи.\n\nДиакон: Ангела мирна, верна наставника,\nхранителя душ и телес наших у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Прощения и оставления грехов\nи прегрешений наших у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Добрых и полезных душам нашим\nи мира мирови у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Прочее время живота нашего\nв мире и покаянии скончати у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Христианския кончины живота нашего,\nбезболезненны, непостыдны, мирны,\nи добраго ответа на Страшнем судищи Христове просим.\nХор: Подай, Господи.\n\nДиакон: Пресвятую, Пречистую, Преблагословенную,\nславную Владычицу нашу Богородицу\nи Приснодеву Марию со всеми святыми помянувше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.\n\nИерей: Щедротами Единороднаго Сына Твоего,\nс Нимже благословен еси,\nсо Пресвятым и Благим и Животворящим Твоим Духом,\nныне и присно и во веки веков.\nХор: Аминь.\n\nИерей: Мир всем.\nХор: И духови твоему.\n\nДиакон: Возлюбим друг друга,\nда единомыслием исповемы:\nХор: Отца и Сына и Святаго Духа,\nТроицу единосущную и нераздельную.",
+  "fr": "Diacre : Achevons notre prière au Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour les dons précieux ici présentés,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour ce saint temple et pour ceux qui y entrent\navec foi, piété et crainte de Dieu,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour que nous soyons délivrés de toute affliction,\ncolère et détresse, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Que tout ce jour soit parfait, saint, paisible et sans péché,\ndemandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Un ange de paix, guide fidèle,\ngardien de nos âmes et de nos corps, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Le pardon et la rémission\nde nos péchés et de nos fautes, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Ce qui est bon et utile à nos âmes,\net la paix pour le monde, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : D'achever le reste de notre vie\ndans la paix et le repentir, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Une fin chrétienne à notre vie,\nsans douleur, sans honte, paisible,\net une bonne défense devant le redoutable tribunal du Christ, demandons-la.\nChœur : Accorde, Seigneur.\n\nDiacre : Faisant mémoire de notre toute sainte, toute pure,\ntoute bénie et glorieuse Souveraine,\nla Mère de Dieu et toujours Vierge Marie, avec tous les saints,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.\n\nPrêtre : Par la compassion de ton Fils unique,\navec qui tu es béni,\nainsi que ton très saint, bon et vivifiant Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nPrêtre : Paix à tous.\nChœur : Et à ton esprit.\n\nDiacre : Aimons-nous les uns les autres,\nafin de confesser d'un même cœur :\nChœur : le Père, le Fils et le Saint-Esprit,\nTrinité consubstantielle et indivisible.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Litanie des demandes, avant le Symbole de la foi : le diacre demande pour tous la paix, le pardon et une fin chrétienne, et le chœur répond « Accorde, Seigneur ». Puis « Le Père, le Fils et le Saint-Esprit » est chanté avant le Credo."
+ },
+ "polyphoniques/008": {
+  "langue": "slavon",
+  "original": "Верую во единаго Бога Отца, Вседержителя,\nТворца небу и земли,\nвидимым же всем и невидимым.\n\nИ во единаго Господа Иисуса Христа,\nСына Божия, Единороднаго,\nИже от Отца рожденнаго прежде всех век;\nСвета от Света, Бога истинна от Бога истинна,\nрожденна, несотворенна,\nединосущна Отцу, Имже вся быша.\n\nНас ради человек и нашего ради спасения\nсшедшаго с небес\nи воплотившагося от Духа Свята\nи Марии Девы, и вочеловечшася.\n\nРаспятаго же за ны при Понтийстем Пилате,\nи страдавша, и погребенна.\n\nИ воскресшаго в третий день по Писанием.\n\nИ возшедшаго на небеса,\nи седяща одесную Отца.\n\nИ паки грядущаго со славою\nсудити живым и мертвым,\nЕгоже Царствию не будет конца.\n\nИ в Духа Святаго, Господа, Животворящаго,\nИже от Отца исходящаго,\nИже со Отцем и Сыном\nспокланяема и сславима,\nглаголавшаго пророки.\n\nВо едину Святую, Соборную\nи Апостольскую Церковь.\n\nИсповедую едино крещение\nво оставление грехов.\n\nЧаю воскресения мертвых,\nи жизни будущаго века. Аминь.",
+  "fr": "Je crois en un seul Dieu, Père tout-puissant,\ncréateur du ciel et de la terre,\nde toutes les choses visibles et invisibles.\n\nEt en un seul Seigneur Jésus-Christ,\nFils unique de Dieu,\nné du Père avant tous les siècles ;\nlumière de lumière, vrai Dieu de vrai Dieu,\nengendré, non créé,\nconsubstantiel au Père, par qui tout a été fait.\n\nQui pour nous les hommes et pour notre salut\nest descendu des cieux,\ns'est incarné du Saint-Esprit\net de la Vierge Marie, et s'est fait homme.\n\nIl a été crucifié pour nous sous Ponce Pilate,\na souffert et a été enseveli.\n\nIl est ressuscité le troisième jour selon les Écritures.\n\nIl est monté aux cieux\net siège à la droite du Père.\n\nIl reviendra dans la gloire\njuger les vivants et les morts,\net son règne n'aura pas de fin.\n\nEt en l'Esprit Saint, Seigneur, qui donne la vie,\nqui procède du Père,\nqui avec le Père et le Fils\nest adoré et glorifié,\nqui a parlé par les prophètes.\n\nEn l'Église une, sainte, catholique\net apostolique.\n\nJe confesse un seul baptême\npour la rémission des péchés.\n\nJ'attends la résurrection des morts\net la vie du siècle à venir. Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945) ; conciles de Nicée et Constantinople, 325-381",
+  "contexte": "Le Credo, chanté par tous à chaque Divine Liturgie avant l'anaphore : on confesse ensemble la foi de l'Église avant d'offrir le sacrifice."
+ },
+ "polyphoniques/009": {
+  "langue": "slavon",
+  "original": "Диакон: Станем добре, станем со страхом,\nвонмем, святое возношение\nв мире приносити.\nХор: Милость мира, жертву хваления.\n\nИерей: Благодать Господа нашего Иисуса Христа,\nи любы Бога и Отца,\nи причастие Святаго Духа\nбуди со всеми вами.\nХор: И со духом твоим.\n\nИерей: Горе имеим сердца.\nХор: Имамы ко Господу.\n\nИерей: Благодарим Господа.\nХор: Достойно и праведно есть\nпокланятися Отцу и Сыну и Святому Духу,\nТроице единосущней и нераздельней.\n\nИерей: Победную песнь поюще, вопиюще,\nвзывающе и глаголюще:\nХор: Свят, свят, свят Господь Саваоф,\nисполнь небо и земля славы Твоея;\nосанна в вышних,\nблагословен Грядый во имя Господне,\nосанна в вышних.\n\nИерей: Приимите, ядите, сие есть Тело Мое,\nеже за вы ломимое во оставление грехов.\nХор: Аминь.\n\nИерей: Пийте от нея вси,\nсия есть Кровь Моя Новаго Завета,\nяже за вы и за многия изливаемая\nво оставление грехов.\nХор: Аминь.",
+  "fr": "Diacre : Tenons-nous bien, tenons-nous avec crainte,\nsoyons attentifs à offrir en paix\nla sainte oblation.\nChœur : La miséricorde de la paix, le sacrifice de louange.\n\nPrêtre : La grâce de notre Seigneur Jésus-Christ,\nl'amour de Dieu le Père\net la communion du Saint-Esprit\nsoient avec vous tous.\nChœur : Et avec ton esprit.\n\nPrêtre : Élevons nos cœurs.\nChœur : Nous les tenons vers le Seigneur.\n\nPrêtre : Rendons grâce au Seigneur.\nChœur : Il est digne et juste\nd'adorer le Père, le Fils et le Saint-Esprit,\nTrinité consubstantielle et indivisible.\n\nPrêtre : Chantant, clamant, proclamant\net disant l'hymne de victoire :\nChœur : Saint, saint, saint le Seigneur Sabaoth,\nle ciel et la terre sont remplis de ta gloire ;\nhosanna au plus haut des cieux,\nbéni soit celui qui vient au nom du Seigneur,\nhosanna au plus haut des cieux.\n\nPrêtre : Prenez, mangez, ceci est mon Corps,\nrompu pour vous en rémission des péchés.\nChœur : Amen.\n\nPrêtre : Buvez-en tous,\nceci est mon Sang, celui de la Nouvelle Alliance,\nversé pour vous et pour la multitude\nen rémission des péchés.\nChœur : Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Début de l'anaphore, le cœur de la Liturgie : le peuple offre « la miséricorde de la paix, le sacrifice de louange », puis chante le « Saint, saint, saint » avec les anges."
+ },
+ "polyphoniques/010": {
+  "langue": "slavon",
+  "original": "Иерей: Твоя от Твоих Тебе приносяще\nо всех и за вся.\n\nХор: Тебе поем,\nТебе благословим,\nТебе благодарим, Господи,\nи молим Ти ся, Боже наш.",
+  "fr": "Prêtre : Ce qui est à toi, le tenant de toi, nous te l'offrons\nen tout et pour tout.\n\nChœur : Nous te chantons,\nnous te bénissons,\nnous te rendons grâce, Seigneur,\net nous te prions, ô notre Dieu.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Chanté au moment de l'épiclèse, quand le prêtre appelle l'Esprit Saint sur le pain et le vin : c'est l'instant le plus saint de la Liturgie, chanté lentement et à voix basse."
+ },
+ "polyphoniques/011": {
+  "langue": "slavon",
+  "original": "Иерей: Твоя от Твоих Тебе приносяще\nо всех и за вся.\n\nХор: Тебе поем,\nТебе благословим,\nТебе благодарим, Господи,\nи молим Ти ся, Боже наш.",
+  "fr": "Prêtre : Ce qui est à toi, le tenant de toi, nous te l'offrons\nen tout et pour tout.\n\nChœur : Nous te chantons,\nnous te bénissons,\nnous te rendons grâce, Seigneur,\net nous te prions, ô notre Dieu.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Chanté au moment de l'épiclèse, quand le prêtre appelle l'Esprit Saint sur le pain et le vin : c'est l'instant le plus saint de la Liturgie, chanté lentement et à voix basse."
+ },
+ "polyphoniques/012": {
+  "langue": "slavon",
+  "original": "Достойно есть яко воистину\nблажити Тя, Богородицу,\nПрисноблаженную и Пренепорочную\nи Матерь Бога нашего.\n\nЧестнейшую херувим\nи славнейшую без сравнения серафим,\nбез истления Бога Слова рождшую,\nсущую Богородицу Тя величаем.",
+  "fr": "Il est digne en vérité\nde te dire bienheureuse, ô Mère de Dieu,\ntoujours bienheureuse et toute immaculée,\net Mère de notre Dieu.\n\nPlus vénérable que les chérubins\net incomparablement plus glorieuse que les séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvéritable Mère de Dieu, nous te magnifions.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945) ; « Plus vénérable » : saint Cosmas de Maïouma, VIIIe s. ; « Il est digne » : Mont Athos, Xe s.",
+  "contexte": "Chanté à la Divine Liturgie juste après la consécration, en l'honneur de la Mère de Dieu. Il remplace d'autres hymnes mariales aux grandes fêtes."
+ },
+ "polyphoniques/013": {
+  "langue": "slavon",
+  "original": "Достойно есть яко воистину\nблажити Тя, Богородицу,\nПрисноблаженную и Пренепорочную\nи Матерь Бога нашего.\n\nЧестнейшую херувим\nи славнейшую без сравнения серафим,\nбез истления Бога Слова рождшую,\nсущую Богородицу Тя величаем.",
+  "fr": "Il est digne en vérité\nde te dire bienheureuse, ô Mère de Dieu,\ntoujours bienheureuse et toute immaculée,\net Mère de notre Dieu.\n\nPlus vénérable que les chérubins\net incomparablement plus glorieuse que les séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvéritable Mère de Dieu, nous te magnifions.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945) ; « Plus vénérable » : saint Cosmas de Maïouma, VIIIe s. ; « Il est digne » : Mont Athos, Xe s.",
+  "contexte": "Chanté à la Divine Liturgie juste après la consécration, en l'honneur de la Mère de Dieu. Il remplace d'autres hymnes mariales aux grandes fêtes."
+ },
+ "polyphoniques/014": {
+  "langue": "slavon",
+  "original": "Хор: Отче наш, Иже еси на небесех!\nДа святится имя Твое,\nда приидет Царствие Твое,\nда будет воля Твоя,\nяко на небеси и на земли.\nХлеб наш насущный даждь нам днесь;\nи остави нам долги наша,\nякоже и мы оставляем должником нашим;\nи не введи нас во искушение,\nно избави нас от лукаваго.\n\nИерей: Яко Твое есть Царство и сила и слава,\nОтца и Сына и Святаго Духа,\nныне и присно и во веки веков.\nХор: Аминь.\n\nИерей: Мир всем.\nХор: И духови твоему.\n\nДиакон: Главы ваша Господеви приклоните.\nХор: Тебе, Господи.\n\nИерей: Благодатию и щедротами и человеколюбием\nЕдинороднаго Сына Твоего,\nс Нимже благословен еси,\nсо Пресвятым и Благим и Животворящим Твоим Духом,\nныне и присно и во веки веков.\nХор: Аминь.\n\nДиакон: Вонмем.\nИерей: Святая святым.\nХор: Един свят, един Господь,\nИисус Христос, во славу Бога Отца. Аминь.",
+  "fr": "Chœur : Notre Père, qui es aux cieux,\nque ton nom soit sanctifié,\nque ton règne vienne,\nque ta volonté soit faite\nsur la terre comme au ciel.\nDonne-nous aujourd'hui notre pain substantiel,\nremets-nous nos dettes\ncomme nous remettons à nos débiteurs,\net ne nous soumets pas à la tentation,\nmais délivre-nous du malin.\n\nPrêtre : Car à toi appartiennent le règne, la puissance et la gloire,\nPère, Fils et Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nPrêtre : Paix à tous.\nChœur : Et à ton esprit.\n\nDiacre : Inclinez la tête devant le Seigneur.\nChœur : À toi, Seigneur.\n\nPrêtre : Par la grâce, la compassion et l'amour des hommes\nde ton Fils unique,\navec qui tu es béni,\nainsi que ton très saint, bon et vivifiant Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nDiacre : Soyons attentifs.\nPrêtre : Les choses saintes aux saints.\nChœur : Un seul est saint, un seul est Seigneur,\nJésus-Christ, à la gloire de Dieu le Père. Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Le Notre Père, chanté par tous avant la communion ; puis l'élévation des Dons, « Les choses saintes aux saints », à laquelle on répond « Un seul est saint, un seul est Seigneur, Jésus-Christ »."
+ },
+ "polyphoniques/015": {
+  "langue": "slavon",
+  "original": "Хвалите Господа с небес,\nхвалите Его в вышних.\n\nАллилуиа, аллилуиа, аллилуиа.",
+  "fr": "Louez le Seigneur du haut des cieux,\nlouez-le dans les hauteurs.\n\nAlléluia, alléluia, alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Mikhaïl Antsev (1865-1945) ; psaume 148",
+  "contexte": "Chant de communion du dimanche, pendant la communion du clergé : « Louez le Seigneur du haut des cieux », suivi de longs alléluias."
+ },
+ "polyphoniques/016": {
+  "langue": "slavon",
+  "original": "Иерей: Со страхом Божиим и верою приступите.\nХор: Благословен Грядый во имя Господне,\nБог Господь и явися нам.\n\nИерей: Спаси, Боже, люди Твоя\nи благослови достояние Твое.\nХор: Видехом свет истинный,\nприяхом Духа Небеснаго,\nобретохом веру истинную,\nнераздельней Троице покланяемся:\nТа бо нас спасла есть.\n\nИерей: Всегда, ныне и присно и во веки веков.\nХор: Аминь.\nДа исполнятся уста наша\nхваления Твоего, Господи,\nяко да поем славу Твою,\nяко сподобил еси нас причаститися\nсвятым Твоим, Божественным,\nбезсмертным и животворящим Тайнам;\nсоблюди нас во Твоей святыни,\nвесь день поучатися правде Твоей.\nАллилуиа, аллилуиа, аллилуиа.\n\nИерей: С миром изыдем.\nХор: О имени Господни.\nДиакон: Господу помолимся.\nХор: Господи, помилуй.\n\nХор: Аминь.\nБуди имя Господне благословенно\nотныне и до века. (трижды)",
+  "fr": "Prêtre : Avec crainte de Dieu et avec foi, approchez.\nChœur : Béni soit celui qui vient au nom du Seigneur ;\nDieu est le Seigneur, et il nous est apparu.\n\nPrêtre : Sauve, ô Dieu, ton peuple\net bénis ton héritage.\nChœur : Nous avons vu la vraie lumière,\nnous avons reçu l'Esprit céleste,\nnous avons trouvé la vraie foi,\nnous adorons la Trinité indivisible :\ncar c'est elle qui nous a sauvés.\n\nPrêtre : En tout temps, maintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\nQue nos bouches soient remplies\nde ta louange, Seigneur,\nafin que nous chantions ta gloire,\ncar tu nous as rendus dignes de communier\nà tes saints, divins,\nimmortels et vivifiants mystères ;\ngarde-nous dans ta sainteté,\npour que tout le jour nous méditions ta justice.\nAlléluia, alléluia, alléluia.\n\nPrêtre : Sortons en paix.\nChœur : Au nom du Seigneur.\nDiacre : Prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nChœur : Amen.\nQue le nom du Seigneur soit béni,\ndès maintenant et à jamais. (trois fois)",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Mikhaïl Antsev (1865-1945)",
+  "contexte": "Chants de la fin de la Divine Liturgie : actions de grâce après la communion, « Béni soit le nom du Seigneur » et bénédiction finale."
+ },
+ "polyphoniques/017": {
+  "langue": "slavon",
+  "original": "Хор: Буди имя Господне благословенно\nотныне и до века. (трижды)\n\nИерей: Благословение Господне на вас,\nТого благодатию и человеколюбием,\nвсегда, ныне и присно и во веки веков.\nХор: Аминь.\n\nИерей: Слава Тебе, Христе Боже, упование наше,\nслава Тебе.\nХор: Слава Отцу и Сыну и Святому Духу,\nи ныне и присно и во веки веков. Аминь.\nГосподи, помилуй. (трижды)\nБлагослови.\n\nИерей: (Отпуст) …\nХор: Аминь.\n\nХор: Многая лета, многая лета, многая лета.",
+  "fr": "Chœur : Que le nom du Seigneur soit béni,\ndès maintenant et à jamais. (trois fois)\n\nPrêtre : Que la bénédiction du Seigneur soit sur vous,\npar sa grâce et son amour des hommes,\nen tout temps, maintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nPrêtre : Gloire à toi, ô Christ Dieu, notre espérance,\ngloire à toi.\nChœur : Gloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles. Amen.\nSeigneur, aie pitié. (trois fois)\nBénis.\n\nPrêtre : (Congé) …\nChœur : Amen.\n\nChœur : Nombreuses années, nombreuses années, nombreuses années !",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Fin de la Divine Liturgie et « Longues années » : on souhaite de nombreuses années de vie à l'évêque et aux fidèles, après le renvoi."
+ },
+ "polyphoniques/018": {
+  "langue": "slavon",
+  "original": "Иерей: Яко Твое есть Царство и сила и слава,\nОтца и Сына и Святаго Духа,\nныне и присно и во веки веков.\nХор: Аминь.\n\nИерей: Мир всем.\nХор: И духови твоему.\n\nДиакон: Главы ваша Господеви приклоните.\nХор: Тебе, Господи.\n\nИерей: Благодатию и щедротами и человеколюбием\nЕдинороднаго Сына Твоего,\nс Нимже благословен еси,\nсо Пресвятым и Благим и Животворящим Твоим Духом,\nныне и присно и во веки веков.\nХор: Аминь.\n\nДиакон: Вонмем.\nИерей: Святая святым.\nХор: Един свят, един Господь,\nИисус Христос, во славу Бога Отца. Аминь.",
+  "fr": "Prêtre : Car à toi appartiennent le règne, la puissance et la gloire,\nPère, Fils et Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nPrêtre : Paix à tous.\nChœur : Et à ton esprit.\n\nDiacre : Inclinez la tête devant le Seigneur.\nChœur : À toi, Seigneur.\n\nPrêtre : Par la grâce, la compassion et l'amour des hommes\nde ton Fils unique,\navec qui tu es béni,\nainsi que ton très saint, bon et vivifiant Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nDiacre : Soyons attentifs.\nPrêtre : Les choses saintes aux saints.\nChœur : Un seul est saint, un seul est Seigneur,\nJésus-Christ, à la gloire de Dieu le Père. Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Après le Notre Père : courtes répliques du chœur avant la communion (« Amen », « Et à ton esprit », « À toi, Seigneur »)."
+ },
+ "polyphoniques/019": {
+  "langue": "slavon",
+  "original": "Диакон: Вся святыя помянувше,\nпаки и паки миром Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О предложенных и освященных Честных Дарех\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Яко да Человеколюбец Бог наш,\nприемый я во святый и пренебесный\nи мысленный Свой жертвенник,\nв воню благоухания духовнаго,\nвозниспослет нам Божественную благодать\nи дар Святаго Духа, помолимся.\nХор: Господи, помилуй.\n\nДиакон: О избавитися нам от всякия скорби,\nгнева и нужды, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Дне всего совершенна, свята, мирна и безгрешна\nу Господа просим.\nХор: Подай, Господи.\n\nДиакон: Ангела мирна, верна наставника,\nхранителя душ и телес наших у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Прощения и оставления грехов\nи прегрешений наших у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Добрых и полезных душам нашим\nи мира мирови у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Прочее время живота нашего\nв мире и покаянии скончати у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Христианския кончины живота нашего,\nбезболезненны, непостыдны, мирны,\nи добраго ответа на Страшнем судищи Христове просим.\nХор: Подай, Господи.\n\nДиакон: Соединение веры и причастие Святаго Духа испросивше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.\n\nИерей: И сподоби нас, Владыко,\nсо дерзновением неосужденно смети призывати Тебе,\nНебеснаго Бога Отца, и глаголати:",
+  "fr": "Diacre : Ayant fait mémoire de tous les saints,\nencore et encore, en paix, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour les dons précieux présentés et sanctifiés,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Afin que notre Dieu qui aime les hommes,\nles ayant reçus sur son autel saint,\nsupracéleste et spirituel,\nen parfum d'agréable odeur spirituelle,\nfasse descendre sur nous la grâce divine\net le don du Saint-Esprit, prions.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour que nous soyons délivrés de toute affliction,\ncolère et détresse, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Que tout ce jour soit parfait, saint, paisible et sans péché,\ndemandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Un ange de paix, guide fidèle,\ngardien de nos âmes et de nos corps, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Le pardon et la rémission\nde nos péchés et de nos fautes, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Ce qui est bon et utile à nos âmes,\net la paix pour le monde, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : D'achever le reste de notre vie\ndans la paix et le repentir, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Une fin chrétienne à notre vie,\nsans douleur, sans honte, paisible,\net une bonne défense devant le redoutable tribunal du Christ, demandons-la.\nChœur : Accorde, Seigneur.\n\nDiacre : Ayant demandé l'unité de la foi\net la communion du Saint-Esprit,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.\n\nPrêtre : Et rends-nous dignes, ô Maître,\nd'oser avec assurance et sans condamnation t'invoquer,\ntoi, Dieu, Père céleste, et de dire :",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Litanie des demandes : le diacre demande pour tous la paix, le pardon des péchés et une fin chrétienne ; le chœur répond « Accorde, Seigneur »."
+ },
+ "polyphoniques/020": {
+  "langue": "slavon",
+  "original": "Достойно есть яко воистину\nблажити Тя, Богородицу,\nПрисноблаженную и Пренепорочную\nи Матерь Бога нашего.\n\nЧестнейшую херувим\nи славнейшую без сравнения серафим,\nбез истления Бога Слова рождшую,\nсущую Богородицу Тя величаем.",
+  "fr": "Il est digne en vérité\nde te dire bienheureuse, ô Mère de Dieu,\ntoujours bienheureuse et toute immaculée,\net Mère de notre Dieu.\n\nPlus vénérable que les chérubins\net incomparablement plus glorieuse que les séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvéritable Mère de Dieu, nous te magnifions.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré) ; « Plus vénérable » : saint Cosmas de Maïouma, VIIIe s. ; « Il est digne » : Mont Athos, Xe s.",
+  "contexte": "Chanté à la Divine Liturgie juste après la consécration, en l'honneur de la Mère de Dieu. Il remplace d'autres hymnes mariales aux grandes fêtes."
+ },
+ "polyphoniques/021": {
+  "langue": "slavon",
+  "original": "Диакон: Станем добре, станем со страхом,\nвонмем, святое возношение\nв мире приносити.\nХор: Милость мира, жертву хваления.\n\nИерей: Благодать Господа нашего Иисуса Христа,\nи любы Бога и Отца,\nи причастие Святаго Духа\nбуди со всеми вами.\nХор: И со духом твоим.\n\nИерей: Горе имеим сердца.\nХор: Имамы ко Господу.\n\nИерей: Благодарим Господа.\nХор: Достойно и праведно есть\nпокланятися Отцу и Сыну и Святому Духу,\nТроице единосущней и нераздельней.\n\nИерей: Победную песнь поюще, вопиюще,\nвзывающе и глаголюще:\nХор: Свят, свят, свят Господь Саваоф,\nисполнь небо и земля славы Твоея;\nосанна в вышних,\nблагословен Грядый во имя Господне,\nосанна в вышних.\n\nИерей: Приимите, ядите, сие есть Тело Мое,\nеже за вы ломимое во оставление грехов.\nХор: Аминь.\n\nИерей: Пийте от нея вси,\nсия есть Кровь Моя Новаго Завета,\nяже за вы и за многия изливаемая\nво оставление грехов.\nХор: Аминь.",
+  "fr": "Diacre : Tenons-nous bien, tenons-nous avec crainte,\nsoyons attentifs à offrir en paix\nla sainte oblation.\nChœur : La miséricorde de la paix, le sacrifice de louange.\n\nPrêtre : La grâce de notre Seigneur Jésus-Christ,\nl'amour de Dieu le Père\net la communion du Saint-Esprit\nsoient avec vous tous.\nChœur : Et avec ton esprit.\n\nPrêtre : Élevons nos cœurs.\nChœur : Nous les tenons vers le Seigneur.\n\nPrêtre : Rendons grâce au Seigneur.\nChœur : Il est digne et juste\nd'adorer le Père, le Fils et le Saint-Esprit,\nTrinité consubstantielle et indivisible.\n\nPrêtre : Chantant, clamant, proclamant\net disant l'hymne de victoire :\nChœur : Saint, saint, saint le Seigneur Sabaoth,\nle ciel et la terre sont remplis de ta gloire ;\nhosanna au plus haut des cieux,\nbéni soit celui qui vient au nom du Seigneur,\nhosanna au plus haut des cieux.\n\nPrêtre : Prenez, mangez, ceci est mon Corps,\nrompu pour vous en rémission des péchés.\nChœur : Amen.\n\nPrêtre : Buvez-en tous,\nceci est mon Sang, celui de la Nouvelle Alliance,\nversé pour vous et pour la multitude\nen rémission des péchés.\nChœur : Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Début de l'anaphore, le cœur de la Liturgie : le peuple offre « la miséricorde de la paix, le sacrifice de louange », puis chante le « Saint, saint, saint » avec les anges."
+ },
+ "polyphoniques/022": {
+  "langue": "slavon",
+  "original": "Диакон: Исполним молитву нашу Господеви.\nХор: Господи, помилуй.\n\nДиакон: О предложенных Честных Дарех\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О святем храме сем, и с верою,\nблагоговением и страхом Божиим входящих в онь,\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О избавитися нам от всякия скорби,\nгнева и нужды, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Дне всего совершенна, свята, мирна и безгрешна\nу Господа просим.\nХор: Подай, Господи.\n\nДиакон: Ангела мирна, верна наставника,\nхранителя душ и телес наших у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Прощения и оставления грехов\nи прегрешений наших у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Добрых и полезных душам нашим\nи мира мирови у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Прочее время живота нашего\nв мире и покаянии скончати у Господа просим.\nХор: Подай, Господи.\n\nДиакон: Христианския кончины живота нашего,\nбезболезненны, непостыдны, мирны,\nи добраго ответа на Страшнем судищи Христове просим.\nХор: Подай, Господи.\n\nДиакон: Пресвятую, Пречистую, Преблагословенную,\nславную Владычицу нашу Богородицу\nи Приснодеву Марию со всеми святыми помянувше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.\n\nИерей: Щедротами Единороднаго Сына Твоего,\nс Нимже благословен еси,\nсо Пресвятым и Благим и Животворящим Твоим Духом,\nныне и присно и во веки веков.\nХор: Аминь.\n\nИерей: Мир всем.\nХор: И духови твоему.\n\nДиакон: Возлюбим друг друга,\nда единомыслием исповемы:\nХор: Отца и Сына и Святаго Духа,\nТроицу единосущную и нераздельную.",
+  "fr": "Diacre : Achevons notre prière au Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour les dons précieux ici présentés,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour ce saint temple et pour ceux qui y entrent\navec foi, piété et crainte de Dieu,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour que nous soyons délivrés de toute affliction,\ncolère et détresse, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Que tout ce jour soit parfait, saint, paisible et sans péché,\ndemandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Un ange de paix, guide fidèle,\ngardien de nos âmes et de nos corps, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Le pardon et la rémission\nde nos péchés et de nos fautes, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Ce qui est bon et utile à nos âmes,\net la paix pour le monde, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : D'achever le reste de notre vie\ndans la paix et le repentir, demandons-le au Seigneur.\nChœur : Accorde, Seigneur.\n\nDiacre : Une fin chrétienne à notre vie,\nsans douleur, sans honte, paisible,\net une bonne défense devant le redoutable tribunal du Christ, demandons-la.\nChœur : Accorde, Seigneur.\n\nDiacre : Faisant mémoire de notre toute sainte, toute pure,\ntoute bénie et glorieuse Souveraine,\nla Mère de Dieu et toujours Vierge Marie, avec tous les saints,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.\n\nPrêtre : Par la compassion de ton Fils unique,\navec qui tu es béni,\nainsi que ton très saint, bon et vivifiant Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nPrêtre : Paix à tous.\nChœur : Et à ton esprit.\n\nDiacre : Aimons-nous les uns les autres,\nafin de confesser d'un même cœur :\nChœur : le Père, le Fils et le Saint-Esprit,\nTrinité consubstantielle et indivisible.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Litanie des demandes avant le Symbole de la foi, puis « Le Père, le Fils et le Saint-Esprit, Trinité consubstantielle et indivisible »."
+ },
+ "polyphoniques/023": {
+  "langue": "slavon",
+  "original": "Иже херувимы тайно образующе,\nи Животворящей Троице\nтрисвятую песнь припевающе,\nвсякое ныне житейское\nотложим попечение.\n\nАминь.\n\nЯко да Царя всех подымем,\nангельскими невидимо\nдориносима чинми.\nАллилуиа, аллилуиа, аллилуиа.",
+  "fr": "Nous qui mystiquement figurons les chérubins\net chantons à la vivifiante Trinité l’hymne trois fois sainte,\ndéposons maintenant tout souci du monde.\n\nAmen.\n\nAfin de recevoir le Roi de toutes choses,\ninvisiblement escorté des armées angéliques.\nAlléluia, alléluia, alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré) ; texte de Justin II, 574",
+  "contexte": "Chantée à la Divine Liturgie pendant la Grande Entrée, quand le prêtre porte le pain et le vin à l'autel. Les fidèles s'unissent aux anges et « déposent tout souci du monde » pour accueillir le Christ qui vient."
+ },
+ "polyphoniques/024": {
+  "langue": "slavon",
+  "original": "Сугубая ектения\n\nДиакон: Рцем вси от всея души,\nи от всего помышления нашего рцем.\nХор: Господи, помилуй.\n\nДиакон: Господи Вседержителю, Боже отец наших,\nмолим Ти ся, услыши и помилуй.\nХор: Господи, помилуй.\n\nДиакон: Помилуй нас, Боже, по велицей милости Твоей,\nмолим Ти ся, услыши и помилуй.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Еще молимся о Великом господине и отце нашем\nСвятейшем Патриархе (имя),\nи о господине нашем (епископе),\nи о всей во Христе братии нашей.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Еще молимся о братиях наших,\nсвященницех, священномонасех,\nи всем во Христе братстве нашем.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Еще молимся о блаженных и приснопамятных\nсвятейших патриарсех православных,\nи создателех святаго храма сего,\nи о всех прежде почивших отцех и братиях,\nзде лежащих и повсюду, православных.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Еще молимся о милости, жизни, мире, здравии,\nспасении, посещении, прощении и оставлении грехов\nрабов Божиих, братии святаго храма сего.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Еще молимся о плодоносящих и добродеющих\nво святем и всечестнем храме сем,\nтруждающихся, поющих и предстоящих людех,\nожидающих от Тебе великия и богатыя милости.\nХор: Господи, помилуй. (трижды)\n\nИерей: Яко милостив и Человеколюбец Бог еси,\nи Тебе славу возсылаем,\nОтцу и Сыну и Святому Духу,\nныне и присно и во веки веков.\nХор: Аминь.\n\nЗаупокойная ектения\n\nДиакон: Помилуй нас, Боже, по велицей милости Твоей,\nмолим Ти ся, услыши и помилуй.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Еще молимся о упокоении душ\nусопших рабов Божиих (имена),\nи о еже проститися им всякому прегрешению,\nвольному же и невольному.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Яко да Господь Бог учинит души их,\nидеже праведнии упокояются.\nХор: Господи, помилуй. (трижды)\n\nДиакон: Милости Божия, Царства Небеснаго\nи оставления грехов их у Христа,\nбезсмертнаго Царя и Бога нашего, просим.\nХор: Подай, Господи.\n\nДиакон: Господу помолимся.\nХор: Господи, помилуй.\n\nИерей: Яко Ты еси воскресение и живот и покой\nусопших рабов Твоих (имена), Христе Боже наш,\nи Тебе славу возсылаем,\nсо Безначальным Твоим Отцем,\nи Пресвятым и Благим и Животворящим Твоим Духом,\nныне и присно и во веки веков.\nХор: Аминь.\n\nМалая ектения\n\nДиакон: Паки и паки миром Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Пресвятую, Пречистую, Преблагословенную,\nславную Владычицу нашу Богородицу\nи Приснодеву Марию со всеми святыми помянувше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.",
+  "fr": "Litanie instante\n\nDiacre : Disons tous, de toute notre âme\net de tout notre esprit, disons :\nChœur : Seigneur, aie pitié.\n\nDiacre : Seigneur tout-puissant, Dieu de nos pères,\nnous t'en prions, exauce-nous et aie pitié.\nChœur : Seigneur, aie pitié.\n\nDiacre : Aie pitié de nous, ô Dieu, selon ta grande miséricorde,\nnous t'en prions, exauce-nous et aie pitié.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Prions encore pour notre grand seigneur et père,\nle très saint patriarche (nom),\npour notre évêque (nom),\net pour tous nos frères dans le Christ.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Prions encore pour nos frères\nles prêtres, les hiéromoines,\net toute notre fraternité dans le Christ.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Prions encore pour les bienheureux et toujours mémorables\ntrès saints patriarches orthodoxes,\nles fondateurs de ce saint temple,\net pour tous nos pères et frères orthodoxes défunts,\nqui reposent ici et en tout lieu.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Prions encore pour la miséricorde, la vie, la paix, la santé,\nle salut, la visite, le pardon et la rémission des péchés\ndes serviteurs de Dieu, frères de ce saint temple.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Prions encore pour ceux qui apportent des offrandes\net font le bien dans ce saint et vénérable temple,\npour ceux qui y travaillent, qui chantent, et pour le peuple ici présent,\nqui attend de toi une grande et riche miséricorde.\nChœur : Seigneur, aie pitié. (trois fois)\n\nPrêtre : Car tu es un Dieu miséricordieux et ami des hommes,\net nous te rendons gloire,\nPère, Fils et Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nLitanie pour les défunts\n\nDiacre : Aie pitié de nous, ô Dieu, selon ta grande miséricorde,\nnous t'en prions, exauce-nous et aie pitié.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Prions encore pour le repos des âmes\ndes serviteurs de Dieu défunts (noms),\net pour qu'il leur soit pardonné toute faute,\nvolontaire et involontaire.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : Afin que le Seigneur Dieu place leurs âmes\nlà où reposent les justes.\nChœur : Seigneur, aie pitié. (trois fois)\n\nDiacre : La miséricorde de Dieu, le Royaume des cieux\net la rémission de leurs péchés, demandons-les au Christ,\nRoi immortel et notre Dieu.\nChœur : Accorde, Seigneur.\n\nDiacre : Prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nPrêtre : Car tu es la résurrection, la vie et le repos\nde tes serviteurs défunts (noms), ô Christ notre Dieu,\net nous te rendons gloire,\nainsi qu'à ton Père sans commencement\net à ton très saint, bon et vivifiant Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nPetite litanie\n\nDiacre : Encore et encore, en paix, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Faisant mémoire de notre toute sainte, toute pure,\ntoute bénie et glorieuse Souveraine,\nla Mère de Dieu et toujours Vierge Marie, avec tous les saints,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Litanies après l'Évangile : la litanie instante (« Seigneur, aie pitié » trois fois), la prière pour les défunts et les petites litanies."
+ },
+ "polyphoniques/025": {
+  "langue": "slavon",
+  "original": "Аллилуиа, аллилуиа, аллилуиа. (трижды)",
+  "fr": "Alléluia, alléluia, alléluia. (trois fois)",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "Alléluia de la Liturgie, chanté avant l'Évangile pendant l'encensement, pour accueillir la parole du Christ."
+ },
+ "polyphoniques/026": {
+  "langue": "slavon",
+  "original": "Святый Боже, Святый Крепкий,\nСвятый Безсмертный, помилуй нас. (трижды)\n\nСлава Отцу и Сыну и Святому Духу,\nи ныне и присно и во веки веков. Аминь.\n\nСвятый Безсмертный, помилуй нас.\n\nСвятый Боже, Святый Крепкий,\nСвятый Безсмертный, помилуй нас.",
+  "fr": "Dieu saint, saint fort,\nsaint immortel, aie pitié de nous. (trois fois)\n\nGloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles. Amen.\n\nSaint immortel, aie pitié de nous.\n\nDieu saint, saint fort,\nsaint immortel, aie pitié de nous.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré) ; texte du Ve s.",
+  "contexte": "Le « Dieu saint » (Trisagion), chanté à chaque Liturgie avant les lectures : l'hymne des anges, connue depuis le concile de Chalcédoine (451)."
+ },
+ "polyphoniques/027": {
+  "langue": "slavon",
+  "original": "Приидите, поклонимся и припадем ко Христу.\nСпаси ны, Сыне Божий,\nвоскресый из мертвых,\nпоющия Ти: аллилуиа.",
+  "fr": "Venez, adorons le Christ\net prosternons-nous devant lui.\nSauve-nous, ô Fils de Dieu,\nressuscité des morts,\nnous qui te chantons : Alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré), mélodie grecque harmonisée",
+  "contexte": "Chanté à la Petite Entrée de la Divine Liturgie, quand le prêtre entre dans le sanctuaire avec l'Évangile : « Venez, adorons et prosternons-nous devant le Christ »."
+ },
+ "polyphoniques/028": {
+  "langue": "slavon",
+  "original": "Во Царствии Твоем помяни нас, Господи,\nегда приидеши во Царствии Твоем.\n\nБлажени нищии духом,\nяко тех есть Царство Небесное.\nБлажени плачущии,\nяко тии утешатся.\nБлажени кротцыи,\nяко тии наследят землю.\nБлажени алчущии и жаждущии правды,\nяко тии насытятся.\n\nБлажени милостивии,\nяко тии помиловани будут.\nБлажени чистии сердцем,\nяко тии Бога узрят.\nБлажени миротворцы,\nяко тии сынове Божии нарекутся.\nБлажени изгнани правды ради,\nяко тех есть Царство Небесное.\n\nБлажени есте, егда поносят вам,\nи изженут, и рекут всяк зол глагол\nна вы лжуще, Мене ради.\nРадуйтеся и веселитеся,\nяко мзда ваша многа на небесех.\n\nСлава Отцу и Сыну и Святому Духу,\nи ныне и присно и во веки веков. Аминь.",
+  "fr": "Dans ton Royaume, souviens-toi de nous, Seigneur,\nquand tu viendras dans ton Royaume.\n\nBienheureux les pauvres en esprit,\ncar le Royaume des cieux est à eux.\nBienheureux ceux qui pleurent,\ncar ils seront consolés.\nBienheureux les doux,\ncar ils hériteront la terre.\nBienheureux ceux qui ont faim et soif de la justice,\ncar ils seront rassasiés.\n\nBienheureux les miséricordieux,\ncar il leur sera fait miséricorde.\nBienheureux les cœurs purs,\ncar ils verront Dieu.\nBienheureux les artisans de paix,\ncar ils seront appelés fils de Dieu.\nBienheureux les persécutés pour la justice,\ncar le Royaume des cieux est à eux.\n\nBienheureux êtes-vous quand on vous insulte,\nqu'on vous persécute et qu'on dit faussement\ntoute sorte de mal contre vous à cause de moi.\nRéjouissez-vous et exultez,\ncar votre récompense est grande dans les cieux.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles. Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré) ; Matthieu 5, 3-12",
+  "contexte": "Les Béatitudes, troisième antienne de la Divine Liturgie du dimanche : le chemin du Royaume, chanté avec la prière du bon larron, « Souviens-toi de nous dans ton Royaume »."
+ },
+ "polyphoniques/029": {
+  "langue": "slavon",
+  "original": "И ныне и присно и во веки веков. Аминь.\n\nЕдинородный Сыне и Слове Божий,\nБезсмертен Сый,\nи изволивый спасения нашего ради\nвоплотитися от Святыя Богородицы\nи Приснодевы Марии,\nнепреложно вочеловечивыйся,\nраспныйся же, Христе Боже,\nсмертию смерть поправый,\nЕдин Сый Святыя Троицы,\nспрославляемый Отцу и Святому Духу,\nспаси нас.\n\nДиакон: Паки и паки миром Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Пресвятую, Пречистую, Преблагословенную,\nславную Владычицу нашу Богородицу\nи Приснодеву Марию со всеми святыми помянувше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.\n\nИерей: Яко благ и Человеколюбец Бог еси,\nи Тебе славу возсылаем,\nОтцу и Сыну и Святому Духу,\nныне и присно и во веки веков.\nХор: Аминь.",
+  "fr": "Maintenant et toujours, et aux siècles des siècles. Amen.\n\nFils unique et Verbe de Dieu,\ntoi qui es immortel\net qui as daigné, pour notre salut,\nt'incarner de la sainte Mère de Dieu\net toujours Vierge Marie,\ndevenu homme sans changement,\ntoi qui fus crucifié, ô Christ Dieu,\net qui par ta mort as terrassé la mort,\ntoi qui es l'un de la sainte Trinité,\nglorifié avec le Père et le Saint-Esprit,\nsauve-nous.\n\nDiacre : Encore et encore, en paix, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Faisant mémoire de notre toute sainte, toute pure,\ntoute bénie et glorieuse Souveraine,\nla Mère de Dieu et toujours Vierge Marie, avec tous les saints,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.\n\nPrêtre : Car tu es un Dieu bon et ami des hommes,\net nous te rendons gloire,\nPère, Fils et Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Hiérodiacre Michée (Sorré), chant de Kiev abrégé ; texte de Justinien, VIe s.",
+  "contexte": "Chanté à chaque Divine Liturgie à la fin de la deuxième antienne : une confession de foi en l'Incarnation et en la Trinité."
+ },
+ "polyphoniques/030": {
+  "langue": "slavon",
+  "original": "Благослови, душе моя, Господа.\nБлагословен еси, Господи.\n\nБлагослови, душе моя, Господа,\nи вся внутренняя моя имя святое Его.\nБлагослови, душе моя, Господа,\nи не забывай всех воздаяний Его,\nочищающаго вся беззакония твоя,\nисцеляющаго вся недуги твоя,\nизбавляющаго от истления живот твой,\nвенчающаго тя милостию и щедротами,\nисполняющаго во благих желание твое:\nобновится яко орля юность твоя.\nЩедр и милостив Господь,\nдолготерпелив и многомилостив.\nБлагослови, душе моя, Господа,\nи вся внутренняя моя имя святое Его.\nБлагословен еси, Господи.\n\nДиакон: Паки и паки миром Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Пресвятую, Пречистую, Преблагословенную,\nславную Владычицу нашу Богородицу\nи Приснодеву Марию со всеми святыми помянувше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.\n\nИерей: Яко Твоя держава,\nи Твое есть Царство и сила и слава,\nОтца и Сына и Святаго Духа,\nныне и присно и во веки веков.\nХор: Аминь.\n\nСлава Отцу и Сыну и Святому Духу,\n\nХвали, душе моя, Господа.\nВосхвалю Господа в животе моем,\nпою Богу моему, дондеже есмь.\nНе надейтеся на князи, на сыны человеческия,\nв нихже несть спасения.\nИзыдет дух его, и возвратится в землю свою:\nв той день погибнут вся помышления его.\nБлажен, емуже Бог Иаковль помощник его,\nупование его на Господа Бога своего,\nсотворшаго небо и землю,\nморе и вся, яже в них;\nхранящаго истину во век,\nтворящаго суд обидимым,\nдающаго пищу алчущим.\nГосподь решит окованныя;\nГосподь умудряет слепцы;\nГосподь возводит низверженныя;\nГосподь любит праведники;\nГосподь хранит пришельцы,\nсира и вдову приимет,\nи путь грешных погубит.\nВоцарится Господь во веки,\nБог твой, Сионе, в род и род.",
+  "fr": "Bénis le Seigneur, ô mon âme.\nBéni es-tu, Seigneur.\n\nBénis le Seigneur, ô mon âme,\net que tout ce qui est en moi bénisse son saint nom.\nBénis le Seigneur, ô mon âme,\net n'oublie aucun de ses bienfaits :\nc'est lui qui pardonne toutes tes iniquités,\nqui guérit toutes tes maladies,\nqui rachète ta vie de la corruption,\nqui te couronne de miséricorde et de compassion,\nqui comble de biens ton désir :\nta jeunesse sera renouvelée comme celle de l'aigle.\nLe Seigneur est compatissant et miséricordieux,\nlent à la colère et riche en miséricorde.\nBénis le Seigneur, ô mon âme,\net que tout ce qui est en moi bénisse son saint nom.\nBéni es-tu, Seigneur.\n\nDiacre : Encore et encore, en paix, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Faisant mémoire de notre toute sainte, toute pure,\ntoute bénie et glorieuse Souveraine,\nla Mère de Dieu et toujours Vierge Marie, avec tous les saints,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.\n\nPrêtre : Car à toi est la puissance,\nà toi le règne, la force et la gloire,\nPère, Fils et Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\n\nLoue le Seigneur, ô mon âme.\nJe louerai le Seigneur toute ma vie,\nje chanterai mon Dieu tant que je serai.\nNe vous fiez pas aux princes, aux fils des hommes,\nen qui il n'est point de salut.\nSon souffle s'en va, il retourne à sa terre :\nen ce jour périssent tous ses projets.\nBienheureux celui qui a pour secours le Dieu de Jacob,\net dont l'espérance est dans le Seigneur son Dieu,\nqui a fait le ciel et la terre,\nla mer et tout ce qu'ils renferment ;\nqui garde la vérité à jamais,\nqui fait droit aux opprimés,\nqui donne la nourriture aux affamés.\nLe Seigneur délie les captifs ;\nle Seigneur ouvre les yeux des aveugles ;\nle Seigneur relève ceux qui sont abattus ;\nle Seigneur aime les justes ;\nle Seigneur garde les étrangers,\nil soutient l'orphelin et la veuve,\net il ruine la voie des pécheurs.\nLe Seigneur régnera à jamais,\nton Dieu, ô Sion, d'âge en âge.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré), chant usuel",
+  "contexte": "Les deux premières antiennes du début de la Divine Liturgie (psaumes 102 et 145) : « Bénis le Seigneur, ô mon âme »."
+ },
+ "polyphoniques/031": {
+  "langue": "slavon",
+  "original": "Диакон: Благослови, владыко.\nИерей: Благословено Царство\nОтца и Сына и Святаго Духа,\nныне и присно и во веки веков.\nХор: Аминь.\n\nДиакон: Миром Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О свышнем мире и спасении душ наших,\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О мире всего мира,\nблагостоянии святых Божиих Церквей\nи соединении всех, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О святем храме сем, и с верою,\nблагоговением и страхом Божиим входящих в онь,\nГосподу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О Великом господине и отце нашем\nСвятейшем Патриархе (имя),\nи о господине нашем (епископе),\nчестнем пресвитерстве, во Христе диаконстве,\nо всем причте и людех, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О Богохранимей стране нашей,\nвластех и воинстве ея, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О граде сем, всяком граде, стране\nи верою живущих в них, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О благорастворении воздухов,\nо изобилии плодов земных\nи временех мирных, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О плавающих, путешествующих,\nнедугующих, страждущих, плененных,\nи о спасении их, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: О избавитися нам от всякия скорби,\nгнева и нужды, Господу помолимся.\nХор: Господи, помилуй.\n\nДиакон: Заступи, спаси, помилуй и сохрани нас, Боже,\nТвоею благодатию.\nХор: Господи, помилуй.\n\nДиакон: Пресвятую, Пречистую, Преблагословенную,\nславную Владычицу нашу Богородицу\nи Приснодеву Марию со всеми святыми помянувше,\nсами себе и друг друга\nи весь живот наш Христу Богу предадим.\nХор: Тебе, Господи.\n\nИерей: Яко подобает Тебе всякая слава,\nчесть и поклонение,\nОтцу и Сыну и Святому Духу,\nныне и присно и во веки веков.\nХор: Аминь.",
+  "fr": "Diacre : Bénis, maître.\nPrêtre : Béni soit le Règne\ndu Père, et du Fils, et du Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.\n\nDiacre : En paix, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour la paix d'en haut et le salut de nos âmes,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour la paix du monde entier,\nla stabilité des saintes Églises de Dieu\net l'union de tous, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour ce saint temple et pour ceux qui y entrent\navec foi, piété et crainte de Dieu,\nprions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour notre grand seigneur et père,\nle très saint patriarche (nom),\npour notre évêque (nom),\nle vénérable presbytérium, le diaconat dans le Christ,\ntout le clergé et le peuple, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour notre pays gardé par Dieu,\nses autorités et son armée, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour cette ville, pour toute ville et tout pays,\net pour ceux qui y vivent dans la foi, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour la douceur du climat,\nl'abondance des fruits de la terre\net des temps paisibles, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour ceux qui naviguent, ceux qui voyagent,\nles malades, ceux qui souffrent, les captifs,\net pour leur salut, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Pour que nous soyons délivrés de toute affliction,\ncolère et détresse, prions le Seigneur.\nChœur : Seigneur, aie pitié.\n\nDiacre : Secours-nous, sauve-nous, aie pitié de nous\net garde-nous, ô Dieu, par ta grâce.\nChœur : Seigneur, aie pitié.\n\nDiacre : Faisant mémoire de notre toute sainte, toute pure,\ntoute bénie et glorieuse Souveraine,\nla Mère de Dieu et toujours Vierge Marie, avec tous les saints,\nconfions-nous nous-mêmes, les uns les autres\net toute notre vie au Christ Dieu.\nChœur : À toi, Seigneur.\n\nPrêtre : Car à toi conviennent toute gloire,\nhonneur et adoration,\nPère, Fils et Saint-Esprit,\nmaintenant et toujours, et aux siècles des siècles.\nChœur : Amen.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "aVerifier": true,
+  "auteurDate": "Hiérodiacre Michée (Sorré)",
+  "contexte": "La Grande litanie (litanie de paix) ouvre la Divine Liturgie et les vêpres : on prie pour la paix du monde, l'Église, les malades, les voyageurs ; le chœur répond « Seigneur, aie pitié »."
+ },
+ "polyphoniques/032": {
+  "langue": "slavon",
+  "original": "Иже херувимы тайно образующе,\nи Животворящей Троице\nтрисвятую песнь припевающе,\nвсякое ныне житейское\nотложим попечение.\n\nАминь.\n\nЯко да Царя всех подымем,\nангельскими невидимо\nдориносима чинми.\nАллилуиа, аллилуиа, аллилуиа.",
+  "fr": "Nous qui mystiquement figurons les chérubins\net chantons à la vivifiante Trinité l’hymne trois fois sainte,\ndéposons maintenant tout souci du monde.\n\nAmen.\n\nAfin de recevoir le Roi de toutes choses,\ninvisiblement escorté des armées angéliques.\nAlléluia, alléluia, alléluia.",
+  "source": "Divine Liturgie de saint Jean Chrysostome",
+  "auteurDate": "Chœur du monastère Sretenski (Moscou) ; texte de Justin II, 574",
+  "contexte": "Chantée à la Divine Liturgie pendant la Grande Entrée, quand le prêtre porte le pain et le vin à l'autel. Les fidèles s'unissent aux anges et « déposent tout souci du monde » pour accueillir le Christ qui vient."
+ },
+ "polyphoniques/033": {
+  "langue": "slavon",
+  "original": "Величит душа Моя Господа,\nи возрадовася дух Мой\nо Бозе Спасе Моем.\n\nПрипев: Честнейшую херувим\nи славнейшую без сравнения серафим,\nбез истления Бога Слова рождшую,\nсущую Богородицу Тя величаем.\n\nЯко призре на смирение рабы Своея,\nсе бо отныне ублажат Мя вси роди.\n\nЧестнейшую…\n\nЯко сотвори Мне величие Сильный,\nи свято имя Его,\nи милость Его в роды родов боящимся Его.\n\nЧестнейшую…\n\nСотвори державу мышцею Своею,\nрасточи гордыя мыслию сердца их.\n\nЧестнейшую…\n\nНизложи сильныя со престол,\nи вознесе смиренныя,\nалчущия исполни благ,\nи богатящияся отпусти тщи.\n\nЧестнейшую…\n\nВосприят Израиля, отрока Своего,\nпомянути милости,\nякоже глагола ко отцем нашим,\nАврааму и семени его даже до века.\n\nЧестнейшую…",
+  "fr": "Mon âme magnifie le Seigneur,\net mon esprit a tressailli de joie\nen Dieu mon Sauveur.\n\nRefrain : Plus vénérable que les chérubins\net incomparablement plus glorieuse que les séraphins,\ntoi qui sans corruption enfantas Dieu le Verbe,\nvéritable Mère de Dieu, nous te magnifions.\n\nCar il a jeté les yeux sur l'humilité de sa servante ;\ndésormais toutes les générations me diront bienheureuse.\n\nPlus vénérable que les chérubins…\n\nCar le Puissant a fait pour moi de grandes choses,\net saint est son nom,\net sa miséricorde s'étend d'âge en âge sur ceux qui le craignent.\n\nPlus vénérable que les chérubins…\n\nIl a déployé la force de son bras,\nil a dispersé les hommes au cœur superbe.\n\nPlus vénérable que les chérubins…\n\nIl a renversé les puissants de leurs trônes\net élevé les humbles,\nil a comblé de biens les affamés\net renvoyé les riches les mains vides.\n\nPlus vénérable que les chérubins…\n\nIl a secouru Israël, son serviteur,\nse souvenant de sa miséricorde,\ncomme il l'avait dit à nos pères,\nen faveur d'Abraham et de sa descendance à jamais.\n\nPlus vénérable que les chérubins…",
+  "source": "Cantique de la Mère de Dieu (Lc 1, 46-55), Matines",
+  "auteurDate": "Cantique de la Mère de Dieu (Luc 1, 46-55)",
+  "contexte": "Chanté aux matines avant la 9e ode du canon, pendant l'encensement de l'église : le Magnificat, entrecoupé du refrain « Plus vénérable que les chérubins »."
+ },
+ "polyphoniques/034": {
+  "langue": "slavon",
+  "original": "С нами Бог, разумейте, языцы,\nи покаряйтеся, яко с нами Бог.\n\nУслышите до последних земли,\nяко с нами Бог.\n\nМогущии, покаряйтеся,\nяко с нами Бог.\n\nАще бо паки возможете,\nи паки побеждени будете,\nяко с нами Бог.\n\nИ иже аще совет совещавайте,\nразорит Господь,\nяко с нами Бог.\n\nИ слово, еже аще возглаголете,\nне пребудет в вас,\nяко с нами Бог.\n\nСтраха же вашего не убоимся,\nниже смутимся,\nяко с нами Бог.\n\nГоспода же Бога нашего, Того освятим,\nи Той будет нам в страх,\nяко с нами Бог.\n\nИ аще на Него надеяся буду,\nбудет ми во освящение,\nяко с нами Бог.\n\nИ уповая буду на Него,\nи спасуся Им,\nяко с нами Бог.\n\nСе аз и дети,\nяже ми даде Бог,\nяко с нами Бог.\n\nЛюдие, ходящии во тьме,\nвидеша свет велий,\nяко с нами Бог.\n\nЖивущии во стране и сени смертней,\nсвет возсияет на вы,\nяко с нами Бог.\n\nЯко Отроча родися нам, Сын,\nи дадеся нам,\nяко с нами Бог.\n\nЕгоже начальство бысть на раме Его,\nяко с нами Бог.\n\nИ мира Его несть предела,\nяко с нами Бог.\n\nИ нарицается имя Его\nвелика совета Ангел,\nяко с нами Бог.\n\nЧуден Советник,\nяко с нами Бог.\n\nБог крепкий, Властелин,\nНачальник мира,\nяко с нами Бог.\n\nОтец будущаго века,\nяко с нами Бог.\n\nС нами Бог, разумейте, языцы,\nи покаряйтеся, яко с нами Бог.\n\nСлава Отцу и Сыну и Святому Духу,\nяко с нами Бог.\n\nИ ныне и присно и во веки веков. Аминь.\nяко с нами Бог.\n\nС нами Бог, разумейте, языцы,\nи покаряйтеся, яко с нами Бог.",
+  "fr": "Dieu est avec nous ! Comprenez, ô nations,\net soumettez-vous, car Dieu est avec nous.\n\nÉcoutez, jusqu'aux extrémités de la terre,\ncar Dieu est avec nous.\n\nVous, les puissants, soumettez-vous,\ncar Dieu est avec nous.\n\nCar si de nouveau vous devenez forts,\nde nouveau vous serez vaincus,\ncar Dieu est avec nous.\n\nQuelque dessein que vous formiez,\nle Seigneur le réduira à néant,\ncar Dieu est avec nous.\n\nEt la parole que vous prononcerez\nne subsistera pas parmi vous,\ncar Dieu est avec nous.\n\nNous ne craindrons pas ce que vous craignez,\net nous ne serons pas troublés,\ncar Dieu est avec nous.\n\nMais le Seigneur notre Dieu, c'est lui que nous sanctifierons,\net c'est lui que nous craindrons,\ncar Dieu est avec nous.\n\nEt si je mets en lui ma confiance,\nil sera pour moi sanctification,\ncar Dieu est avec nous.\n\nJ'espérerai en lui,\net par lui je serai sauvé,\ncar Dieu est avec nous.\n\nMe voici, moi et les enfants\nque Dieu m'a donnés,\ncar Dieu est avec nous.\n\nLe peuple qui marchait dans les ténèbres\na vu une grande lumière,\ncar Dieu est avec nous.\n\nVous qui habitez au pays de l'ombre de la mort,\nune lumière resplendira sur vous,\ncar Dieu est avec nous.\n\nCar un enfant nous est né, un Fils\nnous a été donné,\ncar Dieu est avec nous.\n\nLa souveraineté repose sur son épaule,\ncar Dieu est avec nous.\n\nEt sa paix n'a pas de limite,\ncar Dieu est avec nous.\n\nOn l'appelle de ce nom :\nAnge du grand conseil,\ncar Dieu est avec nous.\n\nConseiller admirable,\ncar Dieu est avec nous.\n\nDieu fort, Souverain,\nPrince de la paix,\ncar Dieu est avec nous.\n\nPère du siècle à venir,\ncar Dieu est avec nous.\n\nDieu est avec nous ! Comprenez, ô nations,\net soumettez-vous, car Dieu est avec nous.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\ncar Dieu est avec nous.\n\nmaintenant et toujours, et aux siècles des siècles. Amen.\ncar Dieu est avec nous.\n\nDieu est avec nous ! Comprenez, ô nations,\net soumettez-vous, car Dieu est avec nous.",
+  "source": "Grandes Complies (Is 8, 9-18 ; 9, 1-6)",
+  "auteurDate": "Isaïe 8-9 ; usage monastique de Valaam",
+  "contexte": "Ouverture solennelle des Grandes Complies, chantées pendant le Carême et aux veilles de Noël et de la Théophanie : « Dieu est avec nous », la prophétie de l'Emmanuel."
+ },
+ "latins/001": {
+  "langue": "latin",
+  "original": "Congaudeant catholici,\nlaetentur cives caelici\ndie ista.\n\nClerus pulchris carminibus\nstudeat atque cantibus\ndie ista.\n\nHaec est dies laudabilis,\ndivina luce nobilis,\ndie ista,\n\nqua Jacobus palatia\nascendit ad caelestia\ndie ista.\n\nVincens Herodis gladium\naccepit vitae bravium\ndie ista.\n\nErgo carenti termino\nbenedicamus Domino\ndie ista.\n\nMagno patri familias\nsolvamus laudis gratias\ndie ista.",
+  "fr": "Que les fidèles se réjouissent ensemble,\nque les citoyens du ciel soient dans la joie\nen ce jour.\n\nQue le clergé, par de beaux poèmes\net par des chants, s'y applique\nen ce jour.\n\nC'est un jour digne de louange,\nillustré par la lumière divine,\nen ce jour\n\noù Jacques est monté\naux palais du ciel,\nen ce jour.\n\nVainqueur du glaive d'Hérode,\nil a reçu le prix de la vie\nen ce jour.\n\nBénissons donc le Seigneur,\nqui n'a pas de fin,\nen ce jour.\n\nAu grand Père de famille\nrendons louange et action de grâce\nen ce jour.",
+  "source": "Conductus-trope du Benedicamus Domino pour la fête de saint Jacques, Codex Calixtinus (XIIe s., appendice polyphonique, f. 185), attribué à maître Albert de Paris ; 7 strophes d'après l'édition du Codex (Wikisource latine ; Cantus/discographie PMMS n° 95)",
+  "auteurDate": "Attribué à maître Albert de Paris, XIIe s.",
+  "contexte": "Chant joyeux de la fête de saint Jacques (25 juillet), à la fin des vêpres à Compostelle : il amplifie le « Bénissons le Seigneur » final, à trois voix, l'une des premières polyphonies notées.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/002": {
+  "langue": "latin",
+  "original": "Circumdederunt me gemitus mortis,\ndolores inferni circumdederunt me:\net in tribulatione mea invocavi Dominum,\net exaudivit de templo sancto suo vocem meam.\n\nPs. Diligam te, Domine, fortitudo mea:\nDominus firmamentum meum, et refugium meum, et liberator meus.\n\nGloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen.",
+  "fr": "Les gémissements de la mort m'ont environné,\nles douleurs de l'enfer m'ont environné ;\ndans ma détresse j'ai invoqué le Seigneur,\net de son saint temple il a entendu ma voix.\n\nPs. Je t'aimerai, Seigneur, ma force :\nle Seigneur est mon appui, mon refuge et mon libérateur.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\ncomme il était au commencement, maintenant et toujours,\net pour les siècles des siècles. Amen.",
+  "source": "Introït du dimanche de la Septuagésime (Ps 17,5-7 ; verset Ps 17,2-3), chant grégorien ; texte du Graduale Romanum",
+  "aVerifier": true,
+  "auteurDate": "Chant grégorien, vers le VIIIe s.",
+  "contexte": "Introït du dimanche de la Septuagésime, qui ouvrait la préparation du Carême dans l'ancien rite romain : « Les gémissements de la mort m'ont environné », un appel à l'aide de Dieu.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/003": {
+  "langue": "latin",
+  "original": "Deus misertus hominis\nlavit per reatum criminis\nEvae per partum Virginis.\n\nO quam dulce remedium,\nut vitium\npurgetur per contrarium.\n\nFit electis compendium,\nne taedium\nsit currentis per stadium,\nsi differatur bravium.\n\nMundus vergens in defectum,\ncasum probans per effectum,\nse fallacem exuit;\nnam remota fraudis arte\nnos delere vi vel arte\nquod jam patet astruit,\net dum his se applicat,\nquod explicit explicat.",
+  "fr": "Dieu, prenant pitié de l'homme,\na lavé la faute née du crime d'Ève\npar l'enfantement de la Vierge.\n\nÔ remède si doux :\nque le vice\nsoit purifié par son contraire !\n\nLes élus y trouvent leur gain,\nafin que ne se décourage pas\ncelui qui court dans le stade,\nsi le prix tarde à venir.\n\nLe monde, penchant vers sa fin,\nprouvant sa chute par ses effets,\nlaisse voir sa fausseté ;\ncar, l'art de la fraude mis de côté,\nil s'apprête, on le voit déjà,\nà nous détruire par la force ou par la ruse ;\net tandis qu'il s'y emploie,\nil déroule ce qui l'achève.",
+  "source": "Conduit à quatre voix « Deus misertus hominis » (Pérotin), enchaîné avec « Mundus vergens », manuscrit de Florence Plut. 29.1 ; Ensemble Organum, École de Notre-Dame : Messe de la Nativité de la Vierge (HM 1995, plage 2, 4'08) ; texte vérifié sur le livret (archive.org)",
+  "auteurDate": "Pérotin (École de Notre-Dame), vers 1200",
+  "contexte": "Conduit à quatre voix composé pour Notre-Dame de Paris : chant de procession ou d'intermède des grandes fêtes, sur le mystère de Dieu qui prend pitié de l'homme.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/005": {
+  "langue": "latin",
+  "original": "Benedicamus Domino.\nDeo gratias.",
+  "fr": "Bénissons le Seigneur.\nRendons grâce à Dieu.",
+  "source": "Benedicamus Domino en organum, polyphonie aquitaine (Saint-Martial de Limoges, XIIe s.) ; probablement Ensemble Organum, Polyphonie aquitaine du XIIe siècle (HM 1134, 1984) ou la compilation « Le chant de la mémoire » (2002, plage 1, 6'00)",
+  "aVerifier": true,
+  "auteurDate": "Polyphonie aquitaine, Saint-Martial de Limoges, XIIe s.",
+  "contexte": "Le « Bénissons le Seigneur » qui clôt les offices, ici orné en polyphonie pour les grandes fêtes dans les abbayes d'Aquitaine.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/008": {
+  "langue": "latin et grec",
+  "original": "Laudamus te, Christe…\n\nPs. 149\n\nCantate Domino canticum novum:\nlaus ejus in ecclesia sanctorum.\n\nLaetetur Israel in eo qui fecit eum,\net filii Sion exsultent in rege suo.\n\nLaudent nomen ejus in choro,\nin tympano et psalterio psallant ei.\n\nQuia beneplacitum est Domino in populo suo,\net exaltabit mansuetos in salutem.\n\nExsultabunt sancti in gloria,\nlaetabuntur in cubilibus suis.\n\nExaltationes Dei in gutture eorum,\net gladii ancipites in manibus eorum,\n\nad faciendam vindictam in nationibus,\nincrepationes in populis;\n\nad alligandos reges eorum in compedibus,\net nobiles eorum in manicis ferreis;\n\nut faciant in eis judicium conscriptum:\ngloria haec est omnibus sanctis ejus.",
+  "fr": "Nous te louons, ô Christ…\n\nPs. 149\n\nChantez au Seigneur un chant nouveau,\nsa louange dans l'assemblée des saints.\n\nQu'Israël se réjouisse en celui qui l'a fait,\nque les fils de Sion exultent en leur roi.\n\nQu'ils louent son nom par la danse,\nqu'ils le chantent au tambourin et à la harpe.\n\nCar le Seigneur se plaît en son peuple,\nil élèvera les humbles par le salut.\n\nLes saints exulteront dans la gloire,\nils se réjouiront sur leur couche.\n\nLes louanges de Dieu dans la gorge,\net dans leurs mains l'épée à deux tranchants,\n\npour tirer vengeance des nations\net châtier les peuples,\n\npour lier leurs rois avec des entraves\net leurs nobles avec des menottes de fer,\n\npour exécuter sur eux le jugement écrit :\nc'est là la gloire de tous ses saints.",
+  "source": "Antienne bilingue grecque et latine de l'adoration de la Croix (Vendredi saint), « Enumen sou Xriste / Laudamus te Christe », avec le psaume 149 ; chant bénéventain, Ensemble Organum, Chants de la cathédrale de Benevento (HMC 901476, 1993, 6'06). Psaume : Vulgate",
+  "aVerifier": true,
+  "auteurDate": "Chant bénéventain, VIIe-VIIIe s.",
+  "contexte": "Antienne en grec et en latin chantée le Vendredi saint pendant l'adoration de la Croix, en Italie du Sud : témoin de l'Église unie d'Orient et d'Occident.",
+  "rite": "Ancienne liturgie latine de Bénévent"
+ },
+ "latins/009": {
+  "langue": "latin",
+  "original": "Tecum principium in die virtutis tuae,\nin splendoribus sanctorum:\nex utero ante luciferum genui te.",
+  "fr": "À toi la souveraineté au jour de ta puissance,\ndans les splendeurs des saints :\nde mon sein, avant l'étoile du matin, je t'ai engendré.",
+  "source": "Psalmellus de la messe de Noël (Ps 109,3), chant ambrosien ; Ensemble Organum, Chants de l'Église milanaise (HM 1989, 10'21), extrait de 4'35 repris dans la compilation « Le chant de la mémoire » (2002)",
+  "aVerifier": true,
+  "auteurDate": "Chant ambrosien (Milan), avant le IXe s.",
+  "contexte": "Chanté à la messe de Noël dans le rite de Milan, entre les lectures : « À toi la souveraineté au jour de ta puissance », psaume de la naissance éternelle du Fils.",
+  "rite": "Ancienne liturgie latine de Milan (rit ambrosien)"
+ },
+ "latins/010": {
+  "langue": "latin",
+  "original": "Domine, audivi auditum tuum, et timui:\nconsideravi opera tua, et expavi.\n\nIn medio duorum animalium innotesceris:\ndum appropinquaverint anni, cognosceris:\ndum advenerit tempus, ostenderis.\n\nIn eo, dum conturbata fuerit anima mea:\nin ira, misericordiae memor eris.\n\nDeus a Libano veniet,\net Sanctus de monte umbroso et condenso.\n\nOperuit caelos majestas ejus:\net laudis ejus plena est terra.",
+  "fr": "Seigneur, j'ai entendu ton message, et j'ai craint ;\nj'ai considéré tes œuvres, et j'ai été saisi d'effroi.\n\nAu milieu de deux animaux tu te feras connaître ;\nquand les années approcheront, tu seras reconnu ;\nquand le temps sera venu, tu te montreras.\n\nQuand mon âme sera dans le trouble,\ndans ta colère tu te souviendras de ta miséricorde.\n\nDieu viendra du Liban,\net le Saint, de la montagne ombreuse et boisée.\n\nSa majesté a couvert les cieux,\net la terre est remplie de sa louange.",
+  "source": "Trait « Domine audivi » (cantique d'Habacuc, Ha 3,2-3), office de l'adoration de la Croix du Vendredi saint ; chant vieux-romain, Ensemble Organum, Chants de l'Église de Rome vol. 2 : Messe de saint Marcel (HM 1992, 8'58) ; texte : tradition manuscrite du trait (Graduale)",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Trait chanté le Vendredi saint, avant l'adoration de la Croix : le cantique du prophète Habacuc annonce la venue du Seigneur « entre deux vivants ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/012": {
+  "langue": "grec",
+  "original": "Kyrie eleison.\nChriste eleison.\nKyrie eleison.",
+  "fr": "Seigneur, aie pitié.\nChrist, aie pitié.\nSeigneur, aie pitié.",
+  "source": "Kyrie attribué au Codex Calixtinus (XIIe s.) ; la plage de 1'33 correspond au « Kyrie » (1'30) de la compilation Ensemble Organum « Le chant de la mémoire » (2002), d'origine non précisée",
+  "aVerifier": true,
+  "auteurDate": "Codex Calixtinus (attribué), XIIe s.",
+  "contexte": "Le Kyrie ouvre la messe : « Seigneur, aie pitié », chanté en grec dans l'Église latine comme en Orient.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/013": {
+  "langue": "latin",
+  "original": "Dominus dixit ad me: Filius meus es tu,\nego hodie genui te.\n\nPs. Quare fremuerunt gentes:\net populi meditati sunt inania?\n\nGloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen.",
+  "fr": "Le Seigneur m'a dit : Tu es mon Fils,\nc'est moi qui aujourd'hui t'ai engendré.\n\nPs. Pourquoi les nations ont-elles frémi,\net les peuples médité de vains projets ?\n\nGloire au Père, et au Fils, et au Saint-Esprit,\ncomme il était au commencement, maintenant et toujours,\net pour les siècles des siècles. Amen.",
+  "source": "Introït de la messe de minuit de Noël (Ps 2,7 ; verset Ps 2,1), chant vieux-romain ; Ensemble Organum, Chant de l'Église de Rome (VIe-XIIIe s.), plage 3 (6'12, soliste) ; Gloria Patri d'après la transcription d'une vidéo de cet enregistrement",
+  "aVerifier": true,
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Introït de la messe de minuit de Noël : « Le Seigneur m'a dit : tu es mon Fils, aujourd'hui je t'ai engendré ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/015": {
+  "langue": "latin",
+  "original": "Tecum principium in die virtutis tuae,\nin splendoribus sanctorum:\nex utero ante luciferum genui te.\n\nV. Dixit Dominus Domino meo: Sede a dextris meis,\ndonec ponam inimicos tuos scabellum pedum tuorum.",
+  "fr": "À toi la souveraineté au jour de ta puissance,\ndans les splendeurs des saints :\nde mon sein, avant l'étoile du matin, je t'ai engendré.\n\nV. Le Seigneur a dit à mon Seigneur : Siège à ma droite,\njusqu'à ce que je fasse de tes ennemis l'escabeau de tes pieds.",
+  "source": "Graduel de la messe de minuit de Noël (Ps 109,3 ; verset Ps 109,1), chant vieux-romain ; Ensemble Organum, Chant de l'Église de Rome (VIe-XIIIe s.), plage 4 (5'53)",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Graduel de la messe de minuit de Noël, chanté entre les lectures : la naissance du Fils « avant l'aurore ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/016": {
+  "langue": "latin",
+  "original": "Statuit ei Dominus testamentum pacis,\net principem fecit eum:\nut sit illi sacerdotii dignitas in aeternum.\n\nPs. Memento, Domine, David:\net omnis mansuetudinis ejus.\n\nGloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen.",
+  "fr": "Le Seigneur a conclu avec lui une alliance de paix\net l'a établi prince,\nafin que la dignité du sacerdoce lui appartienne à jamais.\n\nPs. Souviens-toi, Seigneur, de David\net de toute sa douceur.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\ncomme il était au commencement, maintenant et toujours,\net pour les siècles des siècles. Amen.",
+  "source": "Introït de la messe de saint Marcel, pape (Si 45,30 ; Ps 131,1), chant vieux-romain ; Ensemble Organum, Chants de l'Église de Rome vol. 2 : Messe de saint Marcel (HM 1992, 7'15)",
+  "aVerifier": true,
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Introït de la messe d'un saint pape (ici saint Marcel, 16 janvier) : il ouvre la messe en chantant l'alliance que Dieu a conclue avec ses pasteurs.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/017": {
+  "langue": "latin",
+  "original": "Terra tremuit, et quievit,\ndum resurgeret in judicio Deus,\nalleluia.\n\nV. Notus in Judaea Deus,\nin Israel magnum nomen ejus,\nalleluia.\n\nV. Et factus est in pace locus ejus,\net habitatio ejus in Sion,\nalleluia.\n\nV. Ibi confregit potentias arcuum,\nscutum, gladium et bellum;\nilluminans tu mirabiliter a montibus aeternis,\nalleluia.",
+  "fr": "La terre a tremblé, puis s'est apaisée,\nquand Dieu s'est levé pour le jugement,\nalléluia.\n\nV. Dieu s'est fait connaître en Judée,\nen Israël son nom est grand,\nalléluia.\n\nV. Sa demeure a été établie dans la paix,\net sa résidence en Sion,\nalléluia.\n\nV. Là il a brisé la puissance des arcs,\nle bouclier, le glaive et la guerre ;\ntoi, tu resplendis merveilleusement depuis les montagnes éternelles,\nalléluia.",
+  "source": "Offertoire du jour de Pâques avec ses trois versets (Ps 75), chant vieux-romain ; Ensemble Organum, Chants de l'Église de Rome vol. 1 : période byzantine (HM 1986, 9'51 ; versets Notus in Iudea, Et factus est in pace, Ibi confregit d'après le programme) ; texte : Cantus Index g01012, g01012a-c",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Offertoire du jour de Pâques, chanté pendant l'offrande du pain et du vin : « La terre a tremblé et s'est tue quand Dieu s'est levé pour juger ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/018": {
+  "langue": "latin",
+  "original": "Tecum principium in die virtutis tuae,\nin splendoribus sanctorum :\nex utero ante luciferum genui te.",
+  "fr": "À toi la souveraineté au jour de ta puissance,\ndans les splendeurs des saints ;\ndu sein, avant l'étoile du matin, je t'ai engendré.",
+  "source": "Communion de la messe de minuit de Noël (Ps 109,3), avec verset de psaume (Ps 109,1 ; Cantus Index g00546a), chant vieux-romain ; Ensemble Organum, Chant de l'Église de Rome (VIe-XIIIe s.), plage 7 (4'20, soliste)",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Chant de communion de la messe de minuit de Noël. Son texte vient du psaume 109 (110), verset 3, selon la numérotation de la Vulgate : « Dans les splendeurs des saints, je t'ai engendré avant l'aurore ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/020": {
+  "langue": "latin",
+  "original": "Ecce quam bonum et quam jucundum\nhabitare fratres in unum.\n\nSicut unguentum in capite,\nquod descendit in barbam, barbam Aaron,\nquod descendit in oram vestimenti ejus;\nsicut ros Hermon, qui descendit in montem Sion.\n\nQuoniam illic mandavit Dominus benedictionem,\net vitam usque in saeculum.",
+  "fr": "Voici qu'il est bon, qu'il est doux\npour des frères d'habiter ensemble.\n\nC'est comme l'huile parfumée sur la tête,\nqui descend sur la barbe, la barbe d'Aaron,\nqui descend sur le bord de son vêtement ;\ncomme la rosée de l'Hermon qui descend sur la montagne de Sion.\n\nCar c'est là que le Seigneur a envoyé la bénédiction,\net la vie pour toujours.",
+  "source": "Canticum « Ecce quam bonum et jocundum » (Ps 132), chant ambrosien ; Ensemble Organum, Chants de l'Église milanaise (HM 1989, 5'47) ; texte du psaume d'après la Vulgate",
+  "aVerifier": true,
+  "auteurDate": "Chant ambrosien (Milan), avant le IXe s.",
+  "contexte": "Psaume chanté dans le rite de Milan : « Voici qu'il est bon et doux pour des frères de vivre ensemble », éloge de l'unité de l'Église.",
+  "rite": "Ancienne liturgie latine de Milan (rit ambrosien)"
+ },
+ "latins/022": {
+  "langue": "latin",
+  "original": "Benedicamus Domino.",
+  "fr": "Bénissons le Seigneur.",
+  "source": "Benedicamus Domino en organum à deux voix (Léonin), teneur tirée du répons Stirps Jesse, fin des secondes vêpres ; manuscrit de Florence Plut. 29.1 ; Ensemble Organum, École de Notre-Dame : Messe de la Nativité de la Vierge (HM 1995, plage 12, 5'38) ; texte d'après le livret",
+  "auteurDate": "Léonin (École de Notre-Dame), vers 1170",
+  "contexte": "Le « Bénissons le Seigneur » qui clôt les secondes vêpres d'une grande fête, orné en organum à deux voix à Notre-Dame de Paris.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/023": {
+  "langue": "latin",
+  "original": "Beatus vir…",
+  "fr": "Bienheureux l'homme…",
+  "source": "Psallendo « Beatus vir » du commun d'un pontife martyr, office des lectures du rite mozarabe (livres de chœur de Cisneros, cathédrale de Tolède, XVe s.) ; Ensemble Organum, Chant mozarabe (HM 1995, plage 5, 3'22)",
+  "aVerifier": true,
+  "auteurDate": "Chant mozarabe (Tolède), avant le XIe s.",
+  "contexte": "Psaume chanté à l'office du rite hispanique pour la fête d'un évêque martyr : « Bienheureux l'homme qui craint le Seigneur ».",
+  "rite": "Ancienne liturgie latine d'Espagne (rit mozarabe)"
+ },
+ "latins/025": {
+  "langue": "latin",
+  "original": "Deus, Deus meus, respice in me: quare me dereliquisti?\n\nLonge a salute mea verba delictorum meorum.\n\nDeus meus, clamabo per diem, nec exaudies:\nin nocte, et non ad insipientiam mihi.\n\nTu autem in sancto habitas, laus Israel.\n\nIn te speraverunt patres nostri:\nsperaverunt, et liberasti eos.\n\nAd te clamaverunt, et salvi facti sunt:\nin te speraverunt, et non sunt confusi.\n\nEgo autem sum vermis, et non homo:\nopprobrium hominum, et abjectio plebis.\n\nOmnes qui videbant me, aspernabantur me:\nlocuti sunt labiis, et moverunt caput.\n\nSperavit in Domino, eripiat eum:\nsalvum faciat eum, quoniam vult eum.\n\nIpsi vero consideraverunt et conspexerunt me:\ndiviserunt sibi vestimenta mea, et super vestem meam miserunt sortem.\n\nLibera me de ore leonis:\net a cornibus unicornium humilitatem meam.\n\nQui timetis Dominum, laudate eum:\nuniversum semen Jacob, magnificate eum.\n\nAnnuntiabitur Domino generatio ventura:\net annuntiabunt caeli justitiam ejus.\n\nPopulo qui nascetur, quem fecit Dominus.",
+  "fr": "Ô Dieu, mon Dieu, regarde-moi : pourquoi m'as-tu abandonné ?\n\nLoin de mon salut sont les paroles de mes fautes.\n\nMon Dieu, je crierai le jour, et tu n'exauceras pas ;\nla nuit aussi, et ce ne sera pas folie de ma part.\n\nMais toi, tu habites le sanctuaire, ô louange d'Israël.\n\nEn toi nos pères ont espéré :\nils ont espéré, et tu les as délivrés.\n\nIls ont crié vers toi, et ils ont été sauvés ;\nils ont espéré en toi, et n'ont pas été confondus.\n\nMais moi, je suis un ver et non un homme,\nl'opprobre des hommes et le rebut du peuple.\n\nTous ceux qui me voyaient se moquaient de moi ;\nils remuaient les lèvres et hochaient la tête :\n\n« Il a espéré dans le Seigneur, qu'il le délivre ;\nqu'il le sauve, puisqu'il l'aime. »\n\nIls m'ont considéré et regardé ;\nils se sont partagé mes vêtements et ont tiré au sort ma tunique.\n\nDélivre-moi de la gueule du lion,\net ma faiblesse des cornes des licornes.\n\nVous qui craignez le Seigneur, louez-le ;\ntoute la race de Jacob, glorifiez-le.\n\nLa génération à venir sera annoncée au Seigneur,\net les cieux annonceront sa justice\n\nau peuple qui va naître, que le Seigneur a fait.",
+  "source": "Trait du dimanche des Rameaux (Ps 21), chant grégorien interprété par l'Ensemble Organum (Marcel Pérès) ; texte complet d'après le Graduale, identique à celui de la vidéo publiée de cet enregistrement",
+  "auteurDate": "Chant grégorien, vers le VIIIe s.",
+  "contexte": "Trait du dimanche des Rameaux : le psaume 21, « Mon Dieu, mon Dieu, pourquoi m'as-tu abandonné ? », que le Christ a prié sur la Croix.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/026": {
+  "langue": "latin",
+  "original": "Alleluia.\n\nV. Pascha nostrum immolatus est Christus.\n\nAlleluia.",
+  "fr": "Alléluia.\n\nV. Le Christ, notre Pâque, a été immolé.\n\nAlléluia.",
+  "source": "Alleluia de la messe du jour de Pâques, chant bénéventain ; Ensemble Organum, Chants de la cathédrale de Benevento (HMC 901476, 1993, 3'45) ; verset : 1 Co 5,7",
+  "aVerifier": true,
+  "auteurDate": "Chant bénéventain, VIIe-VIIIe s.",
+  "contexte": "Alléluia de la messe du jour de Pâques : « Le Christ, notre Pâque, a été immolé ».",
+  "rite": "Ancienne liturgie latine de Bénévent"
+ },
+ "latins/027": {
+  "langue": "latin",
+  "original": "Dedit Dominus confessionem sancto suo\net excelso in verbo gloriae:\nex omni corde laudavit Dominum,\net dilexit eum qui fecit illum.\n\nV. Dedit decus in celebratione operis sancti,\net ornavit tempora sua usque in finem.\n\nGloria Patri, et Filio, et Spiritui Sancto.",
+  "fr": "Le Seigneur a donné à son saint de rendre louange\nau Très-Haut par une parole de gloire :\nde tout son cœur il a loué le Seigneur,\net il a aimé celui qui l'avait fait.\n\nV. Il a donné l'éclat à la célébration de l'œuvre sainte,\net il a orné ses temps jusqu'à la fin.\n\nGloire au Père, et au Fils, et au Saint-Esprit.",
+  "source": "Douzième et dernier répons des matines de saint Bernard (cf. Si 47,9-12), chant cistercien ; Ensemble Organum, Chant cistercien (HM 1992, 5'24) ; texte : Cantus Index 600542 et 600542a (Vienne 1799**, Tolède, Arouca)",
+  "aVerifier": true,
+  "auteurDate": "Chant cistercien, XIIe s.",
+  "contexte": "Dernier répons des matines de la fête de saint Bernard (20 août), chanté de nuit par les moines cisterciens.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/029": {
+  "langue": "latin",
+  "original": "Dum esset Salvator in monte,\nimponens aptissima nomina discipulis suis,\nvocavit Jacobum et Joannem Boanerges,\nquod est filii tonitrui.\n\nV. Sicut enim vox tonitrui in rota mundi sonat,\nsic in omnem terram exivit sonus praedicationum beati Jacobi.\nQuod est filii tonitrui.\n\nGloria Patri et Filio, et Spiritui Sancto.\nQuod est filii tonitrui.",
+  "fr": "Tandis que le Sauveur était sur la montagne,\ndonnant à ses disciples les noms qui leur convenaient le mieux,\nil appela Jacques et Jean Boanergès,\nc'est-à-dire fils du tonnerre.\n\nV. Car, comme la voix du tonnerre retentit dans l'orbe du monde,\nainsi le son des prédications du bienheureux Jacques s'est répandu sur toute la terre.\nC'est-à-dire fils du tonnerre.\n\nGloire au Père, et au Fils, et au Saint-Esprit.\nC'est-à-dire fils du tonnerre.",
+  "source": "Répons des matines de saint Jacques en organum, attribué à maître Aton, évêque de Troyes, Codex Calixtinus (XIIe s.) ; texte : Cantus Index a07333 et a07333a (Codex Calixtinus f. 104v et 107v)",
+  "aVerifier": true,
+  "auteurDate": "Attribué à maître Aton, évêque de Troyes, XIIe s.",
+  "contexte": "Répons des matines de la fête de saint Jacques : la Transfiguration du Christ sur la montagne, dont Jacques fut témoin.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/030": {
+  "langue": "latin",
+  "original": "Ecce apertum est templum tabernaculi…",
+  "fr": "Voici que s'est ouvert le temple de la Tente…",
+  "source": "Offertoire « Ecce apertum est templum tabernaculi » (cf. Ap 15,5), chant ambrosien, temps de Noël ; Ensemble Organum, Chants de l'Église milanaise (HM 1989, 11'29 ; la plage de 9'26 est un extrait ou un autre montage)",
+  "aVerifier": true,
+  "auteurDate": "Chant ambrosien (Milan), avant le IXe s.",
+  "contexte": "Offertoire du temps de Noël dans le rite de Milan, chanté pendant l'offrande : « Voici que s'est ouvert le temple du tabernacle ».",
+  "rite": "Ancienne liturgie latine de Milan (rit ambrosien)"
+ },
+ "latins/031": {
+  "langue": "latin",
+  "original": "Inveni David servum meum,\noleo sancto meo unxi eum:\nmanus enim mea auxiliabitur ei,\net brachium meum confortabit eum.\n\nV. Nihil proficiet inimicus in eo,\net filius iniquitatis non nocebit ei.",
+  "fr": "J'ai trouvé David, mon serviteur,\nje l'ai oint de mon huile sainte :\ncar ma main lui viendra en aide,\net mon bras le fortifiera.\n\nV. L'ennemi n'aura sur lui aucun avantage,\net le fils de l'iniquité ne pourra lui nuire.",
+  "source": "Graduel de la messe de saint Marcel, pape (Ps 88,21-23), avec le verset « Nichil proficiet » ; chant vieux-romain, Ensemble Organum, Chants de l'Église de Rome vol. 2 : Messe de saint Marcel (HM 1992, 7'24)",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Graduel de la messe d'un saint pape (saint Marcel, 16 janvier), chanté entre les lectures : « J'ai trouvé David, mon serviteur, je l'ai oint de mon huile sainte ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/032": {
+  "langue": "grec",
+  "original": "Kyrie eleison.\nChriste eleison.\nKyrie eleison.",
+  "fr": "Seigneur, aie pitié.\nChrist, aie pitié.\nSeigneur, aie pitié.",
+  "source": "Kyrie polyphonique « gothique » (XIIIe-XIVe s.), probablement de l'Ensemble Organum (Missa Gotica ou autre disque de messe polyphonique) ; disque exact non identifié",
+  "aVerifier": true,
+  "auteurDate": "Polyphonie anonyme, XIIIe-XIVe s.",
+  "contexte": "Le Kyrie ouvre la messe : « Seigneur, aie pitié », ici en polyphonie de l'époque gothique.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/033": {
+  "langue": "latin",
+  "original": "Tibi laus, tibi gloria, tibi gratiarum actio\nin saecula sempiterna,\no beata Trinitas.\n\nV. Et benedictum nomen gloriae tuae,\nsanctum et laudabile et superexaltatum.\nIn saecula sempiterna, o beata Trinitas.\n\nGloria Patri, et Filio, et Spiritui Sancto.\nIn saecula sempiterna, o beata Trinitas.",
+  "fr": "À toi la louange, à toi la gloire, à toi l'action de grâce\npour les siècles éternels,\nô bienheureuse Trinité.\n\nV. Et béni soit le nom de ta gloire,\nsaint, digne de louange et exalté par-dessus tout.\nPour les siècles éternels, ô bienheureuse Trinité.\n\nGloire au Père, et au Fils, et au Saint-Esprit.\nPour les siècles éternels, ô bienheureuse Trinité.",
+  "source": "Répons de matines de la Sainte Trinité (cf. Dn 3,52) ; texte : Cantus Index 007764 et verset 007764a",
+  "aVerifier": true,
+  "auteurDate": "Chant grégorien",
+  "contexte": "Répons des matines de la fête de la Sainte Trinité : « À toi la louange, à toi la gloire, ô bienheureuse Trinité ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/034": {
+  "langue": "latin",
+  "original": "Ego sum alpha et omega,\nprimus et novissimus,\ninitium et finis,\nqui ante mundi principium\net in saeculum saeculi vivo in aeternum.\n\nManus meae, quae vos fecerunt,\nclavis confixae sunt;\npropter vos flagellis caesus sum,\nspinis coronatus sum,\naquam petii pendens,\net acetum porrexerunt;\nin escam meam fel dederunt,\net in latus lancea.\n\nMortuus et sepultus sum,\nresurrexi, vobiscum sum:\nvidete quia ego ipse sum,\net non est Deus praeter me.\nAlleluia.",
+  "fr": "Je suis l'alpha et l'oméga,\nle premier et le dernier,\nle commencement et la fin,\nmoi qui suis avant le commencement du monde\net qui vis pour les siècles des siècles, éternellement.\n\nMes mains, qui vous ont faits,\nont été percées de clous ;\npour vous j'ai été frappé de fouets,\ncouronné d'épines ;\nsuspendu, j'ai demandé de l'eau,\net ils m'ont tendu du vinaigre ;\npour nourriture ils m'ont donné du fiel,\net la lance à mon côté.\n\nJ'ai été mis à mort et enseveli,\nje suis ressuscité, je suis avec vous :\nvoyez, c'est bien moi,\net il n'y a pas d'autre Dieu que moi.\nAlléluia.",
+  "source": "Antienne pascale chantée par le Christ dans l'Officium peregrinorum (drame liturgique des pèlerins d'Emmaüs) ; Ensemble Organum, Le jeu des pèlerins d'Emmaüs (HM 1990, plage 6, 1'54 ; reprise plage 12) ; texte : Cantus Index 002589",
+  "aVerifier": true,
+  "auteurDate": "Drame liturgique, XIIe s.",
+  "contexte": "Dans le Jeu des pèlerins d'Emmaüs, joué le lundi de Pâques aux vêpres, le Christ ressuscité se fait connaître : « Je suis l'Alpha et l'Oméga ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/035": {
+  "langue": "latin",
+  "original": "Benedicamus Domino.\nDeo gratias.",
+  "fr": "Bénissons le Seigneur.\nRendons grâce à Dieu.",
+  "source": "Benedicamus Domino et Deo gracias polyphoniques concluant les vêpres de saint Jacques, Codex Calixtinus (XIIe s.) ; Ensemble Organum, Compostela : Ad vesperas Sancti Iacobi (Ambroisie 2004, réédition HMO 8905301, plage 11, 5'55)",
+  "auteurDate": "Codex Calixtinus, XIIe s.",
+  "contexte": "Conclusion des vêpres de la fête de saint Jacques à Compostelle : « Bénissons le Seigneur – Rendons grâce à Dieu », en polyphonie.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/036": {
+  "langue": "latin",
+  "original": "Qui habitat in adjutorio Altissimi,\nin protectione Dei caeli commorabitur.\n\nV. Dicet Domino: Susceptor meus es tu, et refugium meum:\nDeus meus, sperabo in eum.\n\nV. Quoniam ipse liberavit me de laqueo venantium,\net a verbo aspero.\n\nV. Scapulis suis obumbrabit tibi,\net sub pennis ejus sperabis.\n\nV. Scuto circumdabit te veritas ejus:\nnon timebis a timore nocturno.\n\nV. A sagitta volante per diem, a negotio perambulante in tenebris,\na ruina et daemonio meridiano.\n\nV. Cadent a latere tuo mille, et decem millia a dextris tuis:\ntibi autem non appropinquabit.",
+  "fr": "Celui qui habite sous l'abri du Très-Haut\ndemeurera sous la protection du Dieu du ciel.\n\nV. Il dira au Seigneur : Tu es mon soutien et mon refuge ;\nmon Dieu, j'espérerai en lui.\n\nV. Car c'est lui qui m'a délivré du filet des chasseurs\net de la parole cruelle.\n\nV. Il te couvrira de ses épaules,\net sous ses ailes tu espéreras.\n\nV. Sa vérité t'entourera comme un bouclier ;\ntu ne craindras pas la terreur de la nuit,\n\nV. ni la flèche qui vole le jour, ni le mal qui rôde dans les ténèbres,\nni la ruine et le démon de midi.\n\nV. Mille tomberont à ton côté, et dix mille à ta droite ;\nmais de toi le mal n'approchera pas.",
+  "source": "Trait « Qui habitat » (Ps 90), office de l'adoration de la Croix du Vendredi saint ; chant vieux-romain, Ensemble Organum, Chants de l'Église de Rome vol. 2 : Messe de saint Marcel (HM 1992, 18'05), première partie (9'58) ; texte : Graduale",
+  "aVerifier": true,
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Trait chanté le Vendredi saint et le premier dimanche du Carême : le psaume 90 de la confiance, « Celui qui demeure sous la protection du Très-Haut ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/037": {
+  "langue": "latin",
+  "original": "V. Quoniam angelis suis mandavit de te,\nut custodiant te in omnibus viis tuis.\n\nV. In manibus portabunt te,\nne umquam offendas ad lapidem pedem tuum.\n\nV. Super aspidem et basiliscum ambulabis,\net conculcabis leonem et draconem.\n\nV. Quoniam in me speravit, liberabo eum;\nprotegam eum, quoniam cognovit nomen meum.\n\nV. Invocabit me, et ego exaudiam eum;\ncum ipso sum in tribulatione.\n\nV. Eripiam eum, et glorificabo eum.\n\nV. Longitudine dierum adimplebo eum,\net ostendam illi salutare meum.",
+  "fr": "V. Car il a donné ordre à ses anges à ton sujet\nde te garder en toutes tes voies.\n\nV. Sur leurs mains ils te porteront,\npour que ton pied ne heurte jamais la pierre.\n\nV. Sur l'aspic et le basilic tu marcheras,\net tu fouleras aux pieds le lion et le dragon.\n\nV. Parce qu'il a espéré en moi, je le délivrerai ;\nje le protégerai, parce qu'il a connu mon nom.\n\nV. Il m'invoquera, et moi je l'exaucerai ;\nje suis avec lui dans la détresse.\n\nV. Je le délivrerai et je le glorifierai.\n\nV. Je le comblerai de longs jours,\net je lui montrerai mon salut.",
+  "source": "Trait « Qui habitat » (Ps 90), versets 8 à 14 ; chant vieux-romain, Ensemble Organum, M. Pérès, « Messe de saint Marcel » (Harmonia Mundi HMA 1951382), où il est chanté à l'Adoration de la Croix du Vendredi saint (18'05, scindé en deux pistes). Texte et découpage d'après le graduel vieux-romain Vat. lat. 5319 (f. 42-43, base Cantus / MusMed).",
+  "aVerifier": true,
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Suite du trait du psaume 90, chanté le Vendredi saint et le premier dimanche du Carême : « Tu marcheras sur l'aspic et le basilic ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/038": {
+  "langue": "latin",
+  "original": "Dum pater familias,\nRex universorum,\ndonaret provincias\nius apostolorum,\nIacobus Hispanias\nlux illustrat morum.\n\nPrimus ex apostolis,\nmartyr Ierosolimis,\nIacobus egregio\nsacer est martyrio.\n\nIacobe, Gallecia\nopem rogat piam,\nglebae cuius gloria\ndat insignem viam,\nut precum frequentia\ncantet melodiam.\n\nHerru Santiagu,\nGot Santiagu,\nE ultreia, e suseia,\nDeus aia nos.\n\nPrimus ex apostolis,\nmartyr Ierosolimis,\nIacobus egregio\nsacer est martyrio.\n\nIacobo dat parium\nomnis mundus gratis,\nob cuius remedium\nmiles pietatis\ncunctorum praesidium\nest ad vota satis.\n\nPrimus ex apostolis,\nmartyr Ierosolimis,\nIacobus egregio\nsacer est martyrio.\n\nIacobum miraculis\nquae fiunt per illum,\narctis in periculis\nacclamet ad illum\nquisquis solvi vinculis\nsperat propter illum.\n\nPrimus ex apostolis,\nmartyr Ierosolimis,\nIacobus egregio\nsacer est martyrio.\n\nO beate Iacobe,\nvirtus nostra vere,\nnobis hostes remove,\ntuos ac tuere,\nac devotos adhibe\nnos tibi placere.\n\nPrimus ex apostolis,\nmartyr Ierosolimis,\nIacobus egregio\nsacer est martyrio.\n\nIacobo propitio\nveniam speremus,\net quas ex obsequio\nmerito debemus,\npatri tam eximio\ndignas laudes demus. Amen.\n\nPrimus ex apostolis,\nmartyr Ierosolimis,\nIacobus egregio\nsacer est martyrio.",
+  "fr": "Quand le Père de famille,\nRoi de l'univers,\ndistribuait les provinces\nà gouverner aux apôtres,\nJacques, lumière des mœurs,\nillumina les Espagnes.\n\nPremier des apôtres\nà être martyr, à Jérusalem,\nJacques est consacré\npar un glorieux martyre.\n\nÔ Jacques, la Galice\nimplore ton secours bienveillant,\nelle dont la gloire de la terre\nouvre une route insigne,\npour que la foule des prières\nchante sa mélodie.\n\nSeigneur saint Jacques,\nbon saint Jacques,\nplus loin ! plus haut !\nDieu, aide-nous.\n\nPremier des apôtres\nà être martyr, à Jérusalem,\nJacques est consacré\npar un glorieux martyre.\n\nÀ Jacques le monde entier\naccorde volontiers un égal honneur ;\npar son secours,\nce soldat de la piété\nest pour tous une protection\nqui suffit à leurs vœux.\n\nPremier des apôtres\nà être martyr, à Jérusalem,\nJacques est consacré\npar un glorieux martyre.\n\nPour les miracles\nqui s'accomplissent par lui,\nque dans les périls pressants\nl'invoque à grands cris\nquiconque espère, grâce à lui,\nêtre délivré de ses liens.\n\nPremier des apôtres\nà être martyr, à Jérusalem,\nJacques est consacré\npar un glorieux martyre.\n\nÔ bienheureux Jacques,\nnotre vraie force,\néloigne de nous les ennemis,\nprotège les tiens,\net accorde-nous, à nous tes fidèles,\nde te plaire.\n\nPremier des apôtres\nà être martyr, à Jérusalem,\nJacques est consacré\npar un glorieux martyre.\n\nAvec la faveur de Jacques,\nespérons le pardon,\net les louanges que nous devons\nà juste titre par notre service,\nrendons-les dignement\nà un père si éminent. Amen.\n\nPremier des apôtres\nà être martyr, à Jérusalem,\nJacques est consacré\npar un glorieux martyre.",
+  "source": "« Dum pater familias », hymne des pèlerins de saint Jacques, Codex Calixtinus (XIIe s., f. 193 / 222) ; Ensemble Organum, M. Pérès, « Compostela – Ad vesperas Sancti Iacobi » (HMO 8905301), piste « Hymnus peregrinorum ». Texte : Codex Calixtinus (Wikisource latine).",
+  "auteurDate": "Codex Calixtinus, XIIe s.",
+  "contexte": "Hymne des pèlerins de Compostelle, chantée sur le chemin et à l'arrivée : « Ultreïa ! », en avant vers saint Jacques.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/039": {
+  "langue": "latin",
+  "original": "Deum verum, unum in Trinitate,\net Trinitatem in unitate,\nvenite, adoremus.\n\nVenite, exsultemus Domino, iubilemus Deo salutari nostro;\npraeoccupemus faciem eius in confessione,\net in psalmis iubilemus ei.\nDeum verum, unum in Trinitate,\net Trinitatem in unitate,\nvenite, adoremus.\n\nQuoniam Deus magnus Dominus, et Rex magnus super omnes deos;\nquoniam non repellet Dominus plebem suam,\nquia in manu eius sunt omnes fines terrae,\net altitudines montium ipse conspicit.\nVenite, adoremus.\n\nQuoniam ipsius est mare, et ipse fecit illud,\net aridam fundaverunt manus eius.\nVenite, adoremus, et procidamus ante Deum;\nploremus coram Domino qui fecit nos,\nquia ipse est Dominus Deus noster;\nnos autem populus eius, et oves pascuae eius.\nDeum verum, unum in Trinitate,\net Trinitatem in unitate,\nvenite, adoremus.\n\nHodie, si vocem eius audieritis, nolite obdurare corda vestra,\nsicut in exacerbatione, secundum diem tentationis in deserto,\nubi tentaverunt me patres vestri,\nprobaverunt et viderunt opera mea.\nVenite, adoremus.\n\nQuadraginta annis proximus fui generationi huic, et dixi:\nSemper hi errant corde;\nipsi vero non cognoverunt vias meas,\nquibus iuravi in ira mea:\nsi introibunt in requiem meam.\nDeum verum, unum in Trinitate,\net Trinitatem in unitate,\nvenite, adoremus.\n\nGloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen.\nVenite, adoremus.\nDeum verum, unum in Trinitate,\net Trinitatem in unitate,\nvenite, adoremus.",
+  "fr": "Le vrai Dieu, un dans la Trinité\net Trinité dans l'unité,\nvenez, adorons-le.\n\nVenez, exultons pour le Seigneur, acclamons Dieu notre Sauveur ;\nprésentons-nous devant sa face en le louant,\net acclamons-le par des psaumes.\nLe vrai Dieu, un dans la Trinité\net Trinité dans l'unité,\nvenez, adorons-le.\n\nCar le Seigneur est un grand Dieu, un grand Roi au-dessus de tous les dieux ;\ncar le Seigneur ne rejettera pas son peuple :\ndans sa main sont toutes les extrémités de la terre,\net il voit les sommets des montagnes.\nVenez, adorons-le.\n\nCar à lui est la mer, c'est lui qui l'a faite,\net ses mains ont façonné la terre ferme.\nVenez, adorons et prosternons-nous devant Dieu ;\npleurons devant le Seigneur qui nous a faits,\ncar c'est lui le Seigneur notre Dieu ;\nnous sommes son peuple et les brebis de son pâturage.\nLe vrai Dieu, un dans la Trinité\net Trinité dans l'unité,\nvenez, adorons-le.\n\nAujourd'hui, si vous entendez sa voix, n'endurcissez pas vos cœurs\ncomme lors de la révolte, au jour de la tentation dans le désert,\noù vos pères m'ont tenté :\nils m'ont mis à l'épreuve et ont vu mes œuvres.\nVenez, adorons-le.\n\nQuarante ans, je fus proche de cette génération, et j'ai dit :\nToujours ils s'égarent en leur cœur ;\nils n'ont pas connu mes chemins.\nAussi ai-je juré dans ma colère :\nils n'entreront pas dans mon repos.\nLe vrai Dieu, un dans la Trinité\net Trinité dans l'unité,\nvenez, adorons-le.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\ncomme il était au commencement, maintenant et toujours,\net aux siècles des siècles. Amen.\nVenez, adorons-le.\nLe vrai Dieu, un dans la Trinité\net Trinité dans l'unité,\nvenez, adorons-le.",
+  "source": "Invitatoire des matines de la Sainte Trinité, office d'Étienne de Liège (Xe s.), avec le psaume invitatoire 94 (psautier romain) ; Psallentes, H. Vanden Abeele, « De Liège : In festo sanctissimae Trinitatis » (Ricercar RIC 249, manuscrit de l'abbaye Saint-Bavon de Gand), piste « Ad Matutinum : Invitatorium. Deum verum » (8'38).",
+  "auteurDate": "Étienne de Liège, Xe s.",
+  "contexte": "Invitatoire qui ouvre les matines de la Sainte Trinité : on invite à adorer « le vrai Dieu, un dans la Trinité », avec le psaume 94.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/040": {
+  "langue": "latin",
+  "original": "Domine, quinque talenta tradidisti mihi:\necce alia quinque superlucratus sum.\nEuge, serve fidelis,\nquia in pauca fuisti fidelis,\nsupra multa te constituam:\nintra in gaudium domini tui.\n\nPs. Domine, Dominus noster,\nquam admirabile est nomen tuum in universa terra!",
+  "fr": "Seigneur, tu m'as confié cinq talents :\nvoici, j'en ai gagné cinq autres.\nC'est bien, serviteur fidèle :\nparce que tu as été fidèle en peu de choses,\nje t'établirai sur beaucoup ;\nentre dans la joie de ton maître.\n\nPs. Seigneur, notre Seigneur,\nqu'il est admirable, ton nom, par toute la terre !",
+  "source": "Communion « Domine quinque talenta » (Mt 25,20-21) de la messe de saint Marcel, pape ; chant vieux-romain, Ensemble Organum, M. Pérès, « Messe de saint Marcel » (HMA 1951382), 6'03. Texte d'après le graduel vieux-romain Vat. lat. 5319 (f. 27r) ; le graduel de Bodmer (Cologny, C 74) indique un psaume « Domine Dominus noster » (Ps 8).",
+  "aVerifier": true,
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Chant de communion de la messe d'un saint pape (saint Marcel) : la parabole des talents, le bon serviteur qui fait fructifier les dons de Dieu.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/042": {
+  "langue": "latin",
+  "original": "Sanctus, sanctorum exultatio,\nSanctus, sanctorum benedictio,\nSanctus, sanctorum consolatio,\nDominus Deus Sabaoth,\nquem decet laus, salus et honor.\n\nPleni sunt caeli et terra gloria tua.\nHosanna in excelsis.\n\nCui dulci iubilo sanctorum concinit ordo.\nBenedictus qui venit in nomine Domini.\nHosanna in excelsis.",
+  "fr": "Saint, allégresse des saints,\nSaint, bénédiction des saints,\nSaint, consolation des saints,\nle Seigneur, Dieu des armées,\nà qui conviennent louange, salut et honneur.\n\nLe ciel et la terre sont remplis de ta gloire.\nHosanna au plus haut des cieux.\n\nLui que le chœur des saints chante d'une douce jubilation.\nBéni soit celui qui vient au nom du Seigneur.\nHosanna au plus haut des cieux.",
+  "source": "Sanctus tropé « Sanctorum exultatio » à deux voix, École de Notre-Dame (XIIIe s.) ; Ensemble Organum, M. Pérès, « École de Notre-Dame : Messe de la Nativité de la Vierge » (HMO 8901538). Texte du trope : Cantus Index (Corpus troporum, 509504.Tp141).",
+  "auteurDate": "École de Notre-Dame, XIIIe s.",
+  "contexte": "Sanctus orné de tropes (phrases ajoutées) à deux voix, chanté à Notre-Dame de Paris pour la fête de la Nativité de la Vierge (8 septembre).",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/043": {
+  "langue": "latin",
+  "original": "Laetentur caeli, et exsultet terra\nante faciem Domini,\nquoniam venit.\n\nV. Cantate Domino canticum novum,\ncantate Domino omnis terra.\n\nV. Cantate Domino, benedicite nomen eius,\nbene nuntiate de die in diem salutare eius.",
+  "fr": "Que les cieux se réjouissent et que la terre exulte\ndevant la face du Seigneur,\ncar il vient.\n\nV. Chantez au Seigneur un chant nouveau,\nchantez au Seigneur, terre entière.\n\nV. Chantez au Seigneur, bénissez son nom,\nannoncez de jour en jour son salut.",
+  "source": "Offertoire de la messe de la nuit de Noël (Ps 95), chant vieux-romain ; Ensemble Organum, M. Pérès, « Chant de l'Église de Rome – Incarnatio Verbi » (Zig-Zag Territoires ZZT 081001), « Offertoire : Letentur celi » (solistes 6, 4, 2 ; 6'34). Texte et versets d'après les graduels vieux-romains Vat. lat. 5319 (f. 11) et Bodmer C 74, qui n'ont que deux versets.",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Offertoire de la messe de minuit de Noël, chanté pendant l'offrande : « Que les cieux se réjouissent, car le Seigneur vient ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/045": {
+  "langue": "latin",
+  "original": "Alleluia.\n\nV. Surrexit Dominus vere,\net apparuit Petro.\n\nAlleluia.",
+  "fr": "Alléluia.\n\nV. Le Seigneur est vraiment ressuscité,\net il est apparu à Pierre.\n\nAlléluia.",
+  "source": "Alleluia des vêpres de Pâques (Lc 24,34) inséré dans le drame liturgique des Pèlerins d'Emmaüs (Officium peregrinorum, XIIe s.) ; Ensemble Organum, M. Pérès, « Le Jeu des pèlerins d'Emmaüs » (HMA 1951347), piste « Alleluia Surrexit Dominus » (4'34). Texte : verset d'alleluia de la semaine de Pâques (Cantus 008439).",
+  "aVerifier": true,
+  "auteurDate": "Drame liturgique, XIIe s.",
+  "contexte": "Alléluia des vêpres de Pâques, repris dans le Jeu des pèlerins d'Emmaüs : « Le Seigneur est vraiment ressuscité et il est apparu à Simon ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/046": {
+  "langue": "latin",
+  "original": "Alleluia.\n\nV. Hodie in Bethlehem puer natus est,\net nomen eius sanctum et terribile.\n\nAlleluia.",
+  "fr": "Alléluia.\n\nV. Aujourd'hui à Bethléem un enfant est né,\net son nom est saint et redoutable.\n\nAlléluia.",
+  "source": "Alleluia de la messe du jour de Noël, rit ambrosien (Milan) ; Ensemble Organum, M. Pérès, « Chants de l'Église milanaise » (HMA 1951295), 7'22. Texte du verset d'après le missel ambrosien (messe In die Nativitatis).",
+  "auteurDate": "Chant ambrosien (Milan), avant le IXe s.",
+  "contexte": "Alléluia de la messe du jour de Noël dans le rite de Milan : « Aujourd'hui, à Bethléem, un enfant nous est né ».",
+  "rite": "Ancienne liturgie latine de Milan (rit ambrosien)"
+ },
+ "latins/047": {
+  "langue": "grec",
+  "original": "Αἰνεῖτε τὸν Κύριον ἐκ τῶν οὐρανῶν,\nαἰνεῖτε αὐτὸν ἐν τοῖς ὑψίστοις.\n\nἈλληλούϊα.",
+  "fr": "Louez le Seigneur du haut des cieux,\nlouez-le dans les hauteurs.\n\nAlléluia.",
+  "source": "Koinonikon (chant de communion) du dimanche, Ps 148,1 (Septante), chanté en grec ; enregistrement d'archives du Chœur byzantin grec (Lykourgos Angelopoulos), diffusé sur YouTube sous le titre « Ambrosian chant – Αινείτε τον Κύριον ». L'étiquette « ambrosien » vient de la chaîne YouTube : la pièce est en réalité le koinonikon byzantin.",
+  "auteurDate": "Tradition byzantine ; psaume 148",
+  "contexte": "Chant de communion du dimanche de la Liturgie byzantine, pendant la communion du clergé : « Louez le Seigneur du haut des cieux ».",
+  "rite": "Liturgie byzantine"
+ },
+ "latins/049": {
+  "langue": "grec et latin",
+  "original": "Τὸν σταυρόν σου προσκυνοῦμεν, Δέσποτα,\nκαὶ τὴν ἁγίαν σου ἀνάστασιν δοξάζομεν.\n\nCrucem tuam adoramus, Domine,\net sanctam resurrectionem tuam laudamus et glorificamus:\necce enim propter crucem\nvenit gaudium in universo mundo.\n\nPs. Laudate Dominum de caelis,\nlaudate eum in excelsis.\nLaudate eum, omnes angeli eius,\nlaudate eum, omnes virtutes eius.\n\nLaudate eum, sol et luna,\nlaudate eum, omnes stellae et lumen.\nLaudate eum, caeli caelorum,\net aquae omnes quae super caelos sunt\nlaudent nomen Domini.\n\nQuia ipse dixit, et facta sunt;\nipse mandavit, et creata sunt.\nStatuit ea in aeternum et in saeculum saeculi;\npraeceptum posuit, et non praeteribit.\n\nLaudate Dominum de terra,\ndracones et omnes abyssi,\nignis, grando, nix, glacies, spiritus procellarum,\nquae faciunt verbum eius,\n\nmontes et omnes colles,\nligna fructifera et omnes cedri,\nbestiae et universa pecora,\nserpentes et volucres pennatae,\n\nreges terrae et omnes populi,\nprincipes et omnes iudices terrae,\niuvenes et virgines,\nsenes cum iunioribus laudent nomen Domini,\nquia exaltatum est nomen eius solius.\n\nConfessio eius super caelum et terram,\net exaltavit cornu populi sui.\nHymnus omnibus sanctis eius,\nfiliis Israel, populo appropinquanti sibi.",
+  "fr": "Nous adorons ta Croix, ô Maître,\net nous glorifions ta sainte résurrection.\n\nNous adorons ta Croix, Seigneur,\net nous louons et glorifions ta sainte résurrection :\ncar voici que par la Croix\nla joie est venue dans le monde entier.\n\nPs. Louez le Seigneur du haut des cieux,\nlouez-le dans les hauteurs.\nLouez-le, vous tous ses anges,\nlouez-le, toutes ses puissances.\n\nLouez-le, soleil et lune,\nlouez-le, toutes les étoiles et la lumière.\nLouez-le, cieux des cieux,\net que toutes les eaux au-dessus des cieux\nlouent le nom du Seigneur.\n\nCar il a parlé, et ils furent faits ;\nil a ordonné, et ils furent créés.\nIl les a établis pour toujours et pour les siècles des siècles ;\nil a posé une loi qui ne passera pas.\n\nLouez le Seigneur depuis la terre,\ndragons et vous tous, abîmes,\nfeu, grêle, neige, glace, vent des tempêtes,\nqui accomplissez sa parole,\n\nmontagnes et toutes les collines,\narbres fruitiers et tous les cèdres,\nbêtes sauvages et tout le bétail,\nreptiles et oiseaux ailés,\n\nrois de la terre et tous les peuples,\nprinces et tous les juges de la terre,\njeunes gens et jeunes filles,\nvieillards et enfants, qu'ils louent le nom du Seigneur,\ncar son nom seul est élevé.\n\nSa louange est au-dessus du ciel et de la terre,\net il a relevé la force de son peuple.\nHymne pour tous ses saints,\npour les fils d'Israël, le peuple qui s'approche de lui.",
+  "source": "Antienne bilingue grec-latin de l'Adoration de la Croix du Vendredi saint, rit bénéventain, avec le Ps 148 ; Ensemble Organum, M. Pérès, « Chants de la cathédrale de Bénévent » (HMC 901476), piste « Ton stauron sou proskinumen / Crucem tuam, Psaume 148 : Laudate Dominum » (7'23). Latin d'après le Vat. lat. 4770 (Cantus 001953) ; grec : texte byzantin de l'antienne de la Croix ; psaume : Vulgate.",
+  "aVerifier": true,
+  "auteurDate": "Chant bénéventain, VIIe-VIIIe s.",
+  "contexte": "Antienne en grec et en latin chantée le Vendredi saint pendant l'adoration de la Croix : « Nous adorons ta Croix, Seigneur, et nous glorifions ta sainte Résurrection ».",
+  "rite": "Ancienne liturgie latine de Bénévent"
+ },
+ "latins/050": {
+  "langue": "grec",
+  "original": "Kyrie eleison.\nKyrie eleison.\nKyrie eleison.\n\nChriste eleison.\nChriste eleison.\nChriste eleison.\n\nKyrie eleison.\nKyrie eleison.\nKyrie eleison.",
+  "fr": "Seigneur, aie pitié.\nSeigneur, aie pitié.\nSeigneur, aie pitié.\n\nChrist, aie pitié.\nChrist, aie pitié.\nChrist, aie pitié.\n\nSeigneur, aie pitié.\nSeigneur, aie pitié.\nSeigneur, aie pitié.",
+  "source": "Kyrie de la messe du jour de Noël, chant vieux-romain ; Ensemble Organum, M. Pérès, « Chant de l'Église de Rome – Incarnatio Verbi » (ZZT 081001), « Messe du jour – Kyrie eleison » (6'51).",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Le Kyrie de la messe du jour de Noël : « Seigneur, aie pitié », chanté en grec à Rome.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/051": {
+  "langue": "latin",
+  "original": "Puer natus est nobis,\net filius datus est nobis,\ncuius imperium super humerum eius,\net vocabitur nomen eius\nmagni consilii angelus.\n\nPs. Cantate Domino canticum novum,\nquia mirabilia fecit.\n\nGloria Patri, et Filio, et Spiritui Sancto.\nSicut erat in principio, et nunc, et semper,\net in saecula saeculorum. Amen.\n\nV. Notum fecit Dominus salutare suum,\nante conspectum gentium revelavit iustitiam suam.",
+  "fr": "Un enfant nous est né,\nun fils nous a été donné ;\nla souveraineté est sur ses épaules,\net on l'appellera\nl'Ange du grand conseil.\n\nPs. Chantez au Seigneur un chant nouveau,\ncar il a fait des merveilles.\n\nGloire au Père, et au Fils, et au Saint-Esprit,\ncomme il était au commencement, maintenant et toujours,\net aux siècles des siècles. Amen.\n\nV. Le Seigneur a fait connaître son salut,\naux yeux des nations il a révélé sa justice.",
+  "source": "Introït de la messe du jour de Noël (Is 9,6 ; Ps 97), chant vieux-romain ; Ensemble Organum, M. Pérès, « Chant de l'Église de Rome – Incarnatio Verbi » (ZZT 081001), « Introït : Puer natus est nobis » (soliste 4 ; 5'45). Texte, verset de psaume et verset « ad repetendum » Notum fecit d'après le graduel Vat. lat. 5319 (f. 13v).",
+  "aVerifier": true,
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Introït de la messe du jour de Noël : « Un enfant nous est né, un fils nous a été donné ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/052": {
+  "langue": "latin",
+  "original": "Congaudeant catholici,\nlaetentur cives caelici\ndie ista.\n\nClerus pulchris carminibus\nstudeat atque cantibus\ndie ista.\n\nHaec est dies laudabilis,\ndivina luce nobilis,\ndie ista,\n\nqua Iacobus palatia\nascendit ad caelestia\ndie ista.\n\nVincens Herodis gladium\naccepit vitae bravium\ndie ista.\n\nErgo carenti termino\nbenedicamus Domino\ndie ista.\n\nMagno patri familias\nsolvamus laudis gratias\ndie ista.",
+  "fr": "Que les catholiques se réjouissent ensemble,\nque les citoyens du ciel soient dans la joie\nen ce jour.\n\nQue le clergé s'applique\naux beaux poèmes et aux chants\nen ce jour.\n\nVoici le jour digne de louange,\nillustre par la lumière divine,\nce jour\n\noù Jacques est monté\naux palais célestes,\nen ce jour.\n\nVainqueur du glaive d'Hérode,\nil a reçu le prix de la vie\nen ce jour.\n\nBénissons donc le Seigneur\nqui n'a pas de fin,\nen ce jour.\n\nAu grand Père de famille\nrendons nos actions de grâces et nos louanges\nen ce jour.",
+  "source": "Conduit à trois voix du Codex Calixtinus (XIIe s., f. 214), attribué à maître Albert de Paris ; trope du Benedicamus Domino pour la fête de saint Jacques. Ensemble Organum, M. Pérès, « Compostela – Ad vesperas Sancti Iacobi » (HMO 8905301), 6'26. Texte : Codex Calixtinus (Wikisource latine).",
+  "auteurDate": "Attribué à maître Albert de Paris, XIIe s.",
+  "contexte": "Chant joyeux de la fête de saint Jacques (25 juillet), à la fin des vêpres à Compostelle, à trois voix.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/054": {
+  "langue": "latin",
+  "original": "Haec dies, quam fecit Dominus:\nexsultemus et laetemur in ea.\n\nV. Confitemini Domino, quoniam bonus,\nquoniam in saeculum misericordia eius.\n\nV. Dicat nunc Israel, quoniam bonus,\nquoniam in saeculum misericordia eius.",
+  "fr": "Voici le jour que le Seigneur a fait :\nexultons et réjouissons-nous en lui.\n\nV. Rendez grâce au Seigneur, car il est bon,\ncar éternelle est sa miséricorde.\n\nV. Qu'Israël le dise maintenant : car il est bon,\ncar éternelle est sa miséricorde.",
+  "source": "Graduel du jour de Pâques (Ps 117), chant vieux-romain, avec deux versets ; Ensemble Organum, M. Pérès, « Chants de l'Église de Rome – Période byzantine » (HMA 1951218), piste « Graduel Hec dies, V. Confitemini Domino, V. Dicat nunc Israhel » (7'55). Texte : Vat. lat. 5319 (f. 83v) et Cantus 008414.",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Graduel du jour de Pâques et de toute sa semaine : « Voici le jour que le Seigneur a fait, exultons et réjouissons-nous ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/055": {
+  "langue": "latin et grec",
+  "original": "Sanctus, sanctus, sanctus Dominus Deus Sabaoth:\npleni sunt caeli et terra gloria maiestatis tuae.\n\nHosanna filio David.\nBenedictus qui venit in nomine Domini.\nHosanna in excelsis.\n\nAgios, agios, agios, Kyrie o Theos.",
+  "fr": "Saint, saint, saint, le Seigneur Dieu des armées :\nle ciel et la terre sont remplis de la gloire de ta majesté.\n\nHosanna au fils de David.\nBéni soit celui qui vient au nom du Seigneur.\nHosanna au plus haut des cieux.\n\nSaint, saint, saint, Seigneur Dieu.",
+  "source": "Sanctus de la messe hispanique (mozarabe), avec la triple acclamation finale en grec ; Ensemble Organum, M. Pérès, « Chant mozarabe » (HMO 8901519, livres de chœur de Cisneros, Tolède). Texte : Missale mixtum.",
+  "auteurDate": "Rite hispanique (mozarabe), avant le XIe s.",
+  "contexte": "Le « Saint, saint, saint » de la messe hispanique, terminé par une acclamation en grec : on s'unit au chant des anges.",
+  "rite": "Ancienne liturgie latine d'Espagne (rit mozarabe)"
+ },
+ "latins/056": {
+  "langue": "latin",
+  "original": "O quando in cruce confixerunt iniqui Dominum gloriae,\nait ad eos:\nQuid vobis molestus sum, aut in quo iratus sum?\nAnte me quis vos liberavit ex angustiis?\nEt nunc quid mihi redditis? Mala pro bonis.\n\nPro columna ignis, in cruce me configitis;\npro nube, sepulcrum mihi foditis;\npro manna, fel me potatis;\npro aqua, acetum mihi in poculum porrigitis.\n\nErgo vocabo gentes, ut ipsae me glorificent\nuna cum Patre et Sancto Spiritu.",
+  "fr": "Ô, quand les impies clouèrent à la croix le Seigneur de gloire,\nil leur dit :\nEn quoi vous ai-je été à charge, ou en quoi me suis-je irrité contre vous ?\nAvant moi, qui vous a délivrés de l'angoisse ?\nEt maintenant, que me rendez-vous ? Le mal pour le bien.\n\nPour la colonne de feu, vous me clouez à la croix ;\npour la nuée, vous me creusez un tombeau ;\npour la manne, vous m'abreuvez de fiel ;\npour l'eau, vous me tendez du vinaigre à boire.\n\nJ'appellerai donc les nations, et elles me glorifieront\navec le Père et le Saint-Esprit.",
+  "source": "Antienne bilingue « Otin to stauron / O quando in cruce » de l'Adoration de la Croix du Vendredi saint, rit bénéventain (traduction latine d'un tropaire byzantin du Grand Vendredi) ; Ensemble Organum, M. Pérès, « Chants de la cathédrale de Bénévent » (HMC 901476), 6'50. Latin d'après le Vat. lat. 4770 (Cantus a03018).",
+  "aVerifier": true,
+  "auteurDate": "Chant bénéventain, VIIe-VIIIe s., d'après un tropaire byzantin",
+  "contexte": "Antienne du Vendredi saint, pendant l'adoration de la Croix : traduction latine d'un tropaire byzantin du Grand Vendredi sur le Christ en croix.",
+  "rite": "Ancienne liturgie latine de Bénévent"
+ },
+ "latins/057": {
+  "langue": "latin",
+  "original": "Congratulamini mihi, omnes qui diligitis Dominum,\nquia cum essem parvula, placui Altissimo,\net de meis visceribus genui Deum et hominem.",
+  "fr": "Réjouissez-vous avec moi, vous tous qui aimez le Seigneur,\ncar, alors que j'étais toute petite, j'ai plu au Très-Haut,\net de mon sein j'ai enfanté Dieu et homme.",
+  "source": "Répons marial du temps de Noël, rit ambrosien ; Ensemble Organum, M. Pérès, « Chants de l'Église milanaise » (HMA 1951295), « Responsorium : Congratulamini mihi » (8'02). Texte du répons : Cantus 006322.",
+  "aVerifier": true,
+  "auteurDate": "Chant ambrosien (Milan), avant le IXe s.",
+  "contexte": "Répons du temps de Noël dans le rite de Milan : la Vierge invite tous ceux qui aiment Dieu à se réjouir avec elle.",
+  "rite": "Ancienne liturgie latine de Milan (rit ambrosien)"
+ },
+ "latins/058": {
+  "langue": "latin",
+  "original": "Alleluia.\n\nV. Dominus regnavit, decorem induit;\ninduit Dominus fortitudinem,\net praecinxit se virtute.\n\nAlleluia.\n\nV. Parata sedes tua, Deus, ex tunc;\na saeculo, ex tunc a saeculo tu es.\n\nAlleluia.\n\nV. Elevaverunt flumina, Domine,\nelevaverunt flumina voces suas.\n\nAlleluia.",
+  "fr": "Alléluia.\n\nV. Le Seigneur règne, il s'est revêtu de majesté ;\nle Seigneur s'est revêtu de force,\net il s'en est ceint comme d'une ceinture.\n\nAlléluia.\n\nV. Ton trône, ô Dieu, est établi dès lors ;\ndepuis toujours, dès lors, depuis toujours tu es.\n\nAlléluia.\n\nV. Les fleuves ont élevé, Seigneur,\nles fleuves ont élevé leurs voix.\n\nAlléluia.",
+  "source": "Alleluia à trois versets (Ps 92) des vêpres du jour de Pâques, chant vieux-romain ; Ensemble Organum, M. Pérès, « Chants de l'Église de Rome : Vêpres du jour de Pâques » (HMO 8901604), piste « Alleluia. V. Dominus regnavit. V. Parata sedes tua. V. Elevaverunt flumina » (7'49). Texte d'après Vat. lat. 5319 et San Pietro B.79 (Cantus 008424).",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Alléluia des vêpres du jour de Pâques à Rome : « Le Seigneur règne, il s'est revêtu de majesté ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/059": {
+  "langue": "moyen français et latin",
+  "original": "O tres piteulx de tout espoir fontaine,\nPere du filz dont suis mere esploree,\nPlaindre me viens a ta court souveraine\nDe ta puissance et de nature humaine,\nQui ont souffert telle durte villaine\nFaire a mon filz qui tant m'a honnouree.\n\nDont suis de bien et de joye separee,\nSans qu'a vivant veuille entendre mes plains.\nA toy, seul Dieu, du forfait me complains,\nDu gref tourment et douloureux oultrage\nQue voy souffrir au plus bel des humains\nSans nul confort de tout humain lignage.\n\nTeneur :\nOmnes amici eius spreverunt eam,\nnon est qui consoletur eam ex omnibus caris eius.",
+  "fr": "Ô très miséricordieux, source de toute espérance,\nPère du Fils dont je suis la mère éplorée,\nje viens me plaindre à ta cour souveraine\nde ta puissance et de la nature humaine,\nqui ont souffert qu'une si vile cruauté\nsoit faite à mon fils, qui m'a tant honorée.\n\nAussi suis-je privée de tout bien et de toute joie,\nsans qu'aucun vivant veuille entendre mes plaintes.\nÀ toi, seul Dieu, je me plains de ce crime,\nde l'affreux tourment et de l'outrage douloureux\nque je vois souffrir au plus beau des hommes,\nsans aucun réconfort de toute la race humaine.\n\nTeneur :\nTous ses amis l'ont méprisée,\nil n'est personne pour la consoler parmi tous ceux qui lui sont chers.",
+  "source": "Guillaume Dufay, « Lamentatio Sanctae Matris Ecclesiae Constantinopolitanae » (O tres piteulx / Omnes amici eius), motet-chanson sur la chute de Constantinople (vers 1454-1457) ; la voix supérieure fait parler l'Église de Constantinople en Mère éplorée ; teneur latine : Lm 1,2. Texte d'après les éditions courantes (ms. Florence, Riccardiana 2794).",
+  "auteurDate": "Guillaume Dufay, vers 1454-1457",
+  "contexte": "Lamentation composée après la chute de Constantinople (1453) : l'Église de Constantinople pleure comme une mère, sur le texte des Lamentations de Jérémie.",
+  "rite": "Musique sacrée du XVe s. (hors liturgie)"
+ },
+ "latins/060": {
+  "langue": "latin",
+  "original": "R. Gloria Patri genitaeque Proli,\net tibi compar utriusque semper,\nSpiritus alme, Deus unus,\nomni tempore saecli.\n\nV. Da gaudiorum praemia,\nda gratiarum munera,\ndissolve litis vincula,\nastringe pacis foedera.\n\nR. Summae Trinitati, simplici Deo,\nuna divinitas, aequalis gloria, coaeterna maiestas,\nPatri Prolique Sanctoque Flamini,\nqui totum subdit suis orbem legibus.\n\nV. Praestet nobis gratiam Deitas beata\nPatris ac Nati pariterque Spiritus almi.\n\nR. Benedicamus Patrem et Filium cum Sancto Spiritu:\nlaudemus et superexaltemus eum in saecula.\n\nV. Benedictus es, Domine, in firmamento caeli,\net laudabilis et gloriosus in saecula.",
+  "fr": "R. Gloire au Père et au Fils qu'il engendre,\net à toi, toujours égal à l'un et à l'autre,\nEsprit nourricier, Dieu unique,\nen tout temps du siècle.\n\nV. Donne la récompense des joies,\ndonne les dons de la grâce,\ndéfais les liens de la discorde,\nresserre les alliances de la paix.\n\nR. À la Trinité suprême, Dieu simple,\nune seule divinité, une gloire égale, une majesté coéternelle,\nau Père, au Fils et à l'Esprit Saint,\nqui soumet l'univers entier à ses lois.\n\nV. Que la bienheureuse Divinité nous accorde sa grâce,\ncelle du Père, du Fils et pareillement de l'Esprit nourricier.\n\nR. Bénissons le Père et le Fils avec le Saint-Esprit :\nlouons-le et exaltons-le dans les siècles.\n\nV. Tu es béni, Seigneur, au firmament du ciel,\ndigne de louange et glorieux dans les siècles.",
+  "source": "Trois répons des matines de la Sainte Trinité, office d'Étienne de Liège (Xe s.) ; Psallentes, H. Vanden Abeele, « De Liège : In festo sanctissimae Trinitatis » (Ricercar RIC 249, ms. de Saint-Bavon de Gand), piste « Responsoria : Gloria Patri – Summe Trinitati – Benedicamus Patri et Filio cum Sancto Spiritu » (9'51). Textes et versets d'après l'antiphonaire de Graz (A-Gu 30, base Cantus : 006777, 007718, 006239).",
+  "aVerifier": true,
+  "auteurDate": "Étienne de Liège, Xe s.",
+  "contexte": "Répons des matines de la fête de la Sainte Trinité, chantés de nuit après les lectures.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/061": {
+  "langue": "latin",
+  "original": "Exultantes collaudemus,\nmira sancti personemus\neiusque solemnia.\n\nHic vocatur Ylarion,\nquem duxit tethagramaton\nregna in perennia.\n\nPaternis ab erroribus\nne pravaretur sordibus,\ndestitit ab ydolis.\n\nAudiens hic Anthonium,\nreliquit patrimonium,\npuer bone indolis.\n\nHic descendit a prophanis,\nflevit puer non inanis\npro baptismi gloria.\n\nArtem hausit Scripturarum,\nquerens lumen doctrinarum\nmox in Alexandria.\n\nMox, ut se fecit monacum,\nhic tempus post bimensium\nad propria meavit.\n\nDefunctis iam parentibus,\ndatis rebus pauperibus,\nmonacos cumulavit.\n\nPrimus hic in Palestina\nfulsit, in quo lux divina,\nmonacus in Syria.\n\nDuodenum hic agebat,\nChristum scire cum querebat\nquadam in cemeria.\n\nCella, stratus et vestitus,\nmetus vanus, sal et ficus,\nhuius sunt delicie.\n\nDelibantes facit vivos,\nsanat gentes, haurit rivos,\neius sunt divitie.\n\nRegia fit hic camuca,\nqui vult nobis sed tunica\nsancti Ylarionis.\n\nQui sanat energuminos,\ndepellit spiritus malos,\nproficit in donis.\n\nAbicit mulierculam,\ndicit oratiunculum,\ndando Deo gratias.\n\nAccensis quinque digitis,\net ait cum iniuriis:\ncede retro, sathanas.\n\nCella huius fuit bustum,\nlentes aqua scedant bustum,\nsemper post crepusculum.\n\nPanis, radix, ficus, olus\nsextus illi fuit bolus\nsepe post quatriduum.\n\nCecam curat, stuprum fugat,\npauper durat, celum mirat\nvivis ex lapidibus.\n\nDeum orat, Cyprum rorat,\nquando plorat tunc honorat\nChristum cum virtutibus.\n\nExtraxit hortum parvulum,\nquo suum stat corpusculum\nalma continentia.\n\nQuod fragrat in odoribus\ncum toga fert Hieronimus,\nsanctaque constantia.\n\nSancte pater, tende manum,\nsalva cetum Ciprianum\nin pace prospera.\n\nRegni fructus da fecundos,\naufer pestes, et iocundos\nomnes duc ad supera.",
+  "fr": "Dans l'allégresse, louons ensemble,\nfaisons retentir les merveilles du saint\net sa fête solennelle.\n\nIl se nomme Hilarion ;\ncelui dont le nom s'écrit en quatre lettres l'a conduit\nau royaume éternel.\n\nPour n'être pas corrompu par les souillures\ndes erreurs de ses pères,\nil se détourna des idoles.\n\nAyant entendu Antoine,\nil laissa son patrimoine,\nenfant d'un bon naturel.\n\nIl était issu de païens ;\nl'enfant pleura, non en vain,\npour obtenir la gloire du baptême.\n\nIl puisa la science des Écritures,\ncherchant la lumière de l'enseignement,\nbientôt, à Alexandrie.\n\nPuis, devenu moine,\nau bout de deux mois\nil revint dans son pays.\n\nSes parents étant morts,\nil donna ses biens aux pauvres\net rassembla des moines.\n\nLe premier, en Palestine,\nil brilla, lui en qui était la lumière divine,\nmoine en Syrie.\n\nIl avait douze ans(?)\nquand il cherchait à connaître le Christ\nen un lieu de sépulture(?).\n\nUne cellule, une natte, un vêtement,\nune crainte vaine(?), du sel et des figues :\nvoilà ses délices.\n\nIl rend la vie aux défaillants,\nil guérit les peuples, fait jaillir les ruisseaux :\ntelles sont ses richesses.\n\nIci devient étoffe royale(?)\npour nous\nla tunique de saint Hilarion.\n\nLui qui guérit les possédés\net chasse les esprits mauvais\ngrandit en dons.\n\nIl repousse la femme tentatrice,\ndit une courte prière,\nen rendant grâces à Dieu.\n\nLes cinq doigts embrasés,\nil dit avec indignation :\nArrière, Satan !\n\nSa cellule fut un tombeau ;\ndes lentilles trempées d'eau étaient son repas(?),\ntoujours après le crépuscule.\n\nDu pain, des racines, des figues, des herbes\nfurent sa maigre nourriture,\nsouvent après quatre jours de jeûne.\n\nIl guérit une aveugle, met en fuite la débauche,\npauvre, il persévère, il contemple le ciel\nfait de pierres vivantes.\n\nIl prie Dieu, il arrose Chypre de rosée ;\nquand il pleure, il honore alors\nle Christ par des miracles.\n\nIl défricha un petit jardin\noù repose son pauvre corps,\npar une sainte continence.\n\nCe corps répand un parfum suave,\navec son vêtement, rapporte Jérôme,\net par sa sainte constance.\n\nSaint père, tends la main,\nsauve l'assemblée de Chypre\ndans une paix prospère.\n\nDonne au royaume des fruits abondants,\nécarte les fléaux, et conduis-nous tous, dans la joie,\nvers les hauteurs.",
+  "source": "Séquence « Exultantes collaudemus » de la messe de saint Hilarion le Grand (patron de Chypre), manuscrit Turin, Bibl. naz., J.II.9 (cour des Lusignan, Chypre, début XVe s.) ; Cappella Romana, A. Lingas, « Cyprus : Between Greek East & Latin West » (CR 416), piste 11 (5'37). Texte latin : livret du disque (City, University of London, accès libre).",
+  "auteurDate": "Manuscrit de la cour des Lusignan (Chypre), début XVe s.",
+  "contexte": "Séquence de la messe de saint Hilarion le Grand, patron de Chypre, chantée avant l'Évangile.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/062": {
+  "langue": "latin",
+  "original": "Veritas mea et misericordia mea cum ipso,\net in nomine meo exaltabitur cornu eius.\n\nV. Posui adiutorium meum super potentem,\net exaltavi electum de plebe mea.\n\nV. Misericordiam meam non dispergam ab eo,\net sedes eius in conspectu meo.",
+  "fr": "Ma fidélité et ma miséricorde seront avec lui,\net en mon nom sa force sera exaltée.\n\nV. J'ai placé mon secours sur un homme fort,\net j'ai élevé l'élu de mon peuple.\n\nV. Je ne lui retirerai pas ma miséricorde,\net son trône sera devant moi.",
+  "source": "Offertoire « Veritas mea » (Ps 88) avec deux versets, messe de saint Marcel, pape ; chant vieux-romain, Ensemble Organum, M. Pérès, « Messe de saint Marcel » (HMA 1951382), 6'08. Texte et versets d'après le graduel Vat. lat. 5319 et Bodmer C 74 (Cantus g01278, g01278a, g01278b).",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Offertoire de la messe d'un saint pape (saint Marcel), chanté pendant l'offrande, avec deux versets du psaume 88.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/063": {
+  "langue": "latin",
+  "original": "R. Propter nimiam caritatem suam qua dilexit nos,\nDeus Pater Filium suum misit\nin similitudinem carnis peccati,\nut omnes salvaret.\n\nV. Ecce iam venit plenitudo temporis\nin quo misit Deus Filium suum in terris,\nnatum de virgine, factum sub lege.\n\nIn similitudinem carnis peccati,\nut omnes salvaret.",
+  "fr": "R. À cause de l'amour immense dont il nous a aimés,\nDieu le Père a envoyé son Fils\ndans une chair semblable à celle du péché,\npour sauver tous les hommes.\n\nV. Voici qu'est venue la plénitude du temps\noù Dieu a envoyé son Fils sur la terre,\nné de la Vierge, né sous la Loi.\n\nDans une chair semblable à celle du péché,\npour sauver tous les hommes.",
+  "source": "4e répons des matines de Noël (Ep 2,4 ; Rm 8,3 ; Ga 4,4), chant cistercien (XIIe s.) ; Ensemble Organum, M. Pérès, « Chant cistercien » (HMO 8901392), piste « Matines de Noël. 4e Répons Propter nimiam caritatem » (3'29). Texte : antiphonaire cistercien Paris, BnF, NAL 1411 (f. 23v-24r) et Cantus 602616 / 602616a.",
+  "auteurDate": "Chant cistercien, XIIe s.",
+  "contexte": "Quatrième répons des matines de Noël chez les cisterciens : « À cause du grand amour dont il nous a aimés, Dieu a envoyé son Fils ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/064": {
+  "langue": "latin",
+  "original": "In exitu Israel de Aegypto,\ndomus Iacob de populo barbaro,\n\nfacta est Iudaea sanctificatio eius,\nIsrael potestas eius.\n\nMare vidit, et fugit;\nIordanis conversus est retrorsum.\n\nMontes exsultaverunt ut arietes,\net colles sicut agni ovium.\n\nQuid est tibi, mare, quod fugisti?\net tu, Iordanis, quia conversus es retrorsum?\n\nMontes, exsultastis sicut arietes,\net colles, sicut agni ovium?\n\nA facie Domini mota est terra,\na facie Dei Iacob,\n\nqui convertit petram in stagna aquarum,\net rupem in fontes aquarum.\n\nNon nobis, Domine, non nobis,\nsed nomini tuo da gloriam,\n\nsuper misericordia tua et veritate tua,\nnequando dicant gentes: Ubi est Deus eorum?\n\nDeus autem noster in caelo;\nomnia quaecumque voluit fecit.\n\nSimulacra gentium argentum et aurum,\nopera manuum hominum.\n\nOs habent, et non loquentur;\noculos habent, et non videbunt.\n\nAures habent, et non audient;\nnares habent, et non odorabunt.\n\nManus habent, et non palpabunt; pedes habent, et non ambulabunt;\nnon clamabunt in gutture suo.\n\nSimiles illis fiant qui faciunt ea,\net omnes qui confidunt in eis.\n\nDomus Israel speravit in Domino;\nadiutor eorum et protector eorum est.\n\nDomus Aaron speravit in Domino;\nadiutor eorum et protector eorum est.\n\nQui timent Dominum speraverunt in Domino;\nadiutor eorum et protector eorum est.\n\nDominus memor fuit nostri,\net benedixit nobis.\n\nBenedixit domui Israel,\nbenedixit domui Aaron.\n\nBenedixit omnibus qui timent Dominum,\npusillis cum maioribus.\n\nAdiciat Dominus super vos,\nsuper vos et super filios vestros.\n\nBenedicti vos a Domino,\nqui fecit caelum et terram.\n\nCaelum caeli Domino,\nterram autem dedit filiis hominum.\n\nNon mortui laudabunt te, Domine,\nneque omnes qui descendunt in infernum;\n\nsed nos qui vivimus, benedicimus Domino,\nex hoc nunc et usque in saeculum.",
+  "fr": "Quand Israël sortit d'Égypte,\net la maison de Jacob d'un peuple barbare,\n\nJuda devint son sanctuaire,\nIsraël son domaine.\n\nLa mer le vit et s'enfuit ;\nle Jourdain retourna en arrière.\n\nLes montagnes bondirent comme des béliers,\net les collines comme des agneaux.\n\nQu'as-tu, mer, pour t'enfuir ?\net toi, Jourdain, pour retourner en arrière ?\n\nMontagnes, pourquoi bondir comme des béliers,\net vous, collines, comme des agneaux ?\n\nDevant la face du Seigneur la terre a tremblé,\ndevant la face du Dieu de Jacob,\n\nqui change le rocher en étang\net la pierre en sources d'eau.\n\nNon pas à nous, Seigneur, non pas à nous,\nmais à ton nom donne la gloire,\n\npour ta miséricorde et ta fidélité,\nde peur que les nations ne disent : Où est leur Dieu ?\n\nNotre Dieu est au ciel ;\ntout ce qu'il a voulu, il l'a fait.\n\nLes idoles des nations sont d'argent et d'or,\nouvrages de mains d'hommes.\n\nElles ont une bouche et ne parlent pas ;\nelles ont des yeux et ne voient pas.\n\nElles ont des oreilles et n'entendent pas ;\nelles ont des narines et ne sentent pas.\n\nElles ont des mains et ne touchent pas ; des pieds, et ne marchent pas ;\nelles ne crient pas de leur gorge.\n\nQue leur deviennent semblables ceux qui les font,\net tous ceux qui se fient en elles.\n\nLa maison d'Israël a espéré dans le Seigneur ;\nil est leur secours et leur protecteur.\n\nLa maison d'Aaron a espéré dans le Seigneur ;\nil est leur secours et leur protecteur.\n\nCeux qui craignent le Seigneur ont espéré dans le Seigneur ;\nil est leur secours et leur protecteur.\n\nLe Seigneur s'est souvenu de nous,\net il nous a bénis.\n\nIl a béni la maison d'Israël,\nil a béni la maison d'Aaron.\n\nIl a béni tous ceux qui craignent le Seigneur,\nles petits avec les grands.\n\nQue le Seigneur vous accorde davantage,\nà vous et à vos fils.\n\nSoyez bénis par le Seigneur,\nqui a fait le ciel et la terre.\n\nLe ciel des cieux est au Seigneur,\nmais la terre, il l'a donnée aux fils des hommes.\n\nCe ne sont pas les morts qui te loueront, Seigneur,\nni tous ceux qui descendent aux enfers ;\n\nmais nous qui vivons, nous bénissons le Seigneur,\ndès maintenant et à jamais.",
+  "source": "Psaume 113 (Vulgate) chanté au retour au chœur, à la fin du drame liturgique des Pèlerins d'Emmaüs (vêpres de Pâques) ; Ensemble Organum, M. Pérès, « Le Jeu des pèlerins d'Emmaüs » (HMA 1951347), piste « Retour au chœur. Psaume In exitu Israel » (5'10). Texte : psautier de la Vulgate.",
+  "aVerifier": true,
+  "auteurDate": "Psaume 113 ; drame liturgique, XIIe s.",
+  "contexte": "Psaume chanté aux vêpres de Pâques au retour au chœur, à la fin du Jeu des pèlerins d'Emmaüs : la sortie d'Égypte, figure de la Résurrection.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/066": {
+  "langue": "latin",
+  "original": "Felix per omnes Dei plebs ecclesias\ndevote laudis Christo reddat hostias,\nqui confutavit daemonis versutias\net reparavit nobis amicitias\nquae nos conducant ad caelestes gratias.\n\nCuius accensus amoris fragrantia\nIacobus iuxta Galileae maria\npro ipso sprevit patrem, ratem, retia;\nmaius secutus dereliquit omnia,\nspargens ubique vitae seminaria.\n\nCui nomen Christus Boanerges praebuit;\nin maiestate Iesum qua resplenduit\ntransfiguratum videre promeruit,\nquique sedere dextrae eius maluit,\nIudaeos atque gentiles edocuit.\n\nIacobus maior, verbi Dei virgula,\nsimulacrorum contrivit obstacula,\nconfirmans gentes in fidei regula;\ndiversa aegris dat salutis pocula,\npie defunctos suscitat per saecula.\n\nDum praedicaret cunctis regem omnium,\napostolorum complens ministerium,\npassus letalem sub Herode gladium,\nprimus eorum accepit martyrium,\npro quo coronae tenet privilegium.\n\nHerodem autem angelus aggreditur:\neius nam caro vermibus conficitur,\nspiritus factis digna suis patitur;\nIacobus dignis laudibus extollitur,\nin Compostella cuius corpus petitur.\n\nErgo pro tanti militis victoria,\ncuius attollit modulos Ecclesia,\nsit Patri, Nato, Spiritui gloria,\net nobis boni perseverantia,\nqua perfruamur politica patria.\nAmen.",
+  "fr": "Heureux peuple de Dieu, que dans toutes les églises\nil offre avec ferveur au Christ des sacrifices de louange,\nà lui qui a confondu les ruses du démon\net nous a rendu son amitié,\npour qu'elle nous conduise aux grâces célestes.\n\nEmbrasé par le parfum de son amour,\nJacques, près de la mer de Galilée,\nméprisa pour lui son père, sa barque et ses filets ;\nsuivant un plus grand bien, il quitta tout,\nsemant partout les germes de la vie.\n\nLe Christ lui donna le nom de Boanergès ;\nil mérita de voir Jésus transfiguré\ndans la majesté où il resplendit ;\nlui qui souhaita siéger à sa droite\nenseigna les Juifs et les païens.\n\nJacques le Majeur, rameau de la parole de Dieu,\nrenversa l'obstacle des idoles,\naffermissant les nations dans la règle de la foi ;\naux malades il offre diverses coupes de salut,\net, dans sa bonté, il ressuscite les morts au long des siècles.\n\nTandis qu'il prêchait à tous le Roi de l'univers,\naccomplissant le ministère des apôtres,\nil subit sous Hérode le glaive mortel ;\nle premier d'entre eux, il reçut le martyre,\net garde pour cela le privilège de la couronne.\n\nMais un ange frappe Hérode :\nsa chair est rongée par les vers,\net son âme subit le sort que méritent ses actes ;\nJacques est exalté par de justes louanges,\nlui dont on vient chercher le corps à Compostelle.\n\nPour la victoire d'un si grand soldat,\ndont l'Église élève les chants,\ngloire soit au Père, au Fils et à l'Esprit,\net à nous la persévérance dans le bien,\npour jouir de la patrie céleste.\nAmen.",
+  "source": "Hymne de saint Jacques « Felix per omnes Dei plebs », Codex Calixtinus (XIIe s., f. 104v), adaptée de l'hymne « Felix per omnes festum mundi cardines » ; Ensemble Organum, M. Pérès, « Compostela – Ad vesperas Sancti Iacobi » (HMO 8905301), 9'52. Texte : Cantus Index a07310 (Codex Calixtinus), avec correction de leçons fautives de la transcription (accensus, contrivit, tenet, angelus).",
+  "auteurDate": "Codex Calixtinus, XIIe s.",
+  "contexte": "Hymne de la fête de saint Jacques (25 juillet), chantée aux vêpres à Compostelle.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/067": {
+  "langue": "latin",
+  "original": "Alleluia.\n\nV. Venite, exsultemus Domino,\niubilemus Deo salutari nostro.\n\nAlleluia.\n\nV. Praeoccupemus faciem eius in confessione,\net in psalmis iubilemus ei.\n\nAlleluia.",
+  "fr": "Alléluia.\n\nV. Venez, exultons pour le Seigneur,\nacclamons Dieu notre Sauveur.\n\nAlléluia.\n\nV. Présentons-nous devant sa face en le louant,\net acclamons-le par des psaumes.\n\nAlléluia.",
+  "source": "Alleluia à deux versets (Ps 94,1-2) des vêpres du jour de Pâques, chant vieux-romain ; Ensemble Organum, M. Pérès, « Chants de l'Église de Rome : Vêpres du jour de Pâques » (HMO 8901604), piste « Alleluia. V. Venite exultemus. V. Preoccupemus faciem eius » (6'15). Il ne s'agit pas du psaume invitatoire entier.",
+  "auteurDate": "Chant vieux-romain, VIe-XIIIe s.",
+  "contexte": "Alléluia des vêpres du jour de Pâques à Rome : « Venez, exultons pour le Seigneur ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/021": {
+  "langue": "latin",
+  "original": "Misit Herodes rex manus,\nut affligeret quosdam de ecclesia.\n\nV. Occidit autem Jacobum fratrem Joannis gladio.",
+  "fr": "Le roi Hérode porta la main\nsur quelques membres de l'Église pour les maltraiter.\n\nV. Il fit périr par le glaive Jacques, frère de Jean.",
+  "source": "Graduel de la fête de saint Jacques (Ac 12,1-2), Codex Calixtinus (XIIe s.) ; seul graduel mis en polyphonie dans le Codex (appendice, f. 189) ; texte : Cantus Index g04372 et g04372a (Codex Calixtinus f. 118r)",
+  "aVerifier": true,
+  "auteurDate": "Codex Calixtinus, XIIe s.",
+  "contexte": "Graduel de la messe de la fête de saint Jacques (25 juillet), chanté entre les lectures à Compostelle ; c'est le seul graduel mis en polyphonie dans le Codex.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/044": {
+  "langue": "latin",
+  "original": "Gratia Dei Patris omnipotentis,\npax ac dilectio Domini nostri Iesu Christi,\net communicatio Spiritus Sancti\nsit semper cum omnibus vobis.\n\nR. Et cum hominibus bonae voluntatis.",
+  "fr": "Que la grâce de Dieu le Père tout-puissant,\nla paix et l'amour de notre Seigneur Jésus-Christ\net la communion du Saint-Esprit\nsoient toujours avec vous tous.\n\nR. Et avec les hommes de bonne volonté.",
+  "source": "Rit hispanique (mozarabe), salutation du prêtre avant le baiser de paix, au début de la prière eucharistique (cf. 2 Co 13,13) ; Ensemble Organum, M. Pérès, « Chant mozarabe » (HMO 8901519, livres de chœur de Cisneros, Tolède), piste « Prêtre. Gratias Dei Patris ». Texte selon le Missale mixtum (1500).",
+  "aVerifier": true,
+  "auteurDate": "Rite hispanique (mozarabe), avant le XIe s.",
+  "contexte": "Salutation du prêtre au début de la prière eucharistique, avant le baiser de paix, dans le rite de l'Espagne wisigothique.",
+  "rite": "Ancienne liturgie latine d'Espagne (rit mozarabe)"
+ },
+ "latins/048": {
+  "langue": "latin",
+  "original": "Itaque convenit…",
+  "fr": "Il convient donc…",
+  "source": "Leçon (lectio) des matines de la Sainte Trinité, office d'Étienne de Liège ; Psallentes, H. Vanden Abeele, « De Liège : In festo sanctissimae Trinitatis » (Ricercar RIC 249, manuscrit de Saint-Bavon de Gand), piste « Ad Matutinum : Lectio. Itaque convenit » (2'37).",
+  "aVerifier": true,
+  "auteurDate": "Étienne de Liège, Xe s.",
+  "contexte": "Lecture chantée des matines de la Sainte Trinité, entre les répons, sur un ton de lecture.",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/068": {
+  "langue": "latin",
+  "original": "Salve, Regina, mater misericordiae,\nvita, dulcedo et spes nostra, salve.\n\nAd te clamamus,\nexsules filii Hevae.\n\nAd te suspiramus,\ngementes et flentes\nin hac lacrimarum valle.\n\nEia ergo, advocata nostra,\nillos tuos misericordes oculos\nad nos converte.\n\nEt Iesum, benedictum fructum ventris tui,\nnobis post hoc exsilium ostende.\n\nO clemens, o pia,\no dulcis Virgo Maria.",
+  "fr": "Salut, ô Reine, mère de miséricorde,\nnotre vie, notre douceur et notre espérance, salut.\n\nVers toi nous crions,\nenfants d’Ève exilés.\n\nVers toi nous soupirons,\ngémissant et pleurant\ndans cette vallée de larmes.\n\nÔ toi, notre avocate,\ntourne vers nous\ntes regards miséricordieux.\n\nEt Jésus, le fruit béni de ton sein,\nmontre-le-nous après cet exil.\n\nÔ clémente, ô bonne,\nô douce Vierge Marie.",
+  "source": "Antienne à la Mère de Dieu « Salve Regina » (XIᵉ siècle), ton simple",
+  "auteurDate": "Antienne anonyme, XIe s.",
+  "contexte": "Antienne à la Mère de Dieu chantée à la fin de l'office du soir (complies) en Occident, de la Trinité à l'Avent : « Salut, ô Reine, mère de miséricorde ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/069": {
+  "langue": "latin",
+  "original": "Gloria, laus et honor tibi sit, Rex Christe Redemptor,\nCui puerile decus prompsit Hosanna pium.\n\nIsrael es tu Rex, Davidis et inclyta proles,\nNomine qui in Domini, Rex benedicte, venis.\n\nCoetus in excelsis te laudat caelicus omnis,\nEt mortalis homo, et cuncta creata simul.\n\nPlebs Hebraea tibi cum palmis obvia venit;\nCum prece, voto, hymnis, adsumus ecce tibi.\n\nHi tibi passuro solvebant munia laudis;\nNos tibi regnanti pangimus ecce melos.\n\nHi placuere tibi, placeat devotio nostra;\nRex bone, Rex clemens, cui bona cuncta placent.",
+  "fr": "Gloire, louange et honneur à toi, Christ Roi et Rédempteur,\nÀ qui les enfants adressèrent leur pieux Hosanna.\n\nTu es le Roi d'Israël, illustre descendant de David,\nRoi béni, toi qui viens au nom du Seigneur.\n\nToute l'assemblée céleste te loue dans les hauteurs,\nEt avec elle, l'homme mortel et toute la création.\n\nLe peuple hébreu vint à ta rencontre avec des palmes ;\nAvec prières, vœux et hymnes, nous voici devant toi.\n\nIls t'offraient leurs louanges tandis que tu allais souffrir ;\nNous, nous chantons pour toi qui règnes désormais.\n\nIls t'ont plu, que notre dévotion te plaise également ;\nBon Roi, Roi clément, toi qui aimes tout ce qui est bon.",
+  "source": "Gloria, laus et honor, Chœur grégorien de Paris ; texte de saint Théodulf d'Orléans (IXe s.)",
+  "auteurDate": "Saint Théodulf d'Orléans (vers 750-820), IXe s. ; chant grégorien",
+  "contexte": "Hymne de la procession du dimanche des Rameaux : on accompagne le Christ qui entre à Jérusalem, comme les enfants qui l'acclamaient avec des palmes en chantant « Hosanna ».",
+  "rite": "Ancienne liturgie romaine"
+ },
+ "latins/070": {
+  "langue": "latin",
+  "original": "Ave Maria, gratia plena,\nDominus tecum.\nBenedicta tu in mulieribus,\net benedictus fructus ventris tui, Iesus.\n\nSancta Maria, Mater Dei,\nora pro nobis peccatoribus,\nnunc et in hora mortis nostrae.\n\nAmen.",
+  "fr": "Je vous salue, Marie, pleine de grâce ;\nLe Seigneur est avec vous.\nVous êtes bénie entre toutes les femmes,\nEt Jésus, le fruit de vos entrailles, est béni.\n\nSainte Marie, Mère de Dieu,\nPriez pour nous, pauvres pécheurs,\nMaintenant et à l'heure de notre mort.\n\nAmen.",
+  "source": "Ave Maria, chant grégorien, premier mode (Luc 1, 28 et 1, 42)",
+  "auteurDate": "Anonyme ; salutations de Luc 1, 28 et 1, 42, seconde partie développée au Moyen Âge",
+  "contexte": "Prière à la Vierge Marie, qui reprend les salutations de l'ange Gabriel et d'Élisabeth, puis demande son intercession. Elle peut être chantée à l'offertoire ou à la communion, et dans la prière mariale personnelle.",
+  "rite": "Ancienne liturgie romaine"
+ }
+}

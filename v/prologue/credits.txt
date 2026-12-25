@@ -1,0 +1,8 @@
+Icônes des stories « Prologue d'Ohrid » (toutes du domaine public, recadrées)
+12-23 Prophète Daniel : v/bible/livres-at/daniel.jpg (crédit dans bible/edition-ancien.js)
+12-24 Saint Joseph le Fiancé, vers 1850 : https://commons.wikimedia.org/wiki/File:St_Joseph_with_Jesus.jpg
+12-25 Nativité : v/bible/partage/nativite.jpg (voir v/bible/partage/credits.txt)
+12-26 Synaxe de la Mère de Dieu, fin XVIIe s. : https://commons.wikimedia.org/wiki/File:Sobor_Bogorodici_XVII.jpg
+12-27 Annonciation, Emmanuel Tzanfournaris, vers 1600 : v/bible/scenes/annonciation.jpg (crédit dans bible/scenes.js)
+12-28 Adoration des Mages, Ioannis Permeniatis, XVIe s. : https://commons.wikimedia.org/wiki/File:Permeniatis_Ioannis_-_The_Adoration_of_the_Magi_-_Google_Art_Project.jpg
+12-29 Sainte Rencontre : v/fetes/rencontre.jpg
