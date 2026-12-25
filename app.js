@@ -2409,7 +2409,7 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
     <div class="dp-corr" id="dp-corr" role="alert" hidden></div>
     <button class="dp-envoi${creer ? '' : ' dp-second'}" id="dpc-ok">${mail ? 'Renvoyer l’e-mail' : creer ? 'Créer mon compte' : 'Se connecter'}</button>
     ${creer ? '<button class="dp-envoi dp-second" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>' : ''}
-    <button class="${vue === 'connexion' ? 'dp-envoi dp-second' : 'dp-lien'}" id="dpc-autre">${mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
+    <button class="${vue === 'connexion' ? 'dp-envoi' : 'dp-lien'}" id="dpc-autre">${mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
     ${creer || mail ? '' : '<a class="dp-lien dp-lien2" href="https://doxologie.fr/fr/compte/mot-de-passe-oublie" target="_blank" rel="noopener">Mot de passe oublié ?</a>'}</div>`, f => {
     c = IN.captcha($('#dpc-c', f), j => { jetonC = j; }, v => { caseVue = v; });
     const val = s => ($(s, f)?.value || '').trim(), ok = $('#dpc-ok', f), z = $('#dp-corr', f);
