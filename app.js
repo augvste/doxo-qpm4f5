@@ -2401,10 +2401,11 @@ function connecteDp() {
 /* une seule feuille pour se connecter, créer un compte (vue « creer ») et attendre l'e-mail de confirmation (vue « mail ») */
 function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
   let jetonC = '', c = null, caseVue = false;
-  const creer = vue === 'creer', mail = vue === 'mail';
+  const creer = vue === 'creer', mail = vue === 'mail', titreC = creer ? 'Créer un compte' : 'Se connecter';
+  const priere = !!suite || ['prieres', 'priez'].includes(route.nom);   /* l'image de la prière ne sert que dans l'espace de prière */
   const deuxCases = `<label class="cpt-case"><input type="checkbox" id="dpc-lu"><span>J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la <a href="https://doxologie.fr/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
     <label class="cpt-case"><input type="checkbox" id="dpc-acc"><span>J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.</span></label>`;
-  feuille((mail ? popRond('Vérifiez vos e-mails', 'lettre', 'bleu') : popPhoto(creer ? 'Créer un compte' : 'Se connecter', 'foret')) + `<div class="dp-form">
+  feuille((mail ? popRond('Vérifiez vos e-mails', 'lettre', 'bleu') : priere ? popPhoto(titreC, 'foret') : popBanniere(titreC)) + `<div class="dp-form">
     ${mail ? `<p class="dp-intro">Un lien de confirmation a été envoyé à cette adresse :</p><p class="dp-intro"><b>${esc(o.email)}</b></p><p class="dp-intro">Touchez ce lien, puis revenez ici pour vous connecter. Pensez aux indésirables.</p>`
       : `${o.note || creer || suite ? `<p class="dp-intro">${o.note || (creer ? 'Gratuit. Le même compte marche sur doxologie.fr.' : 'Un compte Doxologie est demandé pour prier, demander ou signaler. Lire reste libre.')}</p>` : ''}
     ${creer ? '<label for="dpc-p">Prénom</label><input id="dpc-p" type="text" maxlength="40" autocomplete="given-name" placeholder="Séraphim">' : '<button class="dp-envoi" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>'}
@@ -4017,6 +4018,9 @@ const ICO_POP = {
   bulle: '<path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/>', cadenas: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/>', porte: '<path d="M4 10v4h3l7 4V6l-7 4zM17.5 9.5a4 4 0 010 5"/>', points: '<path d="M6 12h.1M12 12h.1M18 12h.1" stroke-width="3"/>'
 };
 const popX = `<button class="pop-x" data-ferme aria-label="Fermer">${I.croix}</button>`;
+/* bannière animée (les écrans de l'app qui défilent, comme en tête de l'App Store) : fenêtres du compte ouvertes hors de l'espace de prière.
+   Le départ suit l'horloge : en passant de « Créer un compte » à « Se connecter », le défilement continue sans sauter */
+const popBanniere = titre => `<div class="pop-tete pop-photo pop-ban"><div class="ban-f" aria-hidden="true"><div class="ban-c" style="--t:-${(performance.now() / 1000).toFixed(2)}s">${[1, 2, 3, 4, 5, 6].map(n => `<div><img src="v/banniere/${n}.webp?1" alt=""><img src="v/banniere/${n}.webp?1" alt=""></div>`).join('')}</div></div><h2>${titre}</h2>${popX}</div>`;
 const popPhoto = (titre, photo, grand) => `<div class="pop-tete pop-photo${grand ? ' pop-grand' : ''}" data-photo="${photo}"><img src="v/priez-${photo}.webp" alt=""><h2>${titre}</h2>${popX}</div>`;
 const popRond = (titre, ico, ton, html) => `<div class="pop-tete pop-centre">${html || `<span class="pop-rond" data-ton="${ton}">${sv(ICO_POP[ico], 28)}</span>`}<h2>${titre}</h2>${popX}</div>`;
 const popIco = (ico, ton) => `<i class="pop-ico" data-ton="${ton}">${sv(ICO_POP[ico], 20)}</i>`;

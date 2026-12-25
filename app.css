@@ -6280,3 +6280,15 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 /* mise en place de l’état de départ, sans mouvement (voir continuerHeros) */
 :is(.bu-ferme,.bu-ouvert) .iph-bu{transition:none}
 .dp-form input:disabled{opacity:.4}
+
+/* bannière animée des fenêtres du compte (popBanniere) : colonnes d'écrans inclinées, une monte, la suivante descend */
+.pop-photo.pop-ban{height:210px;background:#0b0b0c}
+.ban-f{position:absolute;inset:0 1px 3px;overflow:hidden}   /* s'arrête avant le bord : sinon un trait clair apparaît sous la bannière */
+.ban-c{position:absolute;left:50%;top:50%;display:flex;gap:9px;width:573px;height:600px;margin:-300px 0 0 -286px;transform:rotate(-14deg)}
+.ban-c>div{flex:none;width:88px;height:1200px;animation:ban-monte 44s linear var(--t,0s) infinite;will-change:transform}
+.ban-c>div:nth-child(even){animation-direction:reverse}
+.ban-c>div:nth-child(3n){animation-duration:52s}
+.app .ban-c img{position:static;display:block;width:88px;height:600px;object-fit:fill}
+@keyframes ban-monte{to{transform:translateY(-600px)}}
+.pop-photo.pop-ban::after{inset:-1px -1px -2px;background:linear-gradient(rgba(8,8,10,.3),rgba(8,8,10,.12) 40%,rgba(8,8,10,.9) 94%,#0b0b0c)}
+@media (prefers-reduced-motion:reduce){.ban-c>div{animation-play-state:paused}}
