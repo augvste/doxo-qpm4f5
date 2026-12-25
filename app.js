@@ -2234,7 +2234,7 @@ const ETATS_DP = { attente: 'En cours de relecture', refusee: 'Non publiée' };
 function carteDemande(d) {
   const cat = sujetDe(d), defunt = cat === 'defunt', r = rappelDuJour(d), conf = confDemande(d);
   return `<article class="dp-c" data-sujet="${cat}" data-id="${d.id}">
-    <div class="dp-h">${photoDemande(d)}<div><b>${d.d ? 'Vous' : d.de ? `<span class="dp-qui">${esc(d.de)}</span>` : 'Anonyme'}</b><p>${d.d ? 'Votre demande' : d.srv ? 'Demande une prière' : '<span>Demande une prière</span> · <span>Exemple</span>'}</p></div><span class="dp-s">${defunt ? 'Défunt' : SUJETS_DP[cat]}</span>${d.srv && !d.d ? `<button class="dp-sig" data-act="dp-signaler-${d.id}" aria-label="Signaler cette demande">${sv('<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>', 20)}</button>` : ''}</div>
+    <div class="dp-h">${photoDemande(d)}<div><b>${d.d ? 'Vous' : d.de ? `<span class="dp-qui">${esc(d.de)}</span>` : 'Anonyme'}</b><p>${d.d ? (d.de ? 'Votre demande' : 'Votre demande anonyme') : d.srv ? 'Demande une prière' : '<span>Demande une prière</span> · <span>Exemple</span>'}</p></div><span class="dp-s">${defunt ? 'Défunt' : SUJETS_DP[cat]}</span>${d.srv && !d.d ? `<button class="dp-sig" data-act="dp-signaler-${d.id}" aria-label="Signaler cette demande">${sv('<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>', 20)}</button>` : ''}</div>
     <div class="${r ? 'dp-veil' : 'dp-pour'}">${r ? '<img src="v/priez-veilleuse.jpg" alt="">' : ''}<h2>${titreDemande(d)}</h2>${r ? `<p>${ordinal(r)} jour après son décès</p>` : conf ? `<p>${esc(conf)}</p>` : ''}</div>
     ${d.t ? `<p class="dp-txt">${esc(d.t)}</p>` : ''}
     ${defunt && d.deces && !r ? joursHtml(d) : ''}
@@ -2318,8 +2318,12 @@ const majDemandes = () => { const z = $('#dp-liste'); if (z) z.innerHTML = htmlD
 /* héros de la page Prières : l'image de l'assemblée en prière. Il reste en place pendant que la suite de la page monte par-dessus,
    et se floute à mesure (iphDefilement) */
 /* « petit » : le même héros en tête de la page des intentions, image et verset exactement au même endroit, sans la phrase ni le bouton */
+/* buissons découpés dans la même illustration, posés devant : fermés sur la page Prières, ils s'écartent en ouvrant les intentions
+   (g et d : à gauche et à droite ; 1 : derrière, 2 : devant ; les plans de derrière sont l'autre buisson, retourné) */
+const BUISSONS = [['d1', 'g'], ['g1', 'd'], ['d2', 'd'], ['g2', 'g']].map(([c, i]) => `<img class="iph-bu bu-${c}" src="v/priez-buisson-${i}.webp" alt="">`).join('');
 function herosIntentions(petit) {
   return `<section class="iph${petit ? ' iph-petit' : ''}"><div class="iph-c"><img class="iph-i" src="v/priez-foret.webp" alt="">
+    ${BUISSONS}
     <div class="iph-t">
       <h1>« Priez les uns pour les autres »</h1>
       <p>Jacques 5, 16</p>
@@ -2369,12 +2373,14 @@ function feuilleDemande() {
     <textarea id="dp-t" rows="2" maxlength="240" placeholder="Que demander au Seigneur ?"></textarea>
     <label for="dp-de">De la part de</label>
     <input id="dp-de" type="text" maxlength="30" autocomplete="off" placeholder="Votre prénom (facultatif)" value="${etat.compte ? esc(etat.compte.prenom || '') : ''}">
+    <label class="cpt-case"><input type="checkbox" id="dp-anon"><span>Demander anonymement, sans mon prénom ni ma photo</span></label>
     <p>${enLigne() ? 'Le prénom suffit, sans nom de famille. La demande est relue, puis visible de tous pendant 40 jours.' : 'Le prénom suffit, sans nom de famille. Dans ce prototype, la demande reste sur votre téléphone.'}</p>
     <div class="dp-corr" id="dp-corr" role="alert" hidden></div>
     <button class="dp-envoi" data-act="dp-deposer">Déposer ma demande</button></div>`, f => {
     const ty = $('#dp-type', f), suj = $('#dp-suj', f);
     const maj = () => { const defunt = ty.value === 'defunt'; $('.dp-form', f).dataset.type = ty.value; $('[data-pour]', f).hidden = !defunt;
       $('#dp-t', f).placeholder = defunt ? 'Quelques mots (facultatif)' : 'Que demander au Seigneur ?'; };
+    $('#dp-anon', f).addEventListener('change', e => { $('#dp-de', f).disabled = e.target.checked; });
     ty.addEventListener('change', () => { if (ty.value === 'defunt') suj.value = 'deces'; else if (suj.value === 'deces') suj.value = ''; maj(); });
     suj.addEventListener('change', () => { ty.value = suj.value === 'deces' ? 'defunt' : 'vivant'; maj(); });
   });
@@ -2477,7 +2483,7 @@ async function envoyerDemande(n) {
   z.hidden = true; b.disabled = true; b.textContent = 'Vérification…';
   const finir = () => { b.disabled = false; b.textContent = 'Déposer ma demande'; };
   try {
-    const r = await IN.deposer({ type: n.type, nom: n.nom, conf: n.conf, cat: n.cat || null, deces: n.deces || null, de: n.de, avatar: imageSaint(etat.compte && etat.compte.patron) ? etat.compte.patron : '', texte: n.t });
+    const r = await IN.deposer({ type: n.type, nom: n.nom, conf: n.conf, cat: n.cat || null, deces: n.deces || null, de: n.de, avatar: n.de && imageSaint(etat.compte && etat.compte.patron) ? etat.compte.patron : '', texte: n.t });
     if (r.etat === 'corriger') { finir(); z.innerHTML = `<b>À corriger</b>${r.motifs.map(m => `<span>${CORRIGER_DP[m] || 'Reformulez votre demande.'}</span>`).join('')}`; z.hidden = false; return voirCorr(z); }
     dpFiltre = 'mes'; dp.mes = null; majDemandes(); chargerDemandes();
     if (r.etat === 'detresse') return feuilleDetresse(r.gardee);
@@ -2539,7 +2545,7 @@ function actionDemande(a) {
     if (defunt && v('deces') > ilYa(0)) return manque('deces', 'La date du décès est dans le futur');
     if (!defunt && !v('suj')) return manque('suj', 'Choisissez un sujet');
     if (!defunt && !v('t')) return manque('t', 'Écrivez d’abord votre intention');
-    const n = { id: 'd' + Date.now(), type, nom: v('nom'), conf: v('conf'), de: v('de'), t: v('t'), d: Date.now() };
+    const n = { id: 'd' + Date.now(), type, nom: v('nom'), conf: v('conf'), de: c('anon').checked ? '' : v('de'), t: v('t'), d: Date.now() };
     if (defunt) n.deces = v('deces'); else n.cat = v('suj');
     if (enLigne()) return envoyerDemande(n);
     const l = [n, ...lire('demandes', [])];
@@ -5034,6 +5040,8 @@ function continuerHeros(s, nv, retourArr) {
   $$('.iph-d,.iph-b', hn).forEach(x => retourArr ? x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 200, easing: 'ease-out', fill: 'backwards' })
     : x.animate([{ opacity: 1, visibility: 'visible' }, { opacity: 0, visibility: 'visible' }], { duration: 240, easing: 'ease-out' }));
   hn.animate([{ height: a + 'px' }, { height: b + 'px' }], { duration: D, easing: doux });
+  /* les buissons partent de l'état de la page quittée, puis s'écartent (ou se referment au retour) */
+  const depart = retourArr ? 'bu-ouvert' : 'bu-ferme'; hn.classList.add(depart); hn.offsetWidth; hn.classList.remove(depart);
   p.classList.add('part'); p.animate([{ transform: 'none' }, { transform: `translateY(${H - a + 90}px)` }], { duration: D, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).onfinish = fini;
   if (plus && !retourArr) plus.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 340, fill: 'backwards' });
 }

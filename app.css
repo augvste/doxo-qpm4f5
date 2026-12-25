@@ -6263,3 +6263,19 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .pop-photo[data-photo="foret"] img{inset:auto;left:0;top:-155px;width:184%;max-width:none;height:auto}
 .pop-photo.pop-grand[data-photo="foret"] img{top:-145px}
 .pop-photo[data-photo="foret"]:has(+.dp-form[data-type]) img{top:-162px}
+/* buissons devant la personne en prière : ils couvrent un peu le bas du personnage, et s'écartent sur la page des intentions */
+.iph-bu{position:absolute;z-index:-1;max-width:none;height:auto;pointer-events:none;transform-origin:50% 70%;transition:transform 1.25s cubic-bezier(.5,.04,.18,1);will-change:transform}
+.bu-g2{left:-22%;width:84%;top:calc(var(--iht) + 118px)}
+.bu-d2{left:36%;width:88%;top:calc(var(--iht) + 122px)}
+.bu-g1,.bu-d1{transition-duration:1.5s}
+.bu-g1{left:-52%;width:92%;top:calc(var(--iht) + 96px);transform:scaleX(-1);filter:brightness(.8)}
+.bu-d1{left:62%;width:80%;top:calc(var(--iht) + 104px);transform:scaleX(-1);filter:brightness(.8)}
+:is(.iph-petit:not(.bu-ferme),.bu-ouvert) .bu-g2{transform:translateX(-36%) rotate(-5deg)}
+:is(.iph-petit:not(.bu-ferme),.bu-ouvert) .bu-d2{transform:translateX(33%) rotate(5deg)}
+:is(.iph-petit:not(.bu-ferme),.bu-ouvert) .bu-g1{transform:translateX(-13%) rotate(-3deg) scaleX(-1)}
+:is(.iph-petit:not(.bu-ferme),.bu-ouvert) .bu-d1{transform:translateX(12%) rotate(3deg) scaleX(-1)}
+.iph-c::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 52%,rgba(16,26,23,.5) 66%,rgba(16,26,23,.7) 84%)}
+@media (prefers-reduced-motion:reduce){.iph-bu{transition:none}}
+/* mise en place de l’état de départ, sans mouvement (voir continuerHeros) */
+:is(.bu-ferme,.bu-ouvert) .iph-bu{transition:none}
+.dp-form input:disabled{opacity:.4}
