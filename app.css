@@ -5319,9 +5319,9 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 :root:is([data-dx="sombre"],[data-dx="profond"]) .app #defile .sec-verset .vj .vj-b .vj-go{background:#fff;color:#141416}
 
 /* héros de l'accueil : noms des saints de nouveau en Cormorant SC (demandé le 23 décembre 2026), tailles d'avant le 22 décembre */
-.app .heros2 .bloc:not(.bloc-bible) h1 em{font-family:"cormorant-sc",var(--ital)!important;font-weight:500!important;font-size:44px!important;line-height:1.05!important;letter-spacing:0!important}
-.app .heros2 .bloc:not(.bloc-bible) h1 em.nom-long{font-size:33px!important}
-.app .heros2 .bloc:not(.bloc-bible) h1 em.nom-tres-long{font-size:32px!important}
+.app .heros2 .bloc:not(.bloc-bible) h1 em{font-family:"cormorant-sc",var(--ital)!important;font-weight:500!important;font-size:58px!important;line-height:.98!important;letter-spacing:0!important}
+.app .heros2 .bloc:not(.bloc-bible) h1 em.nom-long{font-size:46px!important}
+.app .heros2 .bloc:not(.bloc-bible) h1 em.nom-tres-long{font-size:42px!important}
 
 /* accueil : boutons ronds du bloc « Verset du jour » quand le Prologue est disponible */
 .app #defile .sec-verset .vj .vj-b .vj-rond{flex:none;width:44px}
