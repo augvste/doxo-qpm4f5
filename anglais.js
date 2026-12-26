@@ -75,7 +75,7 @@ window.EN = { t: {
   /* vies des saints */
   'Vies': 'Lives', 'des saints': 'of the saints', 'Vies des saints': 'Lives of the saints', 'Synaxaire': 'Synaxarion', 'Saints Gaulois': 'Saints of Gaul',
   'Synaxaire du père Macaire de Simonos-Pétra': 'Synaxarion of Father Macarius of Simonopetra', 'Les Petits Bollandistes': 'The Petits Bollandistes',
-  'Vie complète': 'Full life', 'Moine': 'Monk', 'Moine ·': 'Monk ·', 'Moines': 'Monks', 'Moniale': 'Nun', 'Martyr': 'Martyr', 'Martyre': 'Martyr', 'Hiérarque': 'Hierarch',
+  'Vie complète': 'Full life', 'Autres vies à lire': 'More lives to read', 'Hiéromartyr': 'Hieromartyr', 'Moine': 'Monk', 'Moine ·': 'Monk ·', 'Moines': 'Monks', 'Moniale': 'Nun', 'Martyr': 'Martyr', 'Martyre': 'Martyr', 'Hiérarque': 'Hierarch',
   'Juste': 'Righteous', 'Évêque': 'Bishop', 'Évêques': 'Bishops', 'Évêque et confesseur': 'Bishop and confessor', 'Prophète': 'Prophet', 'Apôtre': 'Apostle',
   'Vénérable Père': 'Venerable Father', 'Favori': 'Favourite', 'Dans vos favoris': 'In your favourites', 'Partager': 'Share', 'Taille du texte': 'Text size',
   'Extrait du': 'Excerpt from the', 'du hiéromoine Macaire de Simonos Pétra': 'by Hieromonk Macarius of Simonopetra', 'Tome 2 · Novembre – Décembre': 'Volume 2 · November – December',
@@ -421,7 +421,7 @@ r: [
   [/^Étape (\d+) sur (\d+)$/, 'Stop $1 of $2'], [/^(\d+) étapes? parcourues?$/, '$1 stops completed'], [/^Il y a (\d+) jours$/, '$1 days ago'],
   [/^(\d+) saints fêtés ce jour$/, '$1 saints celebrated today'],
   [/^(\d+) min de lecture$/, '$1 min read'],
-  [/^Fêté le /, 'Feast day: '], [/ · Fêté le /, ' · Feast day: '],
+  [/^Fêtée? le /, 'Feast day: '], [/ · Fêtée? le /, ' · Feast day: '],
   [/^Saints de (novembre|.+)$/, 'Saints of $1'], [/^Saints d’(.+)$/, 'Saints of $1'],
   [/^(\d+) vies dans cette sélection$/, '$1 lives in this selection'],
   [/^Chapitre (\d+) · verset (\d+)$/, 'Chapter $1 · verse $2'], [/^(\d+) chapitre sur (\d+)$/, 'Chapter $1 of $2'],
@@ -457,7 +457,7 @@ r: [
 
 /* Contenus (vies, prières, introductions…) : en/<groupe>.js, chargés seulement en anglais (fin de index.html), fabriqués par outils/anglais.js.
    Chaque traduction y est rangée sous l'empreinte de son texte français : si le français change, l'app montre de nouveau le français. */
-EN.versionEn = 10;
+EN.versionEn = 11;
 EN.d = {};
 EN.ajouter = o => Object.assign(EN.d, o);
 EN.empreinte = s => { /* cyrb53 */

@@ -79,7 +79,272 @@ const SAINTS = {
     resume: true, voirAussi: ['vsevolod', 'diodore']
   },
   vsevolod: { nomHeros: 'Saint Vsévolod de Pskov', nom: 'Saint Vsévolod (Gabriel) de Pskov', type: 'Prince', fete: '27 novembre', image: 'v/c-vsevolod.webp', extrait: 'Prince de Novgorod chassé par la population en 1136, il se retira à Pskov, dont il devint le prince puis le saint patron. Il mourut en 1138.' },
-  diodore: { nomHeros: 'Saint Diodore', nom: 'Saint Diodore, Higoumène de la Colline Saint-Georges', type: 'Moine', fete: '27 novembre', image: 'v/c-diodore.webp', extrait: 'Moine russe (1580-1633), il fonda et bâtit l’ermitage de la Colline Saint-Georges, près d’Olonets.' }
+  diodore: { nomHeros: 'Saint Diodore', nom: 'Saint Diodore, Higoumène de la Colline Saint-Georges', type: 'Moine', fete: '27 novembre', image: 'v/c-diodore.webp', extrait: 'Moine russe (1580-1633), il fonda et bâtit l’ermitage de la Colline Saint-Georges, près d’Olonets.' },
+  /* ajoutés le 26 décembre 2026 : vies rédigées par Doxologie d'après la tradition, à relire ; icônes et crédits dans v/saints/ */
+  barbe: {
+    "nomHeros": "Sainte Barbe",
+    "nom": "Sainte Barbe",
+    "type": "Martyre",
+    "fete": "4 décembre",
+    "image": "v/saints/barbe.webp",
+    "medaillon": "v/saints/m-barbe.webp",
+    "extrait": "Enfermée par son père dans une tour, elle y fit percer une troisième fenêtre pour confesser la Sainte Trinité.",
+    "lettrine": "F",
+    "vie": [
+      "ille unique d’un riche païen nommé Dioscore, Barbe vécut, selon la tradition, à Héliopolis, à la fin du IIIᵉ siècle ou au début du IVᵉ. Son père, jaloux de sa beauté, la tenait enfermée dans une haute tour. En contemplant de là le ciel et la terre, elle comprit que les idoles ne pouvaient en être les auteurs, et se mit à chercher le vrai Dieu.",
+      "Instruite dans la foi par des chrétiens, elle reçut le baptême en secret. Son père faisait alors bâtir un bain éclairé par deux fenêtres ; en son absence, elle en fit ouvrir une troisième, et lui expliqua à son retour que trois lumières éclairent l’âme : le Père, le Fils et le Saint-Esprit.",
+      "Furieux, Dioscore la livra lui-même au gouverneur. Ni les promesses ni les tortures ne purent la faire renier le Christ, et une chrétienne nommée Julienne, touchée par son courage, voulut partager son sort. Barbe fut décapitée de la main de son propre père, que la foudre frappa peu après.",
+      "On l’invoque pour être préservé de la mort soudaine et ne pas quitter ce monde sans confession ni communion. Les mineurs, les artilleurs et les pompiers l’ont prise pour patronne."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "lucie",
+      "georges",
+      "etienne"
+    ]
+  },
+  sabbas: {
+    "nomHeros": "Saint Sabbas le Sanctifié",
+    "nom": "Saint Sabbas le Sanctifié",
+    "type": "Moine",
+    "fete": "5 décembre",
+    "image": "v/saints/sabbas.webp",
+    "medaillon": "v/saints/m-sabbas.webp",
+    "extrait": "Père des moines du désert de Judée, il fonda la Grande Laure, où l’on prie sans interruption depuis plus de quinze siècles.",
+    "lettrine": "N",
+    "vie": [
+      "é en 439 en Cappadoce, Sabbas fut confié tout enfant à des parents qui se disputaient son héritage. Las de ces querelles, il entra vers l’âge de huit ans dans un monastère voisin. On raconte qu’un jour, tenté de cueillir une pomme avant l’heure du repas, il la jeta à terre et résolut de ne plus jamais en manger.",
+      "À dix-huit ans, il partit pour Jérusalem. Saint Euthyme le Grand, le trouvant trop jeune pour le désert, l’envoya d’abord au monastère de saint Théoctiste, où il servit humblement ses frères. Il obtint plus tard de vivre en solitaire, puis s’établit dans une grotte des gorges du Cédron.",
+      "Des disciples l’y rejoignirent en grand nombre : ainsi naquit, vers 483, la Grande Laure. Ordonné prêtre malgré lui, il fut placé à la tête de tous les ermites de Palestine, et fonda d’autres monastères, des hospices et des hôpitaux. Il se rendit deux fois à Constantinople pour défendre auprès des empereurs la foi du concile de Chalcédoine et les pauvres de son pays.",
+      "Il s’endormit dans le Seigneur en 532, à plus de quatre-vingt-dix ans. Le typikon qui porte le nom de son monastère a marqué les offices de toute l’Église orthodoxe. Emportées à Venise, ses reliques ont été rendues à la Laure en 1965 ; des moines y vivent encore aujourd’hui."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "pacome",
+      "danielStylite",
+      "alypios"
+    ]
+  },
+  nicolas: {
+    "nomHeros": "Saint Nicolas de Myre",
+    "nom": "Saint Nicolas de Myre",
+    "type": "Hiérarque",
+    "fete": "6 décembre",
+    "image": "v/saints/nicolas.webp",
+    "medaillon": "v/saints/m-nicolas.webp",
+    "extrait": "Évêque de Myre en Lycie, il secourait les pauvres en secret et défendait les innocents : l’un des saints les plus aimés de toute l’Église.",
+    "lettrine": "N",
+    "vie": [
+      "é à Patare, en Lycie, dans la seconde moitié du IIIᵉ siècle, Nicolas perdit jeune ses parents et distribua aux pauvres l’héritage qu’ils lui laissaient. Apprenant qu’un homme ruiné s’apprêtait à livrer ses trois filles à la prostitution, il jeta de nuit, par la fenêtre, une bourse d’or pour doter l’aînée, puis fit de même pour les deux autres. Surpris par le père, il lui fit promettre de n’en rien dire.",
+      "Devenu archevêque de Myre, il fut, selon la tradition, emprisonné pour la foi pendant la persécution de Dioclétien, puis libéré sous saint Constantin. La tradition le compte aussi parmi les Pères du concile de Nicée, en 325, où fut confessée la divinité du Fils de Dieu contre Arius.",
+      "Il arrêta de sa main l’épée du bourreau levée sur trois innocents, apparut en songe à l’empereur pour sauver trois officiers condamnés à tort, délivra sa ville de la famine et secourut des marins dans la tempête : c’est pourquoi les voyageurs et les gens de mer l’invoquent.",
+      "Il s’endormit dans le Seigneur un 6 décembre, vers le milieu du IVᵉ siècle. Un baume parfumé coule de ses reliques, transportées en 1087 à Bari, en Italie, où l’on vient les vénérer du monde entier. L’Église lui consacre chaque jeudi, avec les saints apôtres."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "spyridon",
+      "ambroise",
+      "ignace"
+    ]
+  },
+  ambroise: {
+    "nomHeros": "Saint Ambroise de Milan",
+    "nom": "Saint Ambroise de Milan",
+    "type": "Hiérarque",
+    "fete": "7 décembre",
+    "image": "v/saints/ambroise.webp",
+    "medaillon": "v/saints/m-ambroise.webp",
+    "extrait": "Gouverneur acclamé évêque alors qu’il n’était pas encore baptisé, il tint tête aux empereurs et baptisa saint Augustin.",
+    "lettrine": "F",
+    "vie": [
+      "ils d’un haut fonctionnaire de l’Empire, Ambroise naquit à Trèves vers 340. Il devint avocat, puis gouverneur de la région de Milan. En 374, à la mort de l’évêque, orthodoxes et ariens se disputaient l’élection ; Ambroise vint à l’église apaiser la foule. Une voix d’enfant s’écria, dit-on : « Ambroise évêque ! », et tout le peuple reprit ce cri.",
+      "Il n’était encore que catéchumène et tenta de se dérober. Il fut pourtant baptisé, puis sacré évêque quelques jours plus tard. Il donna ses biens aux pauvres et à l’Église, étudia les Pères grecs, et sa porte resta ouverte à tous. Il fit fondre des vases sacrés pour racheter des captifs.",
+      "Il refusa de livrer une basilique aux ariens malgré les soldats de l’impératrice Justine : enfermé avec son peuple, il le fit chanter des hymnes et des psaumes en deux chœurs. En 390, après le massacre de Thessalonique, il interdit la communion à l’empereur Théodose jusqu’à ce qu’il ait fait pénitence publiquement.",
+      "Ses homélies ouvrirent le cœur du jeune Augustin, qu’il baptisa dans la nuit de Pâques 387. Il s’endormit dans le Seigneur à l’aube du Samedi saint, le 4 avril 397. L’Église le fête le jour de son sacre."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "nicolas",
+      "ignace",
+      "sebastien"
+    ]
+  },
+  danielStylite: {
+    "nomHeros": "Saint Daniel le Stylite",
+    "nom": "Saint Daniel le Stylite",
+    "type": "Moine",
+    "fete": "11 décembre",
+    "image": "v/saints/danielStylite.webp",
+    "medaillon": "v/saints/m-danielStylite.webp",
+    "extrait": "Disciple de saint Syméon, il vécut trente-trois ans sur une colonne près de Constantinople, priant pour la ville et conseillant les empereurs.",
+    "lettrine": "D",
+    "vie": [
+      "ès avant sa naissance, au début du Vᵉ siècle, sa mère longtemps stérile l’avait promis à Dieu. Originaire de la région de Samosate, en Syrie, Daniel entra au monastère à l’âge de douze ans. Lors d’un voyage avec son higoumène, il rencontra saint Syméon le Stylite, qui le fit monter jusqu’à lui et le bénit.",
+      "Parti pour Jérusalem, il fut détourné de sa route et envoyé vers Constantinople. Il y vécut environ neuf ans en reclus, au bord du Bosphore. Après la mort de saint Syméon, dont il reçut le manteau, il monta à son tour sur une colonne, exposé au vent, au gel et au soleil.",
+      "Il y demeura trente-trois ans. Ordonné prêtre par le patriarche sans descendre de sa colonne, il enseignait la foule, guérissait les malades et recevait les empereurs venus lui demander conseil. Il ne quitta sa colonne qu’une fois, pour défendre la foi de Chalcédoine contre l’usurpateur Basilisque, qui finit par se rétracter.",
+      "Il s’endormit dans le Seigneur en 493, après avoir laissé à ses disciples un court testament : garder l’humilité, l’obéissance et l’hospitalité, et ne jamais se séparer de l’Église, leur mère."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "alypios",
+      "sabbas",
+      "pacome"
+    ]
+  },
+  spyridon: {
+    "nomHeros": "Saint Spyridon de Trimythonte",
+    "nom": "Saint Spyridon de Trimythonte",
+    "type": "Hiérarque",
+    "fete": "12 décembre",
+    "image": "v/saints/spyridon.webp",
+    "medaillon": "v/saints/m-spyridon.webp",
+    "extrait": "Berger devenu évêque, il garda ses brebis et sa simplicité, et confessa la Sainte Trinité au concile de Nicée.",
+    "lettrine": "B",
+    "vie": [
+      "erger de l’île de Chypre, Spyridon vivait simplement, marié et père d’une fille nommée Irène. Sa maison était ouverte aux étrangers et aux pauvres. Après la mort de son épouse, sa charité le fit choisir comme évêque de Trimythonte ; il n’en continua pas moins à mener paître ses brebis, vêtu comme un paysan et coiffé du bonnet de jonc tressé que montrent ses icônes.",
+      "On raconte que des voleurs entrés de nuit dans sa bergerie se trouvèrent liés par une force invisible. Au matin, il les délia par sa prière, les exhorta à gagner leur vie honnêtement, et leur donna un bélier pour qu’ils n’aient pas veillé en vain.",
+      "Selon la tradition, il prit part au concile de Nicée, en 325. Pour montrer comment Dieu est un en trois Personnes, il serra dans sa main une brique : le feu s’en éleva, l’eau s’en écoula, et l’argile resta dans sa paume. Un philosophe que nul n’avait pu convaincre se rendit alors à la foi.",
+      "Il s’endormit dans le Seigneur vers 348. Son corps, demeuré entier, repose depuis le XVᵉ siècle dans l’île de Corfou, dont il est le protecteur ; on le porte en procession dans la ville plusieurs fois par an."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "nicolas",
+      "ambroise",
+      "ignace"
+    ]
+  },
+  lucie: {
+    "nomHeros": "Sainte Lucie de Syracuse",
+    "nom": "Sainte Lucie de Syracuse",
+    "type": "Martyre",
+    "fete": "13 décembre",
+    "image": "v/saints/lucie.webp",
+    "medaillon": "v/saints/m-lucie.webp",
+    "extrait": "Jeune fille de Syracuse, elle donna sa dot aux pauvres et confessa le Christ devant le gouverneur ; son nom évoque la lumière.",
+    "lettrine": "J",
+    "vie": [
+      "eune fille d’une noble famille de Syracuse, en Sicile, Lucie avait promis en secret de consacrer sa vie au Christ. Sa mère Eutychie, qui l’ignorait, l’avait fiancée à un païen. Comme Eutychie souffrait depuis des années d’une perte de sang, toutes deux se rendirent à Catane pour prier au tombeau de sainte Agathe.",
+      "Lucie y vit en songe la sainte martyre, qui lui annonça la guérison de sa mère et son propre combat. Eutychie, guérie, laissa sa fille libre de suivre sa vocation, et elles distribuèrent aux pauvres les biens réservés à la dot.",
+      "Le fiancé, dépité, la dénonça comme chrétienne au gouverneur Paschase, pendant la persécution de Dioclétien. Condamnée à être livrée à la débauche, elle devint si lourde, dit la tradition, que ni les soldats ni des bœufs ne purent la déplacer ; le feu ne lui fit aucun mal. Elle mourut par l’épée, vers 304.",
+      "Son nom vient du mot latin qui signifie « lumière ». Vénérée en Orient comme en Occident, elle est invoquée par ceux qui souffrent des yeux."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "barbe",
+      "sebastien",
+      "etienne"
+    ]
+  },
+  danielProphete: {
+    "nomHeros": "Saint Daniel le Prophète",
+    "nom": "Saint Daniel le Prophète",
+    "type": "Prophète",
+    "fete": "17 décembre",
+    "image": "v/saints/danielProphete.webp",
+    "medaillon": "v/saints/m-danielProphete.webp",
+    "extrait": "Déporté à Babylone, il resta fidèle à Dieu à la cour des rois ; jeté dans la fosse aux lions, il en sortit sans blessure.",
+    "lettrine": "D",
+    "vie": [
+      "escendant de la tribu de Juda, Daniel fut emmené captif à Babylone, encore adolescent, avec Ananias, Azarias et Misaël. Choisis pour servir à la cour du roi Nabuchodonosor, les quatre jeunes gens refusèrent les mets de la table royale pour ne pas transgresser la Loi, et se contentèrent de légumes et d’eau ; leur visage n’en fut que plus beau.",
+      "Dieu lui donna l’intelligence des songes. Il révéla au roi le rêve de la grande statue, brisée par une pierre détachée de la montagne sans aucune main. Les Pères y ont vu le Christ, né de la Vierge sans semence humaine, dont le royaume n’aura pas de fin. Tout jeune encore, il avait sauvé la chaste Suzanne, accusée à tort par deux vieillards.",
+      "Sous le roi Darius, des jaloux firent interdire toute prière adressée à un autre qu’au roi. Daniel continua de prier trois fois par jour, les fenêtres ouvertes vers Jérusalem. Jeté dans la fosse aux lions, il en sortit indemne, car Dieu avait fermé la gueule des bêtes.",
+      "Il contempla dans une vision le Fils de l’homme venant sur les nuées du ciel, à qui fut donné un règne éternel : le Seigneur Jésus s’est appliqué ces paroles à lui-même. L’Église fête Daniel avec les trois jeunes gens de la fournaise, peu avant la Nativité qu’il annonça."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "david",
+      "etienne",
+      "ignace"
+    ]
+  },
+  sebastien: {
+    "nomHeros": "Saint Sébastien",
+    "nom": "Saint Sébastien",
+    "type": "Martyr",
+    "fete": "18 décembre",
+    "image": "v/saints/sebastien.webp",
+    "medaillon": "v/saints/m-sebastien.webp",
+    "extrait": "Officier de la garde impériale, il soutenait en secret les chrétiens emprisonnés ; percé de flèches, il revint confesser sa foi devant l’empereur.",
+    "lettrine": "O",
+    "vie": [
+      "fficier de la garde impériale à Rome, à la fin du IIIᵉ siècle, Sébastien avait la confiance de l’empereur Dioclétien. Chrétien en secret, il se servait de sa charge pour visiter les prisonniers, les nourrir et les encourager à tenir bon. Par sa parole et ses guérisons, il amena à la foi des gardiens, des magistrats et leurs familles.",
+      "Dénoncé, il comparut devant l’empereur, qui lui reprocha son ingratitude. Il répondit qu’il n’avait cessé de prier le vrai Dieu pour le salut de l’Empire. On l’attacha à un poteau, et des archers le percèrent de flèches, puis le laissèrent pour mort.",
+      "Une veuve chrétienne, Irène, vint de nuit pour l’ensevelir et le trouva vivant ; elle le soigna chez elle. À peine guéri, au lieu de fuir, il alla se placer sur le passage de l’empereur et lui reprocha son injustice envers les chrétiens. Dioclétien le fit battre à mort, vers 288.",
+      "Son corps, jeté dans un égout, fut retrouvé par une chrétienne nommée Lucine et enterré dans les catacombes de la voie Appienne, où s’élève la basilique qui porte son nom."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "georges",
+      "lucie",
+      "etienne"
+    ]
+  },
+  ignace: {
+    "nomHeros": "Saint Ignace d’Antioche",
+    "nom": "Saint Ignace d’Antioche",
+    "type": "Hiéromartyr",
+    "fete": "20 décembre",
+    "image": "v/saints/ignace.webp",
+    "medaillon": "v/saints/m-ignace.webp",
+    "extrait": "Conduit à Rome pour y être livré aux bêtes, il écrivit en chemin sept lettres qui comptent parmi les plus anciens trésors de l’Église.",
+    "lettrine": "S",
+    "vie": [
+      "uccesseur des apôtres à la tête de l’Église d’Antioche, Ignace se donnait à lui-même le nom de « Théophore », celui qui porte Dieu. Une ancienne tradition voit en lui l’enfant que le Seigneur plaça au milieu de ses disciples, et en fait, avec saint Polycarpe de Smyrne, un disciple de saint Jean le Théologien.",
+      "Arrêté sous l’empereur Trajan, au début du IIᵉ siècle, il fut condamné à être livré aux bêtes à Rome. Enchaîné à dix soldats, il traversa l’Asie Mineure ; à chaque étape, les Églises envoyaient leurs évêques et leurs fidèles le saluer.",
+      "En chemin, il écrivit sept lettres : à six Églises et à saint Polycarpe. Il y exhorte les chrétiens à rester unis autour de leur évêque et à se rassembler pour l’Eucharistie, qu’il appelle « remède d’immortalité ». Aux Romains, il demanda de ne rien tenter pour le sauver : « Je suis le froment de Dieu », leur dit-il, moulu par la dent des bêtes pour devenir un pain pur du Christ.",
+      "Il souffrit le martyre dans l’amphithéâtre, vers 107. Les fidèles recueillirent les quelques ossements que les lions avaient laissés, et les rapportèrent à Antioche comme un trésor."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "etienne",
+      "ambroise",
+      "nicolas"
+    ]
+  },
+  naum: {
+    "nomHeros": "Saint Naum d’Ohrid",
+    "nom": "Saint Naum d’Ohrid",
+    "type": "Moine",
+    "fete": "23 décembre",
+    "image": "v/saints/naum.webp",
+    "medaillon": "v/saints/m-naum.webp",
+    "extrait": "Disciple des saints Cyrille et Méthode, il porta l’Évangile aux Slaves dans leur langue et fonda un monastère au bord du lac d’Ohrid.",
+    "lettrine": "C",
+    "vie": [
+      "ompagnon des saints Cyrille et Méthode, Naum les suivit dans leur mission auprès des Slaves de Moravie. Il travailla avec eux à traduire les Écritures et les offices, pour que ces peuples puissent prier Dieu dans leur propre langue.",
+      "Après la mort de saint Méthode, en 885, ses disciples furent persécutés par le clergé germanique, emprisonnés, puis chassés. Naum gagna la Bulgarie avec saint Clément et saint Angélaire. Le prince Boris les reçut avec joie, et Naum y enseigna plusieurs années l’écriture slavonne et la foi.",
+      "Il rejoignit ensuite saint Clément dans la région d’Ohrid et prit sa suite auprès des élèves. Vers 905, il bâtit au bord du lac un monastère dédié aux saints archanges, où il devint moine et passa ses dernières années dans la prière.",
+      "Il s’endormit dans le Seigneur le 23 décembre 910. Son tombeau se trouve toujours dans l’église du monastère qui porte son nom. On y vient de tous les Balkans demander la guérison, surtout pour les malades de l’esprit. Il est aussi fêté le 20 juin."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "sabbas",
+      "pacome",
+      "nicolas"
+    ]
+  },
+  etienne: {
+    "nomHeros": "Saint Étienne",
+    "nom": "Saint Étienne, Premier Martyr",
+    "type": "Martyr",
+    "fete": "27 décembre",
+    "image": "v/saints/etienne.webp",
+    "medaillon": "v/saints/m-etienne.webp",
+    "extrait": "L’un des sept premiers diacres, il fut le premier à donner sa vie pour le Christ, en priant pour ceux qui le lapidaient.",
+    "lettrine": "Q",
+    "vie": [
+      "uand les disciples se multiplièrent à Jérusalem, les apôtres demandèrent de choisir sept hommes pour le service des tables et des veuves. Étienne fut le premier d’entre eux, « homme plein de foi et d’Esprit Saint ». Il accomplissait de grands prodiges parmi le peuple, et nul ne pouvait résister à la sagesse de ses paroles.",
+      "Accusé par de faux témoins d’avoir blasphémé contre le Temple et contre Moïse, il fut traîné devant le Sanhédrin, et tous virent son visage semblable à celui d’un ange. Il leur rappela l’histoire du peuple de Dieu depuis Abraham, et leur reprocha d’avoir, comme leurs pères, résisté à l’Esprit Saint et mis à mort le Juste.",
+      "Levant les yeux, il vit la gloire de Dieu et Jésus debout à la droite du Père. On l’entraîna hors de la ville pour le lapider, tandis que les témoins déposaient leurs vêtements aux pieds d’un jeune homme appelé Saul, le futur apôtre Paul. À genoux, il pria pour ses bourreaux : « Seigneur, ne leur impute pas ce péché », et s’endormit.",
+      "Ses reliques furent retrouvées en 415 près de Jérusalem, puis portées à Constantinople. Son récit se lit aux chapitres 6 et 7 des Actes des Apôtres. L’Église le fête au troisième jour de la Nativité : le premier des martyrs auprès du Sauveur nouveau-né."
+    ],
+    "resume": true,
+    "voirAussi": [
+      "ignace",
+      "sebastien",
+      "barbe"
+    ]
+  }
 };
 
 const GAULOIS = [

@@ -1,0 +1,85 @@
+Icônes des saints ajoutés le 26 décembre 2026 (Wikimedia Commons, choisies dans icones-decembre/)
+
+barbe.jpg : Sainte Barbe
+  Fichier : Varvara icon.jpg
+  Auteur : AnonymousUnknown author
+  Date : 15th centurydate QS:P,+1450-00-00T00:00:00Z/7, Novgorod
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:Varvara_icon.jpg
+
+sabbas.jpg : Saint Sabbas le Sanctifié
+  Fichier : Савва Освященный.jpg
+  Auteur : Неизвестный иконописец XIV века.
+  Date : 14th centurydate QS:P,+1350-00-00T00:00:00Z/7
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%B2%D0%B2%D0%B0_%D0%9E%D1%81%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9.jpg
+
+nicolas.jpg : Saint Nicolas de Myre
+  Fichier : Святой Николай Чудотворец, Юго-запад России, 19 век.jpg
+  Auteur : Unknown authorUnknown author
+  Date : 19th centurydate QS:P,+1850-00-00T00:00:00Z/7
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%A7%D1%83%D0%B4%D0%BE%D1%82%D0%B2%D0%BE%D1%80%D0%B5%D1%86,_%D0%AE%D0%B3%D0%BE-%D0%B7%D0%B0%D0%BF%D0%B0%D0%B4_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8,_19_%D0%B2%D0%B5%D0%BA.jpg
+
+ambroise.jpg : Saint Ambroise de Milan
+  Fichier : Unknown artist St Ambrose of Milan capella palatina palazzo dei normann a palermo palermo sicily italy circa 1140.jpg
+  Auteur : Unknown authorUnknown author
+  Date : circa 1140date QS:P,+1140-00-00T00:00:00Z/9,P1480,Q5727902
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:Unknown_artist_St_Ambrose_of_Milan_capella_palatina_palazzo_dei_normann_a_palermo_palermo_sicily_italy_circa_1140.jpg
+
+danielStylite.jpg : Saint Daniel le Stylite
+  Fichier : Spas na Ilyine - Stylite Daniel.jpg
+  Auteur : Theophanes the Greek
+  Date : 1378date QS:P571,+1378-00-00T00:00:00Z/9
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:Spas_na_Ilyine_-_Stylite_Daniel.jpg
+
+spyridon.jpg : Saint Spyridon de Trimythonte
+  Fichier : Saint Spyridon Icon.tif
+  Auteur : Unknown authorUnknown author
+  Date : between 1500 and 1600date QS:P,+1500-00-00T00:00:00Z/6,P1319,+1500-00-00T00:00:0
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:Saint_Spyridon_Icon.tif
+
+lucie.jpg : Sainte Lucie de Syracuse
+  Fichier : Sancta Lucia Ravenna.jpg
+  Auteur : Zairon
+  Date : 6th centurydate QS:P,+550-00-00T00:00:00Z/7
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:Sancta_Lucia_Ravenna.jpg
+
+danielProphete.jpg : Saint Daniel le Prophète
+  Fichier : Prophet Daniel пророк Даниил.jpg
+  Auteur : PravoslavnyChristianin
+  Date : 2023-09-13 14:53:06
+  Licence : CC0
+  Page : https://commons.wikimedia.org/wiki/File:Prophet_Daniel_%D0%BF%D1%80%D0%BE%D1%80%D0%BE%D0%BA_%D0%94%D0%B0%D0%BD%D0%B8%D0%B8%D0%BB.jpg
+
+sebastien.jpg : Saint Sébastien
+  Fichier : Agios Sevastianos Palermo.jpg
+  Auteur : Unknown authorUnknown author
+  Date : 12th centurydate QS:P,+1150-00-00T00:00:00Z/7
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:Agios_Sevastianos_Palermo.jpg
+
+ignace.jpg : Saint Ignace d’Antioche
+  Fichier : Ignatius of Antioch, Игнатий Богоносец.jpg
+  Auteur : Wikivorker
+  Date : 2021-04-17
+  Licence : CC0
+  Page : https://commons.wikimedia.org/wiki/File:Ignatius_of_Antioch,_%D0%98%D0%B3%D0%BD%D0%B0%D1%82%D0%B8%D0%B9_%D0%91%D0%BE%D0%B3%D0%BE%D0%BD%D0%BE%D1%81%D0%B5%D1%86.jpg
+
+naum.jpg : Saint Naum d’Ohrid
+  Fichier : St Naum of Ohrid, II half of XVI Century, St Mary Perivleptos Church.jpg
+  Auteur : Unknown authorUnknown author
+  Date : II half of XVI Century
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:St_Naum_of_Ohrid,_II_half_of_XVI_Century,_St_Mary_Perivleptos_Church.jpg
+
+etienne.jpg : Saint Étienne, Premier Martyr
+  Fichier : 37 Saint Stephen Icon from Saint Paraskevi Church in Adam.jpg
+  Auteur : Unknown authorUnknown author
+  Date : 1865
+  Licence : Public domain
+  Page : https://commons.wikimedia.org/wiki/File:37_Saint_Stephen_Icon_from_Saint_Paraskevi_Church_in_Adam.jpg

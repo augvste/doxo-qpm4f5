@@ -1195,7 +1195,8 @@ const ofH = t => t.replace(':', ' h ').trim().replace(/ h$/, ' h');
 /* Vie d'un saint (26 décembre 2026) : l'icône en grand se fond dans une nuit prise dans ses propres couleurs, le nom posé dessus ;
    puis une feuille claire (ou sombre) qui monte sur l'image et porte le texte.
    NUIT_SAINT : couleur de la nuit, et cadrage si besoin ; sans : gris nuit. flou : image trop petite ou sans visage, montrée seulement en fond flou ; bas : image en largeur, montrée moins haute */
-const NUIT_SAINT = { alexisUgine: ['#1d2226'], seraphim: ['#1a1d10'], david: ['#1f1730'], pacome: ['#12183a', '50% 0'], alypios: ['#1d1012'], nicon: ['#1c1810', '50% 0'], georges: ['#27130b'], innocent: ['#1e0f0d', '62% 0'], stylianos: ['#0f1a26'], jacquesPersan: ['#14161d', '48% 0', 'bas'], vsevolod: ['#2a1c08', '', 'flou'], diodore: ['#2a1812', '', 'flou'] };
+const NUIT_SAINT = { alexisUgine: ['#1d2226'], seraphim: ['#1a1d10'], david: ['#1f1730'], pacome: ['#12183a', '50% 0'], alypios: ['#1d1012'], nicon: ['#1c1810', '50% 0'], georges: ['#27130b'], innocent: ['#1e0f0d', '62% 0'], stylianos: ['#0f1a26'], jacquesPersan: ['#14161d', '48% 0', 'bas'], vsevolod: ['#2a1c08', '', 'flou'], diodore: ['#2a1812', '', 'flou'],
+  barbe: ['#2a1210', '50% 0'], sabbas: ['#17252b', '50% 0'], nicolas: ['#1c2416', '50% 0'], ambroise: ['#2a2010', '50% 0'], danielStylite: ['#2a1610', '50% 0'], spyridon: ['#132430', '50% 0'], lucie: ['#231d14', '50% 0'], danielProphete: ['#221a10', '50% 20%'], sebastien: ['#2a1c08', '50% 0'], ignace: ['#24140c', '50% 0'], naum: ['#1f1a0c', '50% 0'], etienne: ['#0f1f33', '50% 0'] };
 PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   if (!D.SAINTS[id]) id = 'alypios';
   const s = D.SAINTS[id], fav = etat.favoris.includes(id), [nuit, cadre, forme] = NUIT_SAINT[id] || ['#1b1b1e'], flou = forme === 'flou';
@@ -1216,7 +1217,7 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
     <div class="vq-tx pad">
       ${honneur ? `<p class="vq-honneur">${esc(honneur)}</p>` : ''}
       <h1 class="vq-nom${nom.length > 30 ? ' long' : nom.length > 15 ? ' moyen' : ''}">${esc(nom).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</h1>
-      <p class="vq-meta"><span>${esc(s.type)}${s.type ? ' · ' : ''}Fêté le ${esc(s.fete)}</span>${s.vie ? ` · <span>${minutes} min de lecture</span>` : ''}</p>
+      <p class="vq-meta"><span>${esc(s.type)}${s.type ? ' · ' : ''}${/^Sainte\b/.test(s.nom) ? 'Fêtée' : 'Fêté'} le ${esc(s.fete)}</span>${s.vie ? ` · <span>${minutes} min de lecture</span>` : ''}</p>
       <div class="vq-act">
         <button data-act="fav-${id}" aria-pressed="${fav}">${fav ? sv('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="currentColor"/>', 18) : I.coeur}${fav ? 'Dans vos favoris' : 'Favori'}</button>
         <button data-act="partager">${I.partage}Partager</button>
@@ -1236,6 +1237,12 @@ defile.addEventListener('scroll', () => { const h = route.nom === 'saint' && $('
 /* fine barre de progression de lecture sous la barre du haut */
 defile.addEventListener('scroll', () => { const b = $('.vi-progres i'); if (!b) return; const max = defile.scrollHeight - defile.clientHeight; b.style.transform = `scaleX(${max > 0 ? Math.min(1, defile.scrollTop / max) : 0})`; }, { passive: true });
 
+/* saints dont la vie est écrite et qui ne sont pas fêtés ce jour, dans l'ordre du calendrier à partir du jour affiché */
+const autresVies = duJour => {
+  const rang = f => { const [j, m] = f.split(' '); return MOIS_FETE.indexOf(m) * 31 + parseInt(j, 10); }, d = new Date(etat.jour + 'T12:00'), ici = d.getMonth() * 31 + d.getDate();
+  const dans = id => (rang(D.SAINTS[id].fete) - ici + 372) % 372;
+  return Object.keys(D.SAINTS).filter(id => D.SAINTS[id].vie && !duJour.includes(id)).sort((a, b) => dans(a) - dans(b));
+};
 /* Vie des saints du jour */
 PAGES.saints = { onglet: 'aujourdhui', haut: 'retour', rendre() {
   const j = jourDonnees(), s = D.SAINTS[j.une];
@@ -1260,7 +1267,8 @@ PAGES.saints = { onglet: 'aujourdhui', haut: 'retour', rendre() {
   <div class="seg vs-seg"><button data-act="ong-synaxaire" aria-pressed="${syn}">Synaxaire <em>(${nSyn})</em></button><button data-act="ong-gaulois" aria-pressed="${!syn}">Saints Gaulois <em>(${nGau})</em></button></div>
   ${syn ? '' : `<button class="gl-carte" data-go="gaules"><img src="v/gaules-carte.webp" alt=""><span class="in"><span class="sur">Collection</span><span class="t">Vies des saints<br>des Gaules</span></span></button>`}
   <p class="groupe-titre vs-source">${syn ? 'Synaxaire du père Macaire de Simonos-Pétra' : 'Les Petits Bollandistes'}</p>
-  ${syn ? lignesSyn : lignesGau}`;
+  ${syn ? lignesSyn : lignesGau}
+  ${syn ? `<p class="groupe-titre vs-source">Autres vies à lire</p><div class="liste blanche vs-liste">${autresVies(j.synaxaire.flat()).map(id => { const x = D.SAINTS[id]; return `<button class="ligne" data-go="saint-${id}">${medaillon(x)}<span class="t">${esc(x.nom)}<small>${esc(x.fete)}</small></span><span class="ch">${I.droite}</span></button>`; }).join('')}</div>` : ''}`;
 } };
 
 /* Vies des saints des Gaules (collection des Petits Bollandistes) */
@@ -3985,7 +3993,7 @@ const refV = (l, pre = 'Jean 1, ') => { const g = []; l.forEach(k => { const d =
 const nbCom = k => k > 13 ? 0 : k === 0 ? 18 : [0, 3, 5, 0, 2, 4, 0, 1, 6, 0, 3, 2, 0, 7][k % 14];
 const SAINTS_PATRONS = () => {
   const l = [];
-  Object.values(D.SAINTS).forEach(s => { const n = nomCourt(s.nom).replace(/^(Saint|Sainte|Ste?)\s+/, ''); if (!/ et /.test(n)) l.push([n === 'Séraphim' ? 'Séraphim de Sarov' : n, s.medaillon || '']); }); /* même nom que dans l'accueil (PATRONS_PROPOSES), sinon l'icône n'est pas retrouvée */
+  Object.values(D.SAINTS).forEach(s => { const n = nomCourt(s.nom).replace(/^(Saint|Sainte|Ste?)\s+/, ''); if (!/ et /.test(n)) l.push([{ 'Séraphim': 'Séraphim de Sarov', 'Nicolas': 'Nicolas de Myre' }[n] || n, s.medaillon || '']); }); /* même nom que dans l'accueil (PATRONS_PROPOSES), sinon l'icône n'est pas retrouvée */
   D.SAINTS_GAULOIS.forEach(s => s.image && l.push([s.nom.replace(/^(Saint|Sainte)\s+/, '').replace(/ de (Paris|Reims)$/, ''), s.image]));
   l.push(['Nicolas de Myre', 'v/m-nicolas.webp'], ['Irénée de Lyon', 'v/m-irenee.webp'], ['Pierre', 'v/livres/pierre.webp'], ['Paul', 'v/livres/paul.webp'], ['Jean le Théologien', 'v/livres/jean.webp']);
   l.push(['Basile le Grand', 'v/m-basle.webp'], ['Jean Chrysostome', 'v/m-chrysostome.webp'], ['Cyrille d’Alexandrie', 'v/m-cyrille.webp'], ['Augustin d’Hippone', 'v/m-augustin.webp']);
