@@ -1533,6 +1533,26 @@ const NATURES = [['ecriture', 'Saintes Écritures'], ['editorial', 'Contenus éd
 function sourcesDe(l) { const L = BI.livres[l] || {}, E = editionDe(l) || {};
   const textes = etat.langue1 === 'en' && l !== 'matthieu' ? [l === 'psaumesdesalomon' ? 'gray' : livreDe(l).groupe.nt ? 'webc' : 'brenton'] : L.textes || []; /* texte anglais : bible/en/ */
   return [...textes, E.source, ANC.livres[l] && (l === 'apocalypse' ? 'andre' : 'slavon'), ...(ANC.synopses[l] || []).map(k => ANC.textes[k].synopse)].filter(Boolean).map(k => BI.sources[k]); }
+/* traductions proposées pour un livre : une par langue, sous le nom de son édition (elle change selon le livre : Septante, Nouveau Testament…).
+   Pour en ajouter une : son texte dans bible/, sa source dans BIBLE.sources, son nom court ici */
+const NOMS_TRAD = { segond1910: ['Louis Segond', '1910'], giguet: ['Pierre Giguet', 'Septante, 1872'], viteau: ['Joseph Viteau', '1911'], libre: ['Bible libre pour le monde', 'Traduction provisoire'], manasse: ['Doxologie', 'Traduit du grec, à relire'],
+  brenton: ['Brenton', 'Septante, 1851'], webc: ['World English Bible', 'Édition classique'], gray: ['G. Buchanan Gray', '1913'] };
+const traductionsDe = (l, c) => { const F = (BI.livres[l] || {}).textes || [], fr = l === 'psautier' && c === 151 ? 'libre' : F[0], en = l === 'psaumesdesalomon' ? 'gray' : livreDe(l).groupe.nt ? 'webc' : 'brenton';
+  return [['fr', fr], ['en', en]].filter(([, k]) => NOMS_TRAD[k]).map(([g, k]) => ({ g, nom: NOMS_TRAD[k][0], sous: NOMS_TRAD[k][1] })); };
+const boutonTrad = (l, c) => { const T = traductionsDe(l, c), t = T.find(x => x.g === etat.langue1) || T[0]; return t ? `<button class="trad-b" data-act="traductions" aria-label="Changer de traduction">${esc(t.nom)}${sv('<path d="M8 10l4 4 4-4"/>', 14)}</button>` : ''; };
+/* la fenêtre : la langue d'abord, puis les traductions du livre dans cette langue */
+function choixTraduction() {
+  const [l, c] = lieuBible(), T = traductionsDe(l, c), g = T.some(t => t.g === etat.langue1) ? etat.langue1 : (T[0] || {}).g;
+  return `<p class="eb gris trad-t">Langue</p><div class="seg" style="margin:0;border:0">${T.map(t => `<button data-act="langue-bible-${t.g}" aria-pressed="${t.g === g}">${LANGUES1[t.g]}</button>`).join('')}</div>
+    <p class="eb gris trad-t">Traduction</p><div class="trad-l" role="radiogroup" aria-label="Traduction">${T.filter(t => t.g === g).map(t => `<button role="radio" aria-checked="true" data-act="traduction-${t.g}"><span><b>${esc(t.nom)}</b><small>${t.sous}</small></span>${sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20)}</button>`).join('')}</div>`;
+}
+function feuilleTraductions() { feuille(`${teteFeuille(esc(nomLivre(lieuBible()[0])), 'Langue et traduction', '')}<div id="trad-choix">${choixTraduction()}</div>`); }
+const nomTrad = () => (traductionsDe(...lieuBible()).find(t => t.g === etat.langue1) || {}).nom || '';
+function choisirTraduction(g) {
+  if (!LANGUES1[g]) return; etat.langue1 = g; ecrire('langue1', g); poserLangueBible();
+  const l = lieuBible()[0]; if (!livreCharge(l)) chargerTexte(l, () => { if (route.nom === 'bible') rendre(); });
+  rendre();
+}
 function feuilleSources(l) {
   const S = sourcesDe(l), E = editionDe(l) || {};
   pageBible(`${teteFeuille(esc(nomLivre(l)), 'Sources', '')}<div class="be-sources be-nt">${NATURES.map(([n, t]) => { const g = S.filter(s => s.nature === n); if (!g.length) return '';
@@ -1621,7 +1641,7 @@ function blocChapitre(l, c, o) {
     return (!k || h ? h + '<p class="bp">' : '') + v + (k + 1 === n || S.has(k + 1) ? '</p>' : ' ');
   }).join('');
   const Z = sceneDe(l, c) || (c === 1 && imageUn(l));
-  return `${Z ? `<div class="be-scene"><img src="${Z.src}" alt="${esc(X.t || nomLivre(l))}"${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}></div>` : ''}${X.t ? `<header class="pad be-tete be-nt${(editionDe(l) || {}).apotre ? ' be-trad' : ''}"><p>Chapitre ${c}</p><h1>${ty(X.t)}</h1></header>` : jean1 ? '' : `<header class="pad be-tete be-nt"><p>${esc(nomLivre(l))}</p><h1>${u} ${c}</h1></header>`}
+  return `${Z ? `<div class="be-scene"><img src="${Z.src}" alt="${esc(X.t || nomLivre(l))}"${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}></div>` : ''}${X.t ? `<header class="pad be-tete be-nt${(editionDe(l) || {}).apotre ? ' be-trad' : ''}"><p><span>Chapitre ${c}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${ty(X.t)}</h1></header>` : jean1 ? '' : `<header class="pad be-tete be-nt"><p><span>${esc(nomLivre(l))}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${u} ${c}</h1></header>`}
   <div class="pad versets bib-texte${o.para ? ' bib-para' : ''}${o.continu ? ' bib-continu' : ''}${trad ? ' bib-trad' : ''}" style="font-size:${etat.police + 2}px">${tAvant ? `<h3 class="be-inter">${ty(tAvant)}</h3>` : ''}${B.avant ? `<p class="bib-avant">${esc(B.avant)}</p>` : ''}${vs}</div>`;
 }
 /* Bible */
@@ -4370,8 +4390,8 @@ function feuilleReglagesBible(seul) {
     ${tit('Affichage')}<div class="rb-aff">${seg('aff', [['versets', 'Verset par verset'], ['para', 'En continu']], paraBloque() ? 'versets' : etat.bibAff).replace('<button data-v="para"', paraBloque() ? '<button data-v="para" disabled aria-disabled="true"' : '<button data-v="para"')}${paraBloque() ? '<p class="rg-note" style="margin:10px 6px 0">Avec une langue liturgique sous chaque verset, seul l’affichage verset par verset est possible.</p>' : ''}</div>
     ${tit('Fond de lecture')}
     <div class="fb-choix">${[['auto', 'Comme l’app'], ['blanc', 'Blanc'], ['creme', 'Crème'], ['sombre', 'Sombre'], ['noir', 'Noir']].map(([k, t]) => `<button data-fb="${k}" aria-pressed="${etat.fondBible === k}"><span class="fb-${k} fb-page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><small>${t}</small></button>`).join('')}</div>
-    ${tit('Langue du texte')}
-    <div class="rg-g rb-g">${liste('livre', 'Texte', 'langue1', Object.entries(LANGUES1), etat.langue1)}</div>
+    ${tit('Langue et traduction')}
+    <div class="rg-g rb-g">${liste('livre', 'Langue', 'langue1', Object.entries(LANGUES1), etat.langue1)}<div class="rg-l"><span class="rg-i">${sv(ICB.lignes, 17)}</span><span class="rg-t">Traduction</span><span class="rg-v" id="rb-trad">${esc(nomTrad())}</span></div></div>
     ${tit('Langues liturgiques')}
     <div class="rb-g rg-g">${liste('croix', 'Langue', 'liturg', [['aucune', 'Aucune'], ...Object.entries(LANGUES2)], etat.bilingue ? etat.langue2 : 'aucune')}${etat.bilingue ? liste('lignes', 'Présentation', 'liturgaff', [['sous', 'Sous chaque verset'], ['seule', 'Seule']], etat.latinSeul ? 'seule' : 'sous') : ''}</div>
     <p class="rg-note" style="margin:10px 6px 0">${etat.bilingue ? (etat.latinSeul ? `Le ${LANGUES2[etat.langue2].toLowerCase()} seul ; la traduction s’affiche en touchant un verset.` : `Le ${LANGUES2[etat.langue2].toLowerCase()} s’affiche sous chaque verset.`) : 'Affichez le grec, le slavon ou le latin à côté de la traduction.'}</p>
@@ -4825,7 +4845,10 @@ function action(a, el) {
   if (a === 'cherche-bible') return bibleChercheOuvrir();
   if (a === 'affichage') return feuilleAffichage();
   if (a === 'reglages-bible') return feuilleReglagesBible();
-  if (a.startsWith('langue1-')) { const l = a.slice(8); if (LANGUES1[l]) { etat.langue1 = l; ecrire('langue1', l); poserLangueBible(); } const ap = $('#fe #apercu'); if (ap) ap.textContent = APERCU[etat.langue1]; rendre(); return; }
+  if (a === 'traductions') return feuilleTraductions();
+  if (a.startsWith('traduction-')) { fermerFeuille(true); return choisirTraduction(a.slice(11)); }
+  if (a.startsWith('langue-bible-')) { choisirTraduction(a.slice(13)); const z = $('#trad-choix'); if (z) { $$('.seg button', z).forEach(b => b.setAttribute('aria-pressed', b.dataset.act === a)); const n = document.createElement('div'); n.innerHTML = choixTraduction(); $('.trad-l', z).replaceWith($('.trad-l', n)); } return; }
+  if (a.startsWith('langue1-')) { choisirTraduction(a.slice(8)); const ap = $('#fe #apercu'); if (ap) ap.textContent = APERCU[etat.langue1]; const n = $('#fe #rb-trad'); if (n) n.textContent = nomTrad(); return; }
   if (a.startsWith('liturg-')) { const l = a.slice(7); etat.bilingue = !!LANGUES2[l]; if (LANGUES2[l]) { etat.langue2 = l; ecrire('langue2', l); } else { etat.latinSeul = false; ecrire('latinSeul', false); } ecrire('bilingue', etat.bilingue); rendre(); majReglagesBible(); return; }
   if (a.startsWith('liturgaff-')) { etat.latinSeul = a.endsWith('seule'); ecrire('latinSeul', etat.latinSeul); rendre(); majReglagesBible(); return; }
   if (a === 'commentaires') { const l = selV().length ? selV() : [0]; etat.comSel = 0; etat.comFiltre = null; return aller('commentaires-' + l.join(',')); }

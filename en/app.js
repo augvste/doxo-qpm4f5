@@ -959,7 +959,15 @@ EN.ajouter({
 "1gb6w0vvyiy":"Saints of Gaul",
 "1yao4xeixhu":"the app",
 "41ixb8xer3":"Doxologie · the app",
-"1qkceshystz":"Feast day: 21 May, with Saint Constantine."
+"1qkceshystz":"Feast day: 21 May, with Saint Constantine.",
+"1d4d47yvjaw":"Translation",
+"2bc75gcjnml":"Change translation",
+"k43jyvd1u6":"Septuagint, 1872",
+"ns9y0vshwy":"Septuagint, 1851",
+"1qvmxc633fr":"Provisional translation",
+"wklgjnzmhx":"Translated from the Greek, to be reviewed",
+"1mx28qem31k":"Classic edition",
+"jtbm3kr256":"Language and translation"
 });
 Object.assign(EN.p, {
  "C’est aujourd’hui votre fête, saint {}": "Today is your feast day, Saint {}",

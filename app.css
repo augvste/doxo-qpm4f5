@@ -6292,3 +6292,13 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 @keyframes ban-monte{to{transform:translateY(-600px)}}
 .pop-photo.pop-ban::after{inset:-1px -1px -2px;background:linear-gradient(rgba(8,8,10,.3),rgba(8,8,10,.12) 40%,rgba(8,8,10,.9) 94%,#0b0b0c)}
 @media (prefers-reduced-motion:reduce){.ban-c>div{animation-play-state:paused}}
+
+/* Bible : traduction en cours, à droite du nom du livre ; toucher ouvre le choix */
+.be-tete>p:has(.trad-b){display:flex;align-items:center;justify-content:space-between;gap:12px}
+.app .trad-b{display:inline-flex;align-items:center;gap:3px;min-height:32px;margin:-6px 0;padding:0 0 0 8px;border:0;background:none;color:inherit;font:600 13px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;white-space:nowrap}
+.trad-l{border-radius:18px;background:var(--gris);overflow:hidden;margin-bottom:12px}
+.app .trad-l button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:64px;padding:12px 18px;border:0;background:none;color:var(--texte);text-align:left}
+.app .trad-l button+button{border-top:1px solid var(--trait)}
+.trad-l b{display:block;font-size:16px;font-weight:600}
+.trad-l small{display:block;margin-top:3px;font-size:13px;color:var(--doux)}
+.feuille .trad-t{margin:20px 4px 10px}
