@@ -457,7 +457,7 @@ r: [
 
 /* Contenus (vies, prières, introductions…) : en/<groupe>.js, chargés seulement en anglais (fin de index.html), fabriqués par outils/anglais.js.
    Chaque traduction y est rangée sous l'empreinte de son texte français : si le français change, l'app montre de nouveau le français. */
-EN.versionEn = 9;
+EN.versionEn = 10;
 EN.d = {};
 EN.ajouter = o => Object.assign(EN.d, o);
 EN.empreinte = s => { /* cyrb53 */

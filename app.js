@@ -1192,35 +1192,43 @@ function miniPlan([la, lo], coul) {
   return `<span class="pgl-carte"><span>${h}</span><i class="lm-pt" style="--c:${coul}"></i><small>© OpenStreetMap</small></span>`;
 }
 const ofH = t => t.replace(':', ' h ').trim().replace(/ h$/, ' h');
+/* Vie d'un saint (26 décembre 2026) : l'icône en grand se fond dans une nuit prise dans ses propres couleurs, le nom posé dessus ;
+   puis une feuille claire (ou sombre) qui monte sur l'image et porte le texte.
+   NUIT_SAINT : couleur de la nuit, et cadrage si besoin ; sans : gris nuit. flou : image trop petite ou sans visage, montrée seulement en fond flou ; bas : image en largeur, montrée moins haute */
+const NUIT_SAINT = { alexisUgine: ['#1d2226'], seraphim: ['#1a1d10'], david: ['#1f1730'], pacome: ['#12183a', '50% 0'], alypios: ['#1d1012'], nicon: ['#1c1810', '50% 0'], georges: ['#27130b'], innocent: ['#1e0f0d', '62% 0'], stylianos: ['#0f1a26'], jacquesPersan: ['#14161d', '48% 0', 'bas'], vsevolod: ['#2a1c08', '', 'flou'], diodore: ['#2a1812', '', 'flou'] };
 PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
-  const s = D.SAINTS[id] || D.SAINTS.alypios;
-  const fav = etat.favoris.includes(id);
-  /* titre en deux temps : le titre d'honneur en petites capitales, le nom en grand */
-  const nomS = enLangue(s.nom), m = nomS.match(/^(Our Venerable Father|Saint et juste|Saints?|Sainte|Vénérable Père|Vénérable Mère|Vénérables Pères|Le Bienheureux|La Bienheureuse|Bienheureux|Bienheureuse)\s+(.*)$/);
+  if (!D.SAINTS[id]) id = 'alypios';
+  const s = D.SAINTS[id], fav = etat.favoris.includes(id), [nuit, cadre, forme] = NUIT_SAINT[id] || ['#1b1b1e'], flou = forme === 'flou';
+  /* titre en deux temps : le titre d'honneur en petit, le nom en grand */
+  const nomS = enLangue(s.nom), m = nomS.match(/^(Our Venerable Father|Saint et Grand-Martyr|Saint et juste|Saints?|Sainte|Vénérable Père|Vénérable Mère|Vénérables Pères|Le Bienheureux|La Bienheureuse|Bienheureux|Bienheureuse)\s+(.*)$/);
   const honneur = m ? m[1] : '', nom = m ? m[2] : nomS;
-  const img = s.image ? `<div class="heros vi-heros"><img src="${s.image}" alt=""></div>` : `<div class="heros vi-heros" style="background:linear-gradient(160deg,#7c5a2a,#2b1d10)"><div class="lettre-fond" style="font-size:140px;background:none">${esc(nom[0])}</div></div>`;
   const mots = (s.vie || []).join(' ').split(/\s+/).length, minutes = Math.max(1, Math.round(mots / 200));
+  /* résumé en tête ; pas quand il n'est que le début du texte, coupé par « … » */
+  const chapeau = s.extrait && !(s.vie && s.extrait.endsWith('…')) ? s.extrait : '';
   const vie = s.vie ? `
-    <div class="lecture pad vi-texte" style="font-size:${etat.police + 2}px">${lettrine(s.lettrine, true)}<p>${esc(s.vie[0])}</p>${s.vie.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
-    <div class="vi-fin"><span class="lc-croix">✣</span>${s.source ? `<p class="vi-src">Extrait du <b>Synaxaire</b> du hiéromoine Macaire de Simonos Pétra</p>${s.sansTome ? '' : '<p class="vi-tome">Tome 2 · Novembre – Décembre</p>'}` : ''}</div>`
-    : `<div class="vi-vide pad"><span class="lc-croix">✣</span><p>La vie de ce saint sera bientôt disponible dans l’app.</p></div>`;
+    <div class="lecture pad vq-texte" style="font-size:${etat.police + 2}px">${lettrine(s.lettrine, true)}<p>${esc(s.vie[0])}</p>${s.vie.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    ${s.source ? `<div class="vi-fin vq-fin"><span class="lc-croix">✣</span><p class="vq-src">Extrait du <b>Synaxaire</b> du hiéromoine Macaire de Simonos Pétra</p>${s.sansTome ? '' : '<p class="vq-src">Tome 2 · Novembre – Décembre</p>'}</div>` : ''}`
+    : `<p class="pad vq-vide">La vie de ce saint sera bientôt disponible dans l’app.</p>`;
   const voir = (s.voirAussi || []).map(k => [k, D.SAINTS[k]]).filter(x => x[1]);
   return `<div class="vi-progres" data-fixe aria-hidden="true"><i></i></div>
-  ${img}
-  <div class="vi-tete pad">
-    <p class="vi-eb">${esc(s.type)}${s.type ? ' · ' : ''}Fêté le ${esc(s.fete)}</p>
-    ${honneur ? `<p class="vi-honneur">${esc(honneur)}</p>` : ''}
-    <h1 class="vi-nom">${esc(nom)}</h1>
-    ${s.vie ? `<p class="vi-duree">${sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 15)}${minutes} min de lecture</p>` : ''}
-    <div class="vi-actions">
-      <button class="vi-b${fav ? ' on' : ''}" data-act="fav-${id}" aria-pressed="${fav}">${fav ? sv('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="currentColor"/>', 18) : I.coeur}${fav ? 'Dans vos favoris' : 'Favori'}</button>
-      <button class="vi-b" data-act="partager">${I.partage}Partager</button>
+  <div class="vq${flou || !s.image ? ' vq-court' : ''}${forme ? ' vq-' + forme : ''}" style="--nuit:${nuit}">
+    ${s.image ? `<div class="heros vq-im"><img src="${s.image}" alt=""${cadre ? ` style="object-position:${cadre}"` : ''}></div>` : ''}
+    <div class="vq-tx pad">
+      ${honneur ? `<p class="vq-honneur">${esc(honneur)}</p>` : ''}
+      <h1 class="vq-nom${nom.length > 30 ? ' long' : nom.length > 15 ? ' moyen' : ''}">${esc(nom).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</h1>
+      <p class="vq-meta"><span>${esc(s.type)}${s.type ? ' · ' : ''}Fêté le ${esc(s.fete)}</span>${s.vie ? ` · <span>${minutes} min de lecture</span>` : ''}</p>
+      <div class="vq-act">
+        <button data-act="fav-${id}" aria-pressed="${fav}">${fav ? sv('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="currentColor"/>', 18) : I.coeur}${fav ? 'Dans vos favoris' : 'Favori'}</button>
+        <button data-act="partager">${I.partage}Partager</button>
+      </div>
     </div>
-    <div class="pr-filet"></div>
   </div>
+  <div class="vq-feuille">
+  ${chapeau ? `<p class="pad vq-chapeau">${esc(chapeau)}</p>` : ''}
   ${vie}
-  ${voir.length ? `<p class="rch-h vi-h">Fêtés le même jour <span>${voir.length}</span></p><div class="rch-g">${voir.map(([k, v]) => `<button class="vi-l" data-go="saint-${k}">${medaillon(v)}<span class="vi-lt">${esc(v.nom)}<small>${esc(v.type)} · ${esc(v.fete)}</small></span><span class="rg-ch">${sv('<path d="M9 6l6 6-6 6"/>', 15)}</span></button>`).join('')}</div>` : ''}
+  ${voir.length ? `<h2 class="pad vq-h">À lire aussi</h2><div class="vq-g">${voir.map(([k, v]) => { const im = (NUIT_SAINT[k] || [])[2] === 'flou' ? '' : v.image || v.medaillon; return `<button class="vq-c" data-go="saint-${k}" style="--nuit:${(NUIT_SAINT[k] || ['#1b1b1e'])[0]}">${im ? `<img src="${im}" alt="" loading="lazy">` : ''}<span><b>${esc(nomCourt(v.nom))}</b><small>${esc(v.fete)}</small></span></button>`; }).join('')}</div>` : ''}
   <div class="signaler" style="margin-top:34px"><button data-act="signaler">${I.drapeau}Signaler un bug ou une erreur</button></div>
+  </div>
   <button id="enhaut" data-fixe hidden data-act="haut" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:25;height:38px;padding:0 16px;border-radius:999px;background:var(--carte);box-shadow:var(--ombre);font-weight:600;color:var(--titre);display:inline-flex;align-items:center;gap:6px">${sv('<path d="M6 15l6-6 6 6"/>', 16)}En haut</button>`;
 } };
 /* fine barre de progression de lecture sous la barre du haut */

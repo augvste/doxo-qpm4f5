@@ -6301,3 +6301,44 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .trad-l button+button{border-top:1px solid var(--trait)}
 .trad-l b{display:block;font-size:16px;font-weight:600}
 .trad-l small{display:block;margin-top:3px;font-size:13px;color:var(--doux)}
+
+/* Vie d'un saint : icône fondue dans la nuit, nom en blanc, puis la feuille de lecture */
+.vq{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:624px;padding-bottom:56px;background:var(--nuit);overflow:hidden}
+.vq-court{min-height:400px;padding-top:120px}
+.app .vq-im{position:absolute;left:0;right:0;top:0;height:540px}
+.app .vq-im img{object-position:50% 0}
+.app .vq-im::after{display:none}
+.vq::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:var(--vqh,544px);background:linear-gradient(transparent 46%,color-mix(in srgb,var(--nuit) 55%,transparent) 66%,color-mix(in srgb,var(--nuit) 90%,transparent) 82%,var(--nuit) 97%)}
+.app .vq-flou .vq-im{height:100%}
+.vq-flou::after{height:auto;bottom:0;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);background:color-mix(in srgb,var(--nuit) 62%,transparent)}
+.vq-tx{position:relative;z-index:2;color:#fff}
+/* même titre que le héros de l'accueil : « SAINT » en petites capitales espacées, nom en Cormorant SC */
+.app .vq-honneur{margin:0;font:600 15px/1.08 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
+.app h1.vq-nom{margin:6px 0 0;font-family:"cormorant-sc",var(--ital)!important;font-weight:500!important;font-size:44px!important;line-height:1.02!important;letter-spacing:0!important;color:#fff}
+.app h1.vq-nom.moyen{font-size:38px!important}
+.app h1.vq-nom.long{font-size:30px!important;line-height:1.06!important}
+.app :is(.vq-honneur,.vq-nom){text-shadow:0 2px 20px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.45)}
+.app .vq-meta{margin:12px 0 0;font:500 14px/1.4 var(--sans);color:rgba(255,255,255,.8)}
+.vq-act{display:flex;gap:10px;margin-top:20px}
+.app .vq-act button{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);color:#fff;font:600 15px/1 var(--sans);white-space:nowrap}
+.app .vq-act button:active{transform:scale(.97)}
+.vq-act svg{width:18px;height:18px}
+.vq-feuille{position:relative;z-index:3;margin-top:-28px;padding-top:32px;border-radius:28px 28px 0 0;background:var(--fond)}
+.app .vq-chapeau{margin:0 0 26px;font:600 20px/1.4 var(--sans);letter-spacing:-.02em;color:var(--titre);text-wrap:pretty}
+.app .vq-texte{color:var(--texte)}
+.app .vq-texte p{margin-bottom:1.15em}
+.app .vq-fin{margin-top:14px}
+.app .vq-src{margin:4px 0 0;font:400 14px/1.45 var(--sans);color:var(--doux)}
+.app .vq-src b{font-weight:600;color:var(--titre)}
+.app .vq-vide{margin:0;font:400 16px/1.45 var(--sans);color:var(--doux)}
+.app .vq-h{margin:44px 0 14px;font:700 22px/1.2 var(--sans);letter-spacing:-.03em;color:var(--titre)}
+.vq-g{display:flex;gap:12px;padding:0 14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:14px}
+.vq-g::-webkit-scrollbar{display:none}
+.app .vq-c{position:relative;flex:1 0 156px;height:226px;padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--nuit);color:#fff;text-align:left;scroll-snap-align:start}
+.app .vq-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.vq-c::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,color-mix(in srgb,var(--nuit) 78%,transparent) 72%,var(--nuit))}
+.vq-c>span{position:absolute;z-index:1;left:14px;right:12px;bottom:14px}
+.vq-c b{display:block;font:600 16px/1.2 var(--sans);letter-spacing:-.015em}
+.vq-c small{display:block;margin-top:4px;font:400 13px/1.2 var(--sans);color:rgba(255,255,255,.78)}
+.vq-bas{--vqh:384px;min-height:500px}
+.app .vq-bas .vq-im{height:380px}

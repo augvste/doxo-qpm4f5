@@ -967,7 +967,8 @@ EN.ajouter({
 "1qvmxc633fr":"Provisional translation",
 "wklgjnzmhx":"Translated from the Greek, to be reviewed",
 "1mx28qem31k":"Classic edition",
-"jtbm3kr256":"Language and translation"
+"jtbm3kr256":"Language and translation",
+"1exlcnu5b8o":"Also worth reading"
 });
 Object.assign(EN.p, {
  "C’est aujourd’hui votre fête, saint {}": "Today is your feast day, Saint {}",
