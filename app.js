@@ -1936,10 +1936,10 @@ function feuillePartage(o) {
   if (!catPart(fond)) fond = 'livre'; /* fond retiré depuis */
   let cat = catPart(fond).id; const faites = new Map(), places = {};      /* images déjà fabriquées ; dernière place dans chaque catégorie */
   pageBible(`${teteFeuille('Verset', 'Partager', '')}
-    <label class="pt-format pt-fond"><span>Fond</span><b></b>${sv('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>', 18)}<select aria-label="Fond de l’image">${BIBLE.fondsPartage.map(c => `<option value="${c.id}">${nomFond(c)}</option>`).join('')}</select></label>
     <div class="pt-vue" data-glisse></div><p class="pt-nom" aria-live="polite"></p>
     <div class="seg pt-seg pt-style"><button data-style="dessous">Texte dessous</button><button data-style="degrade">Dégradé noir</button></div>
     <div class="pt-teintes" data-glisse><button data-teinte="auto" aria-label="Couleur d’origine" title="Couleur d’origine"></button>${COULEURS_PART.map(([c, n]) => `<button data-teinte="${c}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('')}<label class="pt-libre" aria-label="Choisir une autre couleur" title="Autre couleur"><input type="color" value="${teinte === 'auto' ? '#761932' : teinte}"></label></div>
+    <label class="pt-format pt-fond"><span>Fond</span><b></b>${sv('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>', 18)}<select aria-label="Fond de l’image">${BIBLE.fondsPartage.map(c => `<option value="${c.id}">${nomFond(c)}</option>`).join('')}</select></label>
     <label class="pt-format pt-taille"><span>Format</span><b></b>${sv('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>', 18)}<select aria-label="Format de l’image"><option value="story">9:16</option><option value="post">4:5</option></select></label>
     <div class="pt-b"><button class="pt-go" data-pt="partager" disabled>${I.partage}Partager</button><button data-pt="enregistrer" disabled>Enregistrer</button></div>`, f => {
     f.classList.add('feuille-partage');

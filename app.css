@@ -6363,4 +6363,4 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 /* mosaïques et liturgie : images chargées, voile plus sombre derrière le texte */
 .vp:is([data-photo^="mosaique"],[data-photo^="liturgie"])::before{background:linear-gradient(rgba(12,12,16,.5),rgba(12,12,16,.44) 24%,rgba(12,12,16,.6) 55%,rgba(12,12,16,.82))}
 .vp[data-photo^="liturgie"]::before{background:linear-gradient(rgba(12,10,8,.36),rgba(12,10,8,.26) 24%,rgba(12,10,8,.46) 55%,rgba(12,10,8,.8))}
-.pt-format.pt-fond{margin:2px 0 4px}
+.pt-format.pt-fond+.pt-format{margin-top:8px}
