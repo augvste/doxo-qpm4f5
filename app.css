@@ -6343,3 +6343,24 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .vq-feuille{min-height:100vh;box-shadow:0 -10px 30px -4px rgba(0,0,0,.42)} /* même ombre que la page Prières */
 :root[data-dx="sombre"] .vq-feuille{box-shadow:0 -10px 34px rgba(0,0,0,.72)}
 @media (prefers-reduced-motion:reduce){.app .vq-im img,.vq-tx{transform:none}}
+/* accueil : « Verset du jour » sur une grande photo (26 décembre 2026) ; remplace l'ancien bloc teinté (styles vj-) */
+.vp{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:330px;padding:16px;border-radius:28px;display:flex;flex-direction:column;background:#1d1a14;color:#fff;box-shadow:0 14px 34px -16px rgba(0,0,0,.45)}
+.vp-i{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.vp::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(14,11,8,.42),rgba(14,11,8,.12) 26%,rgba(14,11,8,.36) 52%,rgba(14,11,8,.8))}
+.vp:is([data-photo="4"],[data-photo="6"])::before{background:linear-gradient(rgba(40,22,26,.44),rgba(40,22,26,.24) 26%,rgba(38,20,26,.48) 52%,rgba(28,16,24,.82))}
+.vp-h{display:flex;align-items:center;gap:8px;margin-bottom:auto}
+.app #defile .vp-h small{flex:1;margin:0 0 0 4px;font-size:15px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:#fff}
+.vp-h button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.3,1.3,.4,1)}
+.vp-h button:active{transform:scale(.9)}
+.vp-h .vj-cop{position:relative;display:block;width:20px;height:20px}
+.app #defile .vp p{margin:34px 4px 0;font-family:var(--sans);font-size:25px;font-weight:600;line-height:1.24;letter-spacing:-.028em;color:#fff;text-wrap:pretty}
+.app #defile .vp p.vp-court{font-size:30px;line-height:1.16}
+.app #defile .vp p.vp-long{font-size:21px;line-height:1.3;letter-spacing:-.02em}
+.vp>b{margin:10px 4px 4px;font-size:15px;font-weight:500;color:rgba(255,255,255,.86)}
+.vp-go{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;margin-top:14px;border-radius:999px;background:#fff;color:#111;font-size:16px;font-weight:600;transition:transform .3s cubic-bezier(.3,1.3,.4,1)}
+.vp-go:active{transform:scale(.97)}
+.vp-go i{display:grid}.vp-go i svg{stroke-width:2.4}
+.vp-go.vj-fini{color:#fff;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .vp{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .vp-i{filter:brightness(.86)}
+@media (prefers-reduced-motion:reduce){.vp-h button,.vp-go{transition:none}}

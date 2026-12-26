@@ -1720,12 +1720,16 @@ const versetJour = iso => { const d = dateVerset(iso), G = prologueDe(cleJour(d)
   return { l, c, v, t, ref: `${l === 'psautier' ? 'Psaume' : nomLivre(l)} ${c}, ${v}` }; };
 /* méditation du jour terminée (dernier écran atteint) : gardé sur l'appareil, avec l'année ; le bouton de l'accueil est alors validé, et permet toujours de relire */
 const medFaite = k => lire('prlFini', {})[k] === new Date().getFullYear();
-/* accueil : icône entière du livre, référence en titre, verset en grand, boutons avec leur nom */
+/* accueil : une grande photo, qui change chaque jour (v/verset/, tirées de v/bible/partage/), le verset en blanc, et des boutons en verre */
+const PHOTOS_VERSET = 7;
 function blocVersetAccueil() {
-  const x = versetJour(), ic = ICONE_LIVRE[x.l];
+  const x = versetJour(), d = dateVerset(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % PHOTOS_VERSET + 1, fini = x.prologue && medFaite(x.prologue);
   const part = sv('<path d="M12 14.8V3.6M8.2 7.2L12 3.4l3.8 3.8"/><path d="M8.2 10.4h-.8a2.6 2.6 0 0 0-2.6 2.6v5a2.6 2.6 0 0 0 2.6 2.6h9.2a2.6 2.6 0 0 0 2.6-2.6v-5a2.6 2.6 0 0 0-2.6-2.6h-.8"/>', 20);
   const cop = `<i class="vj-cop" aria-hidden="true">${sv('<rect x="8.6" y="8.6" width="11.8" height="11.8" rx="3.4"/><path d="M15.4 5.4a2.9 2.9 0 0 0-2.8-1.8H6.8a3.2 3.2 0 0 0-3.2 3.2v5.8a2.9 2.9 0 0 0 1.8 2.8"/>', 20)}${sv('<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>', 20)}</i>`; /* deux carrés, puis une coche une fois copié */
-  return `<div class="lv-verset vj" data-ton="${tonDe(x.l)}"><div class="vj-h">${ic ? `<img src="v/livres/${ic}.webp" alt="" decoding="async" onerror="this.remove()">` : ''}<div><small>Verset du jour</small><b>${esc(x.ref)}</b></div><svg class="vj-gui" viewBox="0 0 44 34" aria-hidden="true"><path d="M18 2C8 5 1 13 1 23.500a8.500 8.500 0 1 0 8.500-8.500c-.6 0-1.200.1-1.800.2C9.200 11 13 7.600 18.800 5.400zM42 2C32 5 25 13 25 23.500a8.500 8.500 0 1 0 8.500-8.500c-.6 0-1.200.1-1.800.2C33.200 11 37 7.600 42.800 5.400z"/></svg></div><p><q>${esc(x.t)}</q></p><div class="vj-b">${x.prologue ? `<button class="vj-go vj-fl${medFaite(x.prologue) ? ' vj-fini' : ''}" data-go="prologue-${x.prologue}"><span>${medFaite(x.prologue) ? 'Méditation terminée' : 'Commencer à méditer'}</span><i aria-hidden="true">${sv(medFaite(x.prologue) ? '<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>' : '<path d="M9.5 6l6 6-6 6"/>', 16)}</i></button><button class="vj-rond" data-act="vj-partager" aria-label="Partager le verset">${part}</button><button class="vj-rond" data-act="vj-copier" aria-label="Copier le verset">${cop}</button>` : `<button class="vj-go" data-act="vj-partager">${part}Partager</button><button data-act="vj-copier">${cop}Copier</button>`}</div></div>`;
+  return `<div class="vp" data-photo="${n}"><img class="vp-i" src="v/verset/${n}.webp" alt="" decoding="async">
+    <div class="vp-h"><small>Verset du jour</small><button data-act="vj-partager" aria-label="Partager le verset">${part}</button><button data-act="vj-copier" aria-label="Copier le verset">${cop}</button></div>
+    <p class="${x.t.length > 130 ? 'vp-long' : x.t.length < 60 ? 'vp-court' : ''}">${esc(x.t)}</p><b>${esc(x.ref)}</b>
+    ${x.prologue ? `<button class="vp-go${fini ? ' vj-fini' : ''}" data-go="prologue-${x.prologue}">${fini ? `<i aria-hidden="true">${sv('<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>', 18)}</i>` : ''}<span>${fini ? 'Méditation terminée' : 'Commencer à méditer'}</span></button>` : ''}</div>`;
 }
 /* Prologue du jour en story plein écran, en fil continu : chaque toucher ajoute la suite sous le texte déjà lu ; on remonte librement
    (toucher ramène alors à l'endroit où l'on en était) et les barres du haut ne comptent que ce qui a été dévoilé.
