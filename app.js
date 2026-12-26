@@ -2456,15 +2456,15 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
     <label class="cpt-case"><input type="checkbox" id="dpc-acc"><span>J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.</span></label>${texteFr('J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la politique de confidentialité. J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.')}`;
   feuille((mail ? popRond('Vérifiez vos e-mails', 'lettre', 'bleu') : priere ? popPhoto(titreC, 'foret') : popBanniere(titreC)) + `<div class="dp-form">
     ${mail ? `<p class="dp-intro">Un lien de confirmation a été envoyé à cette adresse :</p><p class="dp-intro"><b>${esc(o.email)}</b></p><p class="dp-intro">Touchez ce lien, puis revenez ici pour vous connecter. Pensez aux indésirables.</p>`
-      : `${o.note || creer || suite ? `<p class="dp-intro">${o.note || (creer ? 'Gratuit. Le même compte marche sur doxologie.fr.' : 'Un compte Doxologie est demandé pour prier, demander ou signaler. Lire reste libre.')}</p>` : ''}
-    ${creer ? '<label for="dpc-p">Prénom</label><input id="dpc-p" type="text" maxlength="40" autocomplete="given-name" placeholder="Séraphim">' : '<button class="dp-envoi" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>'}
+      : `${o.note || creer || suite ? `<p class="dp-intro">${o.note || (creer ? 'Gratuit. Le même compte marche sur doxologie.fr.' : 'Un compte Doxologie est demandé pour publier dans l’espace de prières.')}</p>` : ''}
+    ${creer ? '<label for="dpc-p">Prénom</label><input id="dpc-p" type="text" maxlength="40" autocomplete="given-name" placeholder="Séraphim">' : '<button class="dp-envoi" id="dpc-a">' + ICO_APPLE + '<span>Continuer avec Apple</span></button><button class="dp-envoi" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>'}
     <label for="dpc-e">E-mail</label><input id="dpc-e" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.fr">
     <label for="dpc-m">Mot de passe</label><input id="dpc-m" type="password" autocomplete="${creer ? 'new-password' : 'current-password'}"${creer ? ' placeholder="8 caractères, lettres et chiffres"' : ''}>
     ${creer ? deuxCases : ''}`}
     <div class="dp-captcha" id="dpc-c"></div>
     <div class="dp-corr" id="dp-corr" role="alert" hidden></div>
     <button class="dp-envoi${creer ? '' : ' dp-second'}" id="dpc-ok">${mail ? 'Renvoyer l’e-mail' : creer ? 'Créer mon compte' : 'Se connecter'}</button>
-    ${creer ? '<button class="dp-envoi dp-second" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>' : ''}
+    ${creer ? '<button class="dp-envoi dp-second" id="dpc-a">' + ICO_APPLE + '<span>Continuer avec Apple</span></button><button class="dp-envoi dp-second" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>' : ''}
     <button class="${vue === 'connexion' ? 'dp-envoi' : 'dp-lien'}" id="dpc-autre">${mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
     ${creer || mail ? '' : '<a class="dp-lien dp-lien2" href="https://doxologie.fr/fr/compte/mot-de-passe-oublie" target="_blank" rel="noopener">Mot de passe oublié ?</a>'}</div>`, f => {
     c = IN.captcha($('#dpc-c', f), j => { jetonC = j; }, v => { caseVue = v; });
@@ -2472,7 +2472,7 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
     const faute = t => { z.textContent = t; z.hidden = !t; if (t) voirCorr(z); };
     const accepte = () => $('#dpc-lu', f).checked && $('#dpc-acc', f).checked;
     if (o.email && !mail) $('#dpc-e', f).value = o.email;
-    if (!mail) $('#dpc-g', f).onclick = () => { if (creer && !accepte()) return faute('Cochez les deux cases pour créer un compte.'); IN.google(creer).catch(direErreur); };
+    if (!mail) [['#dpc-a', IN.apple], ['#dpc-g', IN.google]].forEach(([b, aller]) => { $(b, f).onclick = () => { if (creer && !accepte()) return faute('Cochez les deux cases pour créer un compte.'); aller(creer).catch(direErreur); }; });
     $('#dpc-autre', f).onclick = () => feuilleConnexionDp(suite, vue === 'connexion' ? 'creer' : 'connexion', { email: mail ? o.email : val('#dpc-e') });
     const partir = async () => {
       if (ok.disabled) return;
@@ -2582,7 +2582,7 @@ async function prierServeur(id) {
   try { d.n = await IN.prier(id, oui); } catch (e) { d.priee = !oui; d.n = n; direErreur(e); }
   d.envoi = false; redessiner();
 }
-if (IN.actif) IN.retourGoogle.then(ok => { if (ok == null) return; if (ok) { connecteDp(); dire('Vous êtes connecté'); } else dire('La connexion avec Google n’a pas abouti'); });
+if (IN.actif) IN.retourGoogle.then(ok => { if (ok == null) return; if (ok) { connecteDp(); dire('Vous êtes connecté'); } else dire('La connexion n’a pas abouti'); });
 if (IN.actif && IN.retourMail) setTimeout(() => IN.retourMail === 'ok' ? feuilleConnexionDp(null, 'connexion', { note: 'Votre adresse est confirmée. Vous pouvez vous connecter.' }) : feuilleConnexionDp(null, 'connexion', { note: 'Ce lien a expiré ou a déjà servi. Connectez-vous : si besoin, un nouveau lien vous sera proposé.' }), 900);
 function actionDemande(a) {
   if (enLigne() && actionServeur(a)) return;
@@ -5541,7 +5541,7 @@ function bienvenue(k = 0, mode = '') {
   const opt = (v, t, st, val, img) => `<button class="onb-opt" data-onb-v="${esc(v)}" aria-pressed="${val === v}">${img === undefined ? '' : img ? `<img src="${img}" alt="">` : `<span class="onb-init">${esc(t.replace(/^(Saint|Sainte)\s+/, '')[0])}</span>`}<span><b>${esc(t)}</b>${st ? `<small>${esc(st)}</small>` : ''}</span><i class="onb-coche">${onbCoche}</i></button>`;
   /* étape 1 : créer un compte, se connecter, ou continuer en invité */
   const cpBoutons = `<div class="cp-boutons onb-cp">
-      ${IN.actif ? '' : `<button class="cp-btn cp-apple" data-onb="cp-apple">${ICO_APPLE}<span>Continuer avec Apple</span></button>`}
+      <button class="cp-btn cp-apple" data-onb="cp-apple">${ICO_APPLE}<span>Continuer avec Apple</span></button>
       <button class="cp-btn cp-google" data-onb="cp-google">${ICO_GOOGLE}<span>Continuer avec Google</span></button>
       <button class="cp-btn cp-mail" data-onb="cp-email">${sv('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/>', 18)}<span>Continuer avec un e-mail</span></button></div>
     <p class="cp-deja">Déjà un compte ? <button data-onb="cp-connexion">Se connecter</button></p>`;

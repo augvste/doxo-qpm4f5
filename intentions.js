@@ -81,12 +81,13 @@ const b64 = o => btoa(String.fromCharCode(...new Uint8Array(o))).replace(/\+/g, 
 /* accord sur les données du compte (RGPD, article 9) : mêmes texte et version que l'inscription du site, « ACCORD_VERSION » dans lib/supabase.ts */
 const accordCompte = () => ({ version: '2026-12', le: new Date().toISOString() });
 const ici = () => location.origin + location.pathname;
-async function google(accepte) {
+/* connexion par Google ou Apple : même aller-retour, seul le nom du service change */
+async function parService(service, accepte) {
   const secret = b64(crypto.getRandomValues(new Uint8Array(48))), defi = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret)));
   ecrire(CLE_GOOGLE, { secret, hash: location.hash, accepte: accepte === true });
-  location.href = REGLAGES.url + '/auth/v1/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: ici(), code_challenge: defi, code_challenge_method: 's256' });
+  location.href = REGLAGES.url + '/auth/v1/authorize?' + new URLSearchParams({ provider: service, redirect_to: ici(), code_challenge: defi, code_challenge_method: 's256' });
 }
-/* retour de Google : ?code=… ; on nettoie l'adresse tout de suite et on revient sur la page quittée */
+/* retour de Google ou d'Apple : ?code=… ; on nettoie l'adresse tout de suite et on revient sur la page quittée */
 const q = new URLSearchParams(location.search), g = actif && lire(CLE_GOOGLE);
 let retourGoogle = Promise.resolve(null);
 if (g && (q.has('code') || q.has('error'))) {
@@ -107,7 +108,7 @@ const motifs = { haine: 'Propos haineux ?', moquerie: 'Moquerie ?', vulgaire: 'G
 const raisons = { offensant: 'propos offensants', vie_privee: 'vie privée', publicite: 'publicité', autre: 'autre raison' };
 window.INTENTIONS = {
   motifs, raisons,
-  actif, ia: REGLAGES.ia, captcha, google, retourGoogle, retourMail, avecCaptcha: !!REGLAGES.captcha,
+  actif, ia: REGLAGES.ia, captcha, google: accepte => parService('google', accepte), apple: accepte => parService('apple', accepte), retourGoogle, retourMail, avecCaptcha: !!REGLAGES.captcha,
   connecte: () => !!session,
   moi: () => session && { email: session.email, prenom: session.prenom, via: session.via },
   async connexion(email, password, captcha_token) { garder(await envoyer('/auth/v1/token?grant_type=password', { email, password, gotrue_meta_security: { captcha_token } })); accord = equipe = null; },

@@ -6173,7 +6173,7 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .pop-tete~.dp-form :is(input:not([type=checkbox]),textarea,select){border-color:transparent;background-color:#f1f1f4}
 :root:is([data-dx="sombre"],[data-dx="profond"]) .pop-tete~.dp-form :is(input:not([type=checkbox]),textarea,select){background-color:#2c2c2f}
 .pop-tete~.dp-form :is(input,textarea,select):focus{outline:2px solid var(--titre);outline-offset:0}
-.pop-tete~.dp-form #dpc-g{display:flex;align-items:center;justify-content:center;gap:10px}
+.pop-tete~.dp-form :is(#dpc-a,#dpc-g){display:flex;align-items:center;justify-content:center;gap:10px}
 .app .pop-tete~.dp-form .dp-envoi.dp-second{background:#ececef}
 :root:is([data-dx="sombre"],[data-dx="profond"]) .app .pop-tete~.dp-form .dp-envoi.dp-second{background:#343438}
 .pop-tete~.dp-accord ul{gap:16px;margin:8px 4px 10px}
