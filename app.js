@@ -226,7 +226,7 @@ window.addEventListener('click', e => { /* une fenêtre ouverte au moment du cli
 window.addEventListener('click', e => { /* sur window : passe avant les autres gestionnaires (prières, calendrier…) */
   let b = e.target.closest('[data-go], [data-act]'); if (b && b.classList.contains('fc-g')) b = $('.fc-i', b.parentNode); /* fiche de la carte : la page s'ouvre depuis l'image */
   if (!b || !defile.contains(b) || b.closest('.feuille') || b.matches('.lien-souligne, .puce, .seg *, .pt')) return;
-  if (b.matches('.st-saint')) { etat.zoom = { r: $('.st-rond', b).getBoundingClientRect(), t: Date.now() + 240, rayon: 42 }; return; }
+  if (b.matches('.st-saint')) { etat.zoom = { r: $('.st-rond', b).getBoundingClientRect(), t: Date.now(), rayon: 42 }; return; }
   const r = b.getBoundingClientRect(); if (r.width < 80 || r.height < 50) return;
   etat.zoom = { r, t: Date.now(), rayon: parseFloat(getComputedStyle(b).borderTopLeftRadius) || 18 };
 }, true);
@@ -5003,9 +5003,6 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-act]');
   if (!t) return;
   e.preventDefault();
-  if (t.matches('.st-saint')) { /* le temps de voir l'appui, puis la vie du saint s'ouvre */
-    if (etat.appuiSaint) return; const ici = location.hash; etat.appuiSaint = true; t.classList.add('st-onde');
-    setTimeout(() => { etat.appuiSaint = false; t.classList.remove('st-onde'); if (location.hash === ici) aller(t.dataset.go); }, 240); return; }
   if (t.dataset.go) { if (t.hasAttribute('data-ferme')) fermerFeuille(); if (t.classList.contains('retour') && ((etat.noeuds[etat.n] || {}).parent || {}).hash === t.dataset.go) return retour(); return onglets.contains(t) ? allerOnglet(t.dataset.go) : aller(t.dataset.go); }
   action(t.dataset.act, t);
 });
@@ -5722,8 +5719,8 @@ if (!lire('tuto', false)) {
   const surBible = b => (PAGES[route.nom] || {}).onglet === 'bible' && b.closest('#defile, #surcouche, #fe');
   document.addEventListener('pointerdown', e => {
     let b = e.target.closest('button, a, [data-go]'); if (!b) return;
-    /* accueil, saints en ronds : le rond s'enfonce nettement, et un cercle s'en échappe quand on relâche (.st-onde) */
-    if (b.matches('.st-saint')) { k = .84; el = $('.st-rond', b); x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); return enfoncer(el); }
+    /* accueil, saints en ronds : aucun rebond (consigne), seulement le petit retour haptique */
+    if (b.matches('.st-saint')) { el = b; anim = null; x0 = e.clientX; y0 = e.clientY; return; }
     const bib = surBible(b), r = b.getBoundingClientRect(), petit = r.width < 90 || r.height < 56;
     /* toutes les icônes de l'app (compte, recherche, retour, fermer, onglets, flèches…) rebondissent aussi */
     const icone = b.matches('.ib, .fermer, .retour, .cal-nav, .bib-fl, .logo, .rond-couleur') || !!b.closest('#haut, #onglets, .bib-outils, .bib-bt');
