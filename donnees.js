@@ -64,10 +64,48 @@ const SAINTS = {
     ],
     source: 'Synaxaire', voirAussi: ['nicon', 'gedeon', 'georges']
   },
-  nicon: { nomHeros: 'Saint Nicon le Métanoïte', nom: 'Vénérable Père Nicon le « Métanoïte »', type: 'Moine', fete: '26 novembre', image: 'v/nicon-mosaique.webp', medaillon: 'v/m-nicon2.webp', auteur: 'Père Macaire', extrait: 'Moine byzantin du Xᵉ siècle, il parcourut la Crète et la Grèce en prêchant « Repentez-vous ! », d’où son surnom.' },
-  georges: { nomHeros: 'Saint Georges', nom: 'Saint Georges le Mégalomartyr', type: 'Martyr', fete: '26 novembre', image: 'v/georges-icone.webp', medaillon: 'v/m-georges2.webp', extrait: 'Soldat chrétien martyrisé vers 303, il est représenté en cavalier terrassant le dragon : la victoire de la foi sur le mal.' },
-  innocent: { nomHeros: 'Saint Innocent d’Irkoutsk', nom: 'Saint Innocent, Premier Évêque D’irkoutsk', type: 'Hiérarque', fete: '26 novembre', image: 'v/innocent-icone.webp', medaillon: 'v/m-innocent2.webp' },
-  stylianos: { nomHeros: 'Saint Stylianos de Paphlagonie', nom: 'Saint Stylianos de Paphlagonie', type: 'Moine', fete: '26 novembre', image: 'v/stylianos-icone.webp', medaillon: 'v/m-stylianos2.webp' },
+  nicon: { nomHeros: 'Saint Nicon le Métanoïte', nom: 'Vénérable Père Nicon le « Métanoïte »', type: 'Moine', fete: '26 novembre', image: 'v/nicon-mosaique.webp', medaillon: 'v/m-nicon2.webp', extrait: 'Moine byzantin du Xᵉ siècle, il parcourut la Crète et la Grèce en prêchant « Repentez-vous ! », d’où son surnom.',
+    lettrine: 'N',
+    vie: [
+      "é vers 930 dans une riche famille du Pont, Nicon quitta en secret la maison de son père, bouleversé par la misère des paysans qui travaillaient sur ses terres. Il entra au monastère de Chrysopétra, où il vécut douze ans dans la prière, les veilles et l’obéissance. Son père le faisait chercher partout ; son higoumène l’envoya donc sur les routes annoncer l’Évangile.",
+      "Il allait pieds nus, vêtu d’une pauvre tunique, une croix à la main. À tous il répétait l’appel de saint Jean-Baptiste et du Seigneur : « Repentez-vous ! », en grec « Metanoeite », et ce cri devint son surnom.",
+      "Lorsque les Byzantins reprirent la Crète aux Arabes, en 961, il s’y rendit pour ramener à la foi une population qui l’avait en grande partie oubliée. Il y resta plusieurs années, baptisant, relevant les églises et instituant des prêtres, puis il parcourut la Grèce jusqu’au Péloponnèse.",
+      "Les habitants de Sparte, frappés par la peste, l’appelèrent à leur secours ; à son arrivée, le fléau cessa. Il se fixa parmi eux et bâtit sur la place de la ville une église dédiée au Sauveur. Il s’endormit dans le Seigneur vers 998. Sparte l’honore toujours comme son protecteur."
+    ],
+    resume: true, voirAussi: ["alypios", "stylianos", "naum"]
+  },
+  georges: { nomHeros: 'Saint Georges', nom: 'Saint Georges le Mégalomartyr', type: 'Martyr', fete: '26 novembre', image: 'v/georges-icone.webp', medaillon: 'v/m-georges2.webp', extrait: 'Soldat chrétien martyrisé vers 303, il est représenté en cavalier terrassant le dragon : la victoire de la foi sur le mal.',
+    lettrine: 'O',
+    vie: [
+      "riginaire de Cappadoce par son père et de Lydda, en Palestine, par sa mère, Georges reçut la foi chrétienne dès l’enfance. Selon la tradition, il perdit son père très jeune, embrassa la carrière des armes et s’y distingua si bien que l’empereur Dioclétien l’éleva à un haut rang.",
+      "Quand l’empereur décida de persécuter les chrétiens, Georges distribua ses biens aux pauvres et libéra ses serviteurs. Puis il se présenta de lui-même devant l’assemblée des dignitaires, se déclara chrétien et reprocha à l’empereur de verser un sang innocent.",
+      "Ni les honneurs promis ni les tourments ne l’ébranlèrent. Attaché à une roue garnie de lames, il fut guéri par un ange, rapporte sa Passion ; beaucoup crurent en le voyant, et parmi eux l’impératrice Alexandra. Il eut la tête tranchée, vers 303, et fut enseveli à Lydda, où l’on vénère encore son tombeau.",
+      "L’Église l’appelle Mégalomartyr, « grand martyr », et Tropéophore, « porteur de victoire ». Un récit plus tardif le montre délivrant une ville d’un dragon et sauvant la fille du roi : les icônes y voient la victoire du Christ sur le mal. Sa grande fête est le 23 avril ; le 26 novembre rappelle la dédicace de l’église que le prince Iaroslav le Sage lui fit bâtir à Kiev, au XIᵉ siècle."
+    ],
+    resume: true, voirAussi: ["jacquesPersan", "sebastien", "barbe"]
+  },
+  innocent: { nomHeros: 'Saint Innocent d’Irkoutsk', nom: 'Saint Innocent, Premier Évêque d’Irkoutsk', type: 'Hiérarque', fete: '26 novembre', image: 'v/innocent-icone.webp', medaillon: 'v/m-innocent2.webp',
+    extrait: "Envoyé vers la Chine et arrêté à la frontière, il devint le premier évêque d’Irkoutsk et l’un des apôtres de la Sibérie.",
+    lettrine: 'N',
+    vie: [
+      "é vers 1680 en Ukraine, Jean Koultchitski étudia à l’Académie de Kiev et devint moine sous le nom d’Innocent. Remarqué pour son savoir et sa douceur, il enseigna à Moscou, puis fut appelé à Saint-Pétersbourg. En 1721, il fut sacré évêque pour conduire la mission russe de Pékin.",
+      "Il traversa toute la Sibérie, mais les autorités chinoises lui refusèrent l’entrée de l’Empire. Il attendit environ trois ans à Selenginsk, près de la frontière, presque sans ressources. Il supporta cette épreuve sans se plaindre et en profita pour annoncer l’Évangile aux peuples de la région.",
+      "En 1727, le Saint-Synode le nomma premier évêque d’Irkoutsk. Installé au monastère de l’Ascension, il y soutint des écoles pour les enfants russes et mongols, instruisit son clergé, défendit les pauvres et baptisa de nombreux Bouriates. Il priait souvent la nuit en faisant le tour de l’église.",
+      "Épuisé par la maladie et la rigueur du climat, il s’endormit dans le Seigneur le 26 novembre 1731, à une cinquantaine d’années. Son corps fut retrouvé intact en 1764, et de nombreux miracles conduisirent à sa glorification au début du XIXᵉ siècle. Enlevées à l’époque soviétique, ses reliques sont revenues à Irkoutsk en 1990."
+    ],
+    resume: true, voirAussi: ["nicon", "nicolas", "naum"]
+  },
+  stylianos: { nomHeros: 'Saint Stylianos de Paphlagonie', nom: 'Saint Stylianos de Paphlagonie', type: 'Moine', fete: '26 novembre', image: 'v/stylianos-icone.webp', medaillon: 'v/m-stylianos2.webp',
+    extrait: "Ermite de Paphlagonie, il accueillait et guérissait les enfants : on l’invoque comme leur protecteur.",
+    lettrine: 'O',
+    vie: [
+      "n sait peu de choses certaines de la vie de Stylianos. Selon la tradition, il naquit en Paphlagonie, au nord de l’Asie Mineure, entre le Vᵉ et le VIᵉ siècle. À la mort de ses parents, il distribua aux pauvres tout son héritage et entra dans un monastère, heureux de ne plus rien posséder.",
+      "Il y dépassa bientôt les autres moines par son ascèse. Désirant une solitude plus grande, il se retira au désert dans une grotte, où il vécut de longues années en priant et en se nourrissant de quelques herbes. On raconte qu’un ange lui apportait sa nourriture.",
+      "Son visage rayonnait de paix, et l’on venait de loin pour l’entendre. Il aimait surtout les enfants, dont le Seigneur a dit que le Royaume des cieux est à ceux qui leur ressemblent. Les mères lui amenaient leurs petits malades ; il les prenait dans ses bras, priait le Christ et les leur rendait guéris.",
+      "Il s’endormit dans le Seigneur à un âge avancé, le visage lumineux. Ses icônes le montrent tenant dans ses bras un nouveau-né emmailloté. Les parents lui confient leurs enfants malades, et les couples qui n’ont pas d’enfant lui demandent son intercession."
+    ],
+    resume: true, voirAussi: ["alypios", "nicon", "pacome"]
+  },
   gedeon: { nom: 'Saint Gédéon le Juste', type: 'Juste', fete: '26 novembre', medaillon: 'v/m-gedeon.webp' },
   jacquesSyrie: { nom: 'Saint Jacques le Solitaire de Syrie', type: 'Moine', fete: '26 novembre' },
   athanase: { nom: 'Saint Athanase et Saint Théodose de Tcherepovets, Disciples de Saint Serge de Radonège', type: 'Moines', fete: '26 novembre' },
@@ -360,14 +398,14 @@ const GAULOIS = [
 
 const JOURS = {
   '2026-11-26': {
-    heros: ['alexisUgine'], une: 'alypios', ton: 8, jeune: 'Jeûne de la Nativité', jeuneNiveau: 'vin-huile',
+    une: 'alypios', ton: 8, jeune: 'Jeûne de la Nativité', jeuneNiveau: 'vin-huile',
     fetes: ['nicon', 'georges', 'innocent', 'stylianos'],
     synaxaire: [['alypios', 'nicon'], ['georges', 'innocent', 'stylianos', 'gedeon', 'jacquesSyrie', 'athanase']],
     gaulois: GAULOIS,
     apotre: '1tim3', evangile: 'luc16a', hymnes: 'h26'
   },
   '2026-11-27': {
-    heros: ['alexisUgine'], une: 'jacquesPersan', ton: 8, jeune: 'Jeûne de la Nativité', jeuneNiveau: 'vin-huile',
+    une: 'jacquesPersan', ton: 8, jeune: 'Jeûne de la Nativité', jeuneNiveau: 'vin-huile',
     fetes: ['vsevolod', 'diodore'],
     synaxaire: [['jacquesPersan'], ['vsevolod', 'diodore']],
     gaulois: [],

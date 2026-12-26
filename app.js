@@ -520,7 +520,7 @@ function nomCourt(nom) {
   return `${fem ? 'Sainte' : 'Saint'} ${liste}`;
 }
 function titreCarte(nom) {
-  nom = enLangue(nom); const m = nom.match(/^(Our Venerable Father|Holy Great Martyr|Vénérable Père|Saint et Grand-Martyr|Saint Hiéromartyr|Hiéromartyr|Bienheureux|Bienheureuse|Sainte|Saint)\s+(.+)$/);
+  nom = enLangue(nom); const m = nom.match(/^(Our Venerable Father|Venerable Father|Holy Great Martyr|Vénérable Père|Saint et Grand-Martyr|Saint Hiéromartyr|Hiéromartyr|Bienheureux|Bienheureuse|Sainte|Saint)\s+(.+)$/);
   return m ? `<span class="pre">${esc(m[1])}</span><span class="n">${esc(m[2])}</span>` : `<span class="n">${esc(nom)}</span>`;
 }
 /* nom de la paroisse sans « Cathédrale », « Église »… : « Cathédrale de la Sainte-Trinité » → « Sainte-Trinité » */
@@ -611,17 +611,26 @@ const puceFete = () => { const f = feteUtilisateur(), ic = sv('<path d="M12 3.2l
   if (estMaFete(etat.jour)) return `<button class="puce puce-fete puce-fete-jour" data-act="fete" aria-label="C’est aujourd’hui votre fête, saint ${esc(f.patron)}">${ic}<span class="puce-txt">Votre fête</span></button>`;
   return `<button class="puce puce-fete" data-act="fete" aria-label="Votre fête : ${esc(f.fete || 'à préciser')}, saint ${esc(f.patron)}">${ic}<span class="puce-txt">${f.fete ? 'Fête · ' + esc(f.fete) : 'Votre fête'}</span></button>`; };
 function titreSaint(nom) {
-  nom = enLangue(nom); const m = nom.match(/^(Our Venerable Father|Holy Great Martyr|Vénérable Père|Saint et Grand-Martyr|Sainte|Saint)\s+(.+)$/);
+  nom = enLangue(nom); const m = nom.match(/^(Our Venerable Father|Venerable Father|Holy Great Martyr|Vénérable Père|Saint et Grand-Martyr|Sainte|Saint)\s+(.+)$/);
   const lg = t => t.length > 20 ? ' class="nom-tres-long"' : t.length > 15 ? ' class="nom-long"' : ''; /* noms complets (ville, titre) : un peu plus petits s'ils sont longs */
   return m ? `<span class="h-saint">${esc(m[1])}</span><em${lg(m[2])}>${esc(m[2])}</em>` : `<em${lg(nom)}>${esc(nom)}</em>`;
 }
-/* saints mis en avant dans le héros (3 au plus, avec image) ; « Fêtés ce jour » montre tous les saints du jour */
-/* saints du héros : ceux mis en avant (heros) d'abord, puis le saint du jour et les autres fêtés */
-const idsHeros = j => [...(j.heros || []), j.une, ...(j.fetes || [])].filter((id, i, t) => D.SAINTS[id] && D.SAINTS[id].image && t.indexOf(id) === i).slice(0, 3 + (j.heros || []).length);
+/* Saints du héros : quatre par jour, d'autres le lendemain (« Fêtés ce jour », plus bas, montre tous les saints du jour).
+   Le jour compté est le vrai jour du téléphone, comme pour le verset (dateVerset) : il change donc à minuit.
+   Un saint fêté ce jour-là passe en premier ; il est laissé de côté la veille et le lendemain, pour ne pas revenir deux jours de suite. */
+const HEROS_NB = 4;
+function idsHeros(iso = etat.jour) {
+  const d = dateVerset(iso), jourNo = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const L = Object.keys(D.SAINTS).filter(id => D.SAINTS[id].vie && D.SAINTS[id].image), n = L.length;
+  const fetes = k => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k), f = `${x.getDate()} ${MOIS_FETE[x.getMonth()]}`; return L.filter(id => D.SAINTS[id].fete === f); };
+  const duJour = fetes(0), voisins = [...fetes(-1), ...fetes(1)], pas = n % 7 ? 7 : n % 5 ? 5 : 1; /* le pas mélange les époques, sans jamais sauter un saint */
+  const suite = Array.from({ length: HEROS_NB + 1 }, (_, i) => L[(jourNo * (HEROS_NB + 1) + i) * pas % n]);
+  return [...duJour, ...suite.filter(id => !voisins.includes(id))].filter((id, i, t) => t.indexOf(id) === i).slice(0, HEROS_NB);
+}
 function herosAccueil(j) {
   /* jour de la fête du saint patron : il passe en premier dans le héros, avec la mention « Votre fête » */
   const mf = estMaFete(etat.jour), pid = mf && mf.id && D.SAINTS[mf.id] && D.SAINTS[mf.id].image ? mf.id : null;
-  const ids = pid ? [pid, ...idsHeros(j).filter(x => x !== pid)] : idsHeros(j);
+  const ids = pid ? [pid, ...idsHeros().filter(x => x !== pid)] : idsHeros();
   const date = dateLongue(etat.jour); const dateC = date[0].toUpperCase() + date.slice(1);
   const livre = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h11.3c.6 0 1 .4 1 1v15H7.3a2.3 2.3 0 0 1-2.3-2.3V4.7c0-.7.5-1.2 1.2-1.2z"/><path d="M5 17.2c0-1.2 1-2.2 2.3-2.2h11.2"/><path d="M11.8 6.6v6M9.4 8.7h4.8"/></svg>';
   const v = lire('lecture', 0);
@@ -719,6 +728,14 @@ function herosTic() {
   if (Date.now() - herosDebut >= HEROS_MS) herosMontrer(h, (herosEtape + 1) % h.querySelectorAll('.heros2-points i').length);
 }
 setInterval(herosTic, 200);
+/* minuit : si l'accueil est affiché, les saints du héros et le verset passent au nouveau jour sans rouvrir l'app (aussi en y revenant le lendemain) */
+let jourVu = new Date().toDateString();
+function veilleMinuit() {
+  const k = new Date().toDateString(); if (k === jourVu) return; jourVu = k;
+  if (route.nom === 'aujourdhui') changerJourHeros(1);
+}
+setInterval(veilleMinuit, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) veilleMinuit(); });
 
 /* Radio Doxologie : flux continu du site (Icecast), titre lu sur la page d'état toutes les 20 s */
 const RADIO = { flux: 'https://direct.doxologie.fr/radio', etat: 'https://direct.doxologie.fr/status-json.xsl', audio: null, titre: 'Chants liturgiques, en continu', joue: false, charge: false };

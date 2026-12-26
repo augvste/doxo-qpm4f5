@@ -4,7 +4,7 @@
 window.EN = { t: {
   /* relevés au contrôle des écrans */
   'Prototype interactif repris de l’app iPhone. Touchez l’écran comme sur un téléphone.': 'Interactive prototype based on the iPhone app. Touch the screen as on a phone.', 'Écrans': 'Screens', 'Commandes du prototype': 'Prototype controls', 'Anciennes maquettes (canevas) →': 'Old mock-ups (canvas) →',
-  'Saint Séraphim': 'Saint Seraphim', 'Saint Pacôme': 'Saint Pachomius', 'Saint Alypios': 'Saint Alypius', 'Saint Nicon': 'Saint Nikon', 'Saint Gédéon': 'Saint Gideon', 'Saint Athanase et Théodose': 'Saint Athanasius and Theodosius', 'Saint Vsévolod': 'Saint Vsevolod', 'Alypios': 'Alypius', 'Nicon': 'Nikon', 'Athanase et Théodose': 'Athanasius and Theodosius', 'Vsévolod': 'Vsevolod', 
+  'Saint Séraphim': 'Saint Seraphim', 'Saint Pacôme': 'Saint Pachomius', 'Saint Alypios': 'Saint Alypius', 'Saint Nicon': 'Saint Nikon', 'Vénérable Père Nicon le « Métanoïte »': 'Venerable Father Nikon the “Metanoeite”', 'Nicon le « Métanoïte »': 'Nikon the “Metanoeite”', 'Saint Gédéon': 'Saint Gideon', 'Saint Athanase et Théodose': 'Saint Athanasius and Theodosius', 'Saint Vsévolod': 'Saint Vsevolod', 'Alypios': 'Alypius', 'Nicon': 'Nikon', 'Athanase et Théodose': 'Athanasius and Theodosius', 'Vsévolod': 'Vsevolod', 
   'La Pentecôte': 'Pentecost', 'Cathédrale Notre-Dame': 'Notre-Dame Cathedral', '8 caractères, lettres et chiffres': '8 characters, letters and digits', 'Pacôme': 'Pachomius', 'Gédéon': 'Gideon', 'Rémi': 'Remigius', 'Remi': 'Remigius', 'Vierge': 'Virgin', 'fêtée le 3 janvier': 'feast day: 3 January', 'Nouveau calendrier': 'New calendar', 'Ancien calendrier': 'Old calendar', 'Nativité le 25 décembre': 'Nativity on 25 December', 'Nativité le 7 janvier': 'Nativity on 7 January', 'Prêtre': 'Priest', 'Prophète': 'Prophet', 'Moine': 'Monk', 'Hiérarque': 'Hierarch', 'Second higoumène de Landévennec': 'Second abbot of Landévennec', 'le 28 juin 2027 (un seul jour cette année)': '28 June 2027 (a single day this year)',
   'Nativité de notre Seigneur Jésus-Christ': 'Nativity of our Lord Jesus Christ', 'Théophanie de notre Seigneur': 'Theophany of our Lord', 'Sainte Rencontre du Seigneur': 'Meeting of the Lord', 'Exaltation de la Sainte Croix': 'Exaltation of the Holy Cross',
   'L’Apôtre et l’Évangile de ce jeudi': 'This Thursday’s Epistle and Gospel', 'Vies des saints d’Occident, des premiers siècles jusqu’au schisme. D’après Mgr Paul Guérin, Les Petits Bollandistes.': 'Lives of the saints of the West, from the first centuries to the schism. After Mgr Paul Guérin, Les Petits Bollandistes.',
@@ -457,7 +457,7 @@ r: [
 
 /* Contenus (vies, prières, introductions…) : en/<groupe>.js, chargés seulement en anglais (fin de index.html), fabriqués par outils/anglais.js.
    Chaque traduction y est rangée sous l'empreinte de son texte français : si le français change, l'app montre de nouveau le français. */
-EN.versionEn = 11;
+EN.versionEn = 12;
 EN.d = {};
 EN.ajouter = o => Object.assign(EN.d, o);
 EN.empreinte = s => { /* cyrb53 */
