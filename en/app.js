@@ -955,7 +955,11 @@ EN.ajouter({
 "vwe940rrbc":"offensive language",
 "1gfflk3nryd":"privacy",
 "i412cbizcq":"advertising",
-"21j5u1487bn":"other reason"
+"21j5u1487bn":"other reason",
+"1gb6w0vvyiy":"Saints of Gaul",
+"1yao4xeixhu":"the app",
+"41ixb8xer3":"Doxologie · the app",
+"1qkceshystz":"Feast day: 21 May, with Saint Constantine."
 });
 Object.assign(EN.p, {
  "C’est aujourd’hui votre fête, saint {}": "Today is your feast day, Saint {}",

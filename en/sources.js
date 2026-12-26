@@ -27,7 +27,7 @@ EN.ajouter({
 "2bdj7hn8z4h":"to be checked against the Greek",
 "1flid7fzmkd":"Synopsis of Holy Scripture, attributed to Saint Athanasius of Alexandria",
 "mbw4k778wy":"traditional attribution, not accepted by modern scholarship",
-"26bglq4hxcb":"Translated from the Russian version published on azbyka.ru",
+"26bglq4hxcb":"Translated, by way of the French, from the Russian version published on azbyka.ru",
 "23b9bv6mh9o":"Synopsis of the Old Testament, attributed to Saint John Chrysostom",
 "2491powig5v":"Chapter titles and section headings",
 "iyylocod9j":"Doxologie editorial team",

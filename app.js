@@ -128,11 +128,13 @@ const CONTENU = '.prl-t,.be-nt,.be-inter,.pa-texte,.vi-texte,.lc-texte,.versets,
 const traduireTexte = (s, exact) => window.EN && EN.dire ? EN.dire(s, exact) : null;
 const anglais = () => etat.langue === 'en';
 const enLangue = s => anglais() && s ? traduireTexte(String(s)) ?? s : s; /* pour les textes composés hors de la page (images, partage, recherche) */
+const cite = t => { if (!anglais()) return `« ${t} »`; const n = (String(t).match(/“/g) || []).length > (String(t).match(/”/g) || []).length; return `“${String(t).replace(/“/g, '‘').replace(/”/g, '’')}${n ? '’' : ''}”`; }; /* citation, avec les guillemets de la langue */
+const ecrit = B => anglais() && B.en ? B.en : B.fr; /* versets d'un chapitre, dans la langue de l'app */
 function traduireNoeud(n) {
   if (!anglais()) return;
   if (n.nodeType === 3) {
     const p = n.parentElement; if (!p || p.closest(JAMAIS_TRADUIT)) return;
-    const v = traduireTexte(n.nodeValue, !!p.closest(CONTENU)); if (v != null && v !== n.nodeValue) n.nodeValue = v; return;
+    const v = traduireTexte(n.nodeValue, !!p.closest(CONTENU) && !p.closest('button')); if (v != null && v !== n.nodeValue) n.nodeValue = v; return;
   }
   if (n.nodeType !== 1 || n.closest(JAMAIS_TRADUIT)) return;
   const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t; const liste = [];
@@ -1295,7 +1297,7 @@ PAGES.gaules = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre() {
 /* Vie d'un saint des Gaules (exemple : saint Irénée de Lyon, d'après la rubrique Occident du site) */
 PAGES.gvie = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre() {
   const s = VIE_IRENEE, mots = s.article.flatMap(a => a.p).join(' ').split(/\s+/).length, minutes = Math.max(1, Math.round(mots / 200));
-  const cit = c => `<figure class="gv-cit"><blockquote lang="la">${esc(c[0])}</blockquote><p>« ${esc(c[1])} »</p><figcaption>${esc(c[2])}</figcaption></figure>`;
+  const cit = c => `<figure class="gv-cit"><blockquote lang="la">${esc(c[0])}</blockquote><p>${cite(esc(c[1]))}</p><figcaption>${esc(c[2])}</figcaption></figure>`;
   return `<div class="vi-progres" data-fixe aria-hidden="true"><i></i></div>
   <div class="heros vi-heros gv-heros"><img src="${s.image}" alt="Icône de saint Irénée de Lyon"></div>
   <div class="vi-tete pad">
@@ -1465,7 +1467,7 @@ const prefIci = () => prefRef(...lieuBible());
 const texteChap = (l, c) => (BI.textes[l] || {})[c];
 /* dernier verset lu : livre, chapitre, verset (à partir de 0) et part du livre */
 function reprise() { const [l, c] = etat.lieu, B = texteChap(l, c), v = B ? Math.min(lire('lecture', 0), B.fr.length - 1) : lire('lecture', 0), n = livreDe(l).n;
-  return { l, c, v, n, texte: B ? B.fr[v] : '', part: B ? (v + 1) / B.fr.length : 0, pct: Math.max(1, Math.round(100 * (c - 1 + (B ? (v + 1) / B.fr.length : 0)) / n)) }; }
+  return { l, c, v, n, texte: B ? ecrit(B)[v] || '' : '', part: B ? (v + 1) / B.fr.length : 0, pct: Math.max(1, Math.round(100 * (c - 1 + (B ? (v + 1) / B.fr.length : 0)) / n)) }; }
 const chapLus = l => lire('lus', {})[l] || [];
 function marquerLu(l, c) { const t = lire('lus', {}); if ((t[l] || []).includes(c)) return; t[l] = [...(t[l] || []), c]; ecrire('lus', t); }
 /* le texte d'un livre n'est chargé que lorsqu'on en a besoin */
@@ -1489,7 +1491,7 @@ function poserLangueBible(l) {
     delete indexBible[id]; }
 }
 const lieuDeRef = ref => { const m = String(ref).match(/^(.+) (\d+), (\d+)$/); if (!m) return null; for (const l in BI.livres) if (nomLivre(l) === m[1] && lisible(l, +m[2])) return [l, +m[2], +m[3] - 1]; return null; };
-const texteRef = ref => { const x = lieuDeRef(ref), B = x && texteChap(x[0], x[1]); return B ? B.fr[x[2]] || '' : ''; };
+const texteRef = ref => { const x = lieuDeRef(ref), B = x && texteChap(x[0], x[1]); return B ? ecrit(B)[x[2]] || '' : ''; };
 const actRef = ref => { const x = lieuDeRef(ref); return x ? `aller-ref-${x.join('-')}` : 'bientot'; };
 function ouvrirChap(l, c) { if (!lisible(l, c)) return dire(`${nomLivre(l)} ${c} : disponible dans l’app iPhone`); fermerFeuille(true); etat.verset = null; aller(`bible-${l}-${c}`); }
 function allerVerset(l, c, k) {
@@ -1507,7 +1509,7 @@ function chapVoisin(sens) {
   dire(n < 1 ? `Vous êtes au premier chapitre de ${nomLivre(l)}` : n > livreDe(l).n ? `Fin du livre de ${nomLivre(l)}` : `${nomLivre(l)} ${n} : disponible dans l’app iPhone`);
 }
 /* texte éditorial : espaces insécables devant la ponctuation haute et dans les guillemets */
-const ty = t => esc(t).replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1');
+const ty = t => anglais() ? esc(t).replace(/«\s*/g, '“').replace(/\s*»/g, '”') : esc(t).replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1');
 /* l'icône d'un chapitre, et la couleur de chaque livre (tirée de son icône ; les teintes sont dans app.css) */
 const sceneDe = (l, c) => { const n = (BI.illustrations[l] || {})[c]; return n ? { src: `v/bible/scenes/${n}.webp`, ...BI.scenes[n] } : null; };
 /* une couleur par Évangile, et une par catégorie de livres (dans l'ordre de LIVRES) pour tous les autres */
@@ -1730,13 +1732,13 @@ PAGES.prologue = { onglet: 'aujourdhui', haut: 'retour', plein: true, rendre(p) 
   const autres = `<div class="prl-jours">${jours[n - 1] ? `<button data-prl="prologue-${jours[n - 1]}">‹ ${date(jours[n - 1])}</button>` : '<i></i>'}${jours[n + 1] ? `<button data-prl="prologue-${jours[n + 1]}">${date(jours[n + 1])} ›</button>` : ''}</div>`; /* jours d'avant et d'après, à la fin des deux textes */
   const C = suite ? [...texte(ty(G.titre), ecransPg(G.reflexion)), bloc(ty(G.titre), '<div class="prl-bts"><button class="prl-bt prl-plein" data-act="retour">Revenir à l’accueil</button></div>' + autres)] : [
     bloc('Verset', `<div class="prl-ic"><img src="${img}" alt=""></div><div class="prl-bas"><small>${date(k)}</small><h1>Prologue d’Ohrid</h1><p class="prl-accroche">${ty(G.accroche)}</p><p class="prl-sous">${ty(G.sujet)}</p><p class="prl-geste">Toucher pour commencer</p></div>`, 'prl-couv'),
-    bloc('Verset', `<p class="prl-t ${G.t.length < 60 ? 'prl-xxl' : 'prl-xl'}"><span>« ${ty(G.t)} »</span></p><p class="prl-ref">${esc(ref)}</p>`),
+    bloc('Verset', `<p class="prl-t ${G.t.length < 60 ? 'prl-xxl' : 'prl-xl'}"><span>${cite(ty(G.t))}</span></p><p class="prl-ref">${esc(ref)}</p>`),
     ...texte('Homélie', ecransPg(G.homelie)),
     bloc('Méditation', `<p class="prl-t prl-l"><span>${ty(G.med[0])}</span></p>`),
     /* chaque point est présenté comme une question à méditer (« Comment… ? ») ; ceux qui n'en sont pas (« La pureté… ») finissent par un point */
     ...G.med[1].map((t, i) => bloc('Méditation', `<p class="prl-t prl-pt"><b>${i + 1}</b><span>${ty(t[0].toUpperCase() + t.slice(1).replace(/ ?[;.]$/, '') + (/^comment\b/.test(t) ? ' ?' : '.'))}</span></p>`)),
     bloc('Prière', `<p class="prl-t prl-l"><span>${ty(G.priere.replace(/ ?Amen\.$/, ''))}</span></p><div class="prl-bts"><button class="prl-bt prl-plein" data-prl="amen">Amen</button></div>`, 'prl-pri'),
-    bloc('Prière', `<p class="prl-sur">À garder aujourd’hui</p><p class="prl-t prl-l"><span>« ${ty(G.t)} »</span></p><p class="prl-ref">${esc(ref)}</p><div class="prl-bts"><button class="prl-bt prl-plein prl-aussi" data-prl="prologue-${k}-reflexion"><small>Lire aussi</small>${ty(G.titre)}</button><button class="prl-bt" data-prl="partager">Partager le verset</button></div>
+    bloc('Prière', `<p class="prl-sur">À garder aujourd’hui</p><p class="prl-t prl-l"><span>${cite(ty(G.t))}</span></p><p class="prl-ref">${esc(ref)}</p><div class="prl-bts"><button class="prl-bt prl-plein prl-aussi" data-prl="prologue-${k}-reflexion"><small>Lire aussi</small>${ty(G.titre)}</button><button class="prl-bt" data-prl="partager">Partager le verset</button></div>
       ${autres}
       <p class="prl-src">Saint Nicolas Vélimirovitch, Prologue d’Ohrid, 1928. Traduction Doxologie, à relire sur le serbe.</p>`, 'prl-fin')];
   return coqueStory(C, img, tonDe(G.l), G.accroche);
@@ -1823,7 +1825,7 @@ async function dessinerPart(o, fond, format, photo, style, teinte) {
   const [img, logo] = await Promise.all([couleur ? null : fond === 'photo' ? photo : imagePart(`v/bible/partage/${fond}.webp`), imagePart('v/logo-partage.webp'),
     document.fonts.load('500 80px "Crimson Pro"', 'aé«').catch(() => {}), document.fonts.load('600 36px Inter', 'aé').catch(() => {}), document.fonts.load('60px "dominican"', 'Doxologie').catch(() => {})]);
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
-  const story = format === 'story', bas = story ? 230 : 84, texte = `« ${o.t} »`.replace(/« /g, '«\u00a0').replace(/ ([»;:!?])/g, '\u00a0$1');
+  const story = format === 'story', bas = story ? 230 : 84, texte = cite(o.t).replace(/« /g, '«\u00a0').replace(/ ([»;:!?])/g, '\u00a0$1');
   const couvre = (i, X, Y, w, h, px = .5, py = .5) => { const k = Math.max(w / i.width, h / i.height); x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.drawImage(i, X + (w - i.width * k) * px, Y + (h - i.height * k) * py, i.width * k, i.height * k); x.restore(); };
   /* fond flou : l'image réduite puis agrandie par étapes (le filtre « blur » n'existe pas sur iPhone) */
   const floute = () => { let t = img; for (const n of [240, 60, 14, 28, 56, 112, 224, 448]) { const q = document.createElement('canvas'); q.width = n; q.height = Math.round(n * H / W); const y = q.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(t, 0, 0, q.width, q.height); t = q; } return t; };
@@ -2748,7 +2750,7 @@ const NOTIFS_DEMO = () => {
   const vj = versetJour(AUJ);
   return [
     ['Aujourd’hui', [
-      ...(etat.notifs.verset ? [{ id: 'verset-' + cleJour(dateVerset(AUJ)), ic: 'livre', t: 'Verset du jour', h: etat.heures.verset.replace(/^0/, ''), x: `« ${vj.t} » ${vj.ref}`, go: vj.prologue ? 'prologue-' + vj.prologue : 'aujourdhui' }] : []),
+      ...(etat.notifs.verset ? [{ id: 'verset-' + cleJour(dateVerset(AUJ)), ic: 'livre', t: 'Verset du jour', h: etat.heures.verset.replace(/^0/, ''), x: `${cite(vj.t)} ${vj.ref}`, go: vj.prologue ? 'prologue-' + vj.prologue : 'aujourdhui' }] : []),
       { id: 'saint', img: s.medaillon || s.image, t: 'Saint du jour', h: '7:30', x: s.nom, go: 'saint-' + ((D.JOURS[AUJ] || {}).une || 'alypios') },
       { id: 'lectures', ic: 'lecture', t: 'Lectures du jour', h: '7:30', x: 'L’Apôtre et l’Évangile de ce jeudi', go: 'lecture-apotre' }]],
     ['Hier', [
@@ -4275,7 +4277,7 @@ function bibleChercheOuvrir() {
     const v = pliBible(q.value), mots = [...new Set(v.split(' '))].filter(Boolean);
     if (v.length < 2) { box.innerHTML = vide(); return; }
     const R = lireReference(v); let h = '';
-    if (R && R.livres.length) h += `<div class="bc-carte">${R.livres.map(l => { const B = R.c && texteChap(l, R.c), t = R.v && B && B.fr[R.v - 1], E = editionDe(l, R.c) || {}, n = esc(nomLu(l));
+    if (R && R.livres.length) h += `<div class="bc-carte">${R.livres.map(l => { const B = R.c && texteChap(l, R.c), t = R.v && B && ecrit(B)[R.v - 1], E = editionDe(l, R.c) || {}, n = esc(nomLu(l));
       return t ? ligne(l, `bible-cherche-aller-${l}-${R.c}-${R.v - 1}`, anglais() ? `${n} ${R.c}:${R.v}` : `${n} ${R.c}, ${R.v}`, esc(t)) : R.c ? ligne(l, `bible-cherche-chap-${l}-${R.c}`, `${n} ${R.c}`, esc(E.t || 'Lire le chapitre'), (sceneDe(l, R.c) || {}).src)
         : ligne(l, `bible-cherche-livre-${l}`, n, `${livreDe(l).n} chapitre${livreDe(l).n > 1 ? 's' : ''}`); }).join('')}</div>`;
     const estRef = R && R.livres.length && R.c;
@@ -4505,7 +4507,7 @@ const COM_SUITE = [
 function texteCommentaire(v, i) {
   const c = D.COMMENTAIRES[i] || D.COMMENTAIRES[0], suite = COM_SUITE[i] || [];
   const paras = (c.texte ? [c.texte.replace(/\s*(\.\.\.|…)\s*$/, '…')] : []).concat(suite);
-  return `${c.auteur}, sur Jean 1, ${v + 1}\n« ${D.JEAN1.fr[v]} »\n\n${paras.join('\n\n')}\n\n${c.oeuvre} · Doxologie`;
+  return `${c.auteur}, ${anglais() ? 'on John 1:' : 'sur Jean 1, '}${v + 1}\n${cite(ecrit(texteChap('jean', 1) || D.JEAN1)[v])}\n\n${paras.map(enLangue).join('\n\n')}\n\n${c.oeuvre} · Doxologie`;
 }
 function copierTexte(t) {
   if (anglais()) t = EN.references(t).replace(/«\s?/g, '“').replace(/\s?»/g, '”');
@@ -4851,10 +4853,10 @@ function action(a, el) {
     el.classList.toggle('on', ajout); el.setAttribute('aria-pressed', ajout); el.setAttribute('aria-label', ajout ? 'Retirer le signet' : 'Ajouter un signet'); el.innerHTML = (ajout ? IS.signetPlein : IS.signet) + '<span>Signet</span>'; el.classList.remove('bs-pop'); void el.offsetWidth; el.classList.add('bs-pop');
     return dire((ajout ? 'Signet ajouté à ' : 'Signet retiré de ') + refV(l, pre)); }
   if (a === 'note') return feuilleNote();
-  if (a === 'vj-copier') { const x = versetJour(); copierTexte(`« ${x.t} » (${x.ref})`).then(ok => { dire(ok ? 'Verset copié' : 'Copie impossible ici'); if (ok) { el.classList.add('vj-ok'); clearTimeout(el.minuteur); el.minuteur = setTimeout(() => el.classList.remove('vj-ok'), 1800); } }); return; }
+  if (a === 'vj-copier') { const x = versetJour(); copierTexte(`${cite(x.t)} (${enLangue(x.ref)})`).then(ok => { dire(ok ? 'Verset copié' : 'Copie impossible ici'); if (ok) { el.classList.add('vj-ok'); clearTimeout(el.minuteur); el.minuteur = setTimeout(() => el.classList.remove('vj-ok'), 1800); } }); return; }
   if (a === 'vj-partager') return feuillePartage(versetJour());
-  if (a === 'partager-versets') { const l = selV(), lieu = lieuBible(); return feuillePartage({ l: lieu[0], t: l.map(k => texteChap(...lieu).fr[k]).join(' ').replace(/\s*[,;:]$/, ''), ref: refV(l, prefIci()) }); }
-  if (a === 'copier-verset') { const l = selV(); const t = `« ${l.map(k => texteChap(...lieuBible()).fr[k]).join(' ')} » (${refV(l, prefIci())})`; copierTexte(t).then(ok => { dire(!ok ? 'Copie impossible ici' : l.length > 1 ? 'Versets copiés' : 'Verset copié'); if (!ok) return;
+  if (a === 'partager-versets') { const l = selV(), lieu = lieuBible(); return feuillePartage({ l: lieu[0], t: l.map(k => ecrit(texteChap(...lieu))[k]).join(' ').replace(/\s*[,;:]$/, ''), ref: refV(l, prefIci()) }); }
+  if (a === 'copier-verset') { const l = selV(); const t = `${cite(l.map(k => ecrit(texteChap(...lieuBible()))[k]).join(' '))} (${enLangue(refV(l, prefIci()))})`; copierTexte(t).then(ok => { dire(!ok ? 'Copie impossible ici' : l.length > 1 ? 'Versets copiés' : 'Verset copié'); if (!ok) return;
     /* l'icône devient une coche un instant */
     el.innerHTML = IS.coche + '<span>Copié</span>'; el.classList.add('bs-pop'); clearTimeout(el.minuteur); el.minuteur = setTimeout(() => { el.innerHTML = IS.copier + '<span>Copier</span>'; el.classList.remove('bs-pop'); }, 1600); }); return; }
   /* Paramètres */
