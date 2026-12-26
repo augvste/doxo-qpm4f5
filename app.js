@@ -1215,14 +1215,14 @@ const ofH = t => t.replace(':', ' h ').trim().replace(/ h$/, ' h');
    NUIT_SAINT : couleur de la nuit, et cadrage si besoin ; sans : gris nuit. flou : image trop petite ou sans visage, montrée seulement en fond flou ; bas : image en largeur, montrée moins haute */
 const NUIT_SAINT = { alexisUgine: ['#1d2226'], seraphim: ['#1a1d10'], david: ['#1f1730'], pacome: ['#12183a', '50% 0'], alypios: ['#1d1012'], nicon: ['#1c1810', '50% 0'], georges: ['#27130b'], innocent: ['#1e0f0d', '62% 0'], stylianos: ['#0f1a26'], jacquesPersan: ['#14161d', '48% 0', 'bas'], vsevolod: ['#2a1c08', '', 'flou'], diodore: ['#2a1812', '', 'flou'],
   barbe: ['#2a1210', '50% 0'], sabbas: ['#17252b', '50% 0'], nicolas: ['#1c2416', '50% 0'], ambroise: ['#2a2010', '50% 0'], danielStylite: ['#2a1610', '50% 0'], spyridon: ['#132430', '50% 0'], lucie: ['#231d14', '50% 0'], danielProphete: ['#221a10', '50% 20%'], sebastien: ['#2a1c08', '50% 0'], ignace: ['#24140c', '50% 0'], naum: ['#1f1a0c', '50% 0'], etienne: ['#0f1f33', '50% 0'] };
-/* Annoter la vie d'un saint : on touche une ou plusieurs phrases, puis une couleur ou « Commenter ». Gardé seulement sur ce téléphone.
+/* Annoter la vie d'un saint : on touche une ou plusieurs phrases, puis une couleur ou « Note ». Gardé seulement sur ce téléphone.
    viesAnn : { saint : { 'fr:empreinte de la phrase' : { c : couleur, n : commentaire } } }. L'empreinte suit la phrase elle-même :
    si un autre passage de la vie est corrigé, l'annotation reste à sa place. Les annotations sont propres à la langue du texte. */
 etat.viesAnn = lire('viesAnn', {}); etat.vieSel = [];
 const phrasesDe = p => (String(p).match(/.+?(?:[.!?…]+(?:[\s\u00a0\u202f]?[»”’)])*(?=\s+[«“A-ZÀ-ÖØ-ÝŒ])|$)/g) || [String(p)]).map(x => x.trim()).filter(Boolean);
 const cleVie = x => { let h = 7; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return etat.langue + ':' + h.toString(36); };
 const annVie = (id, k) => (etat.viesAnn[id] || {})[k] || {};
-const noteVie = () => `<span class="v-note" role="img" aria-label="Votre commentaire">${I.notePlein}</span>`;
+const noteVie = () => `<span class="v-note" role="img" aria-label="Votre note">${I.notePlein}</span>`;
 const phraseVie = (id, x, i, j) => { const k = cleVie(x), a = annVie(id, k); return `<span class="phrase${a.c ? ' surl-' + a.c : ''}" data-act="vieph-${i}-${j}" data-k="${k}">${esc(x)}${a.n ? noteVie() : ''}</span>`; };
 const vieSels = () => $$('#defile .vq-texte .phrase').filter(x => etat.vieSel.includes(x.dataset.act));
 const texteVie = l => l.map(x => { const c = x.cloneNode(true); c.querySelector('.v-note')?.remove(); return (x.dataset.act === 'vieph-0-0' ? D.SAINTS[route.p].lettrine : '') + c.textContent; }).join(' ');
@@ -1237,9 +1237,9 @@ function majVie() {
   $$('#defile .vq-texte .phrase').forEach(x => { const a = annVie(id, x.dataset.k), n = x.querySelector('.v-note'); x.className = `phrase${a.c ? ' surl-' + a.c : ''}${l.includes(x) ? ' choisi' : ''}`; if (a.n && !n) x.insertAdjacentHTML('beforeend', noteVie()); if (!a.n && n) n.remove(); });
   if (!l.length) { if (anciens) { anciens.classList.add('sort'); setTimeout(() => anciens.remove(), 400); } return; }
   const com = l.map(x => annVie(id, x.dataset.k).n).filter(Boolean), C = { jaune: '#f5d660', vert: '#9fd6a8', rose: '#f0b3c6', bleu: '#a9c6f0' };
-  const h = `${com.length ? `<button class="bib-sel-latin vie-com" data-act="viecom"><b>Votre commentaire</b>${com.map(x => `<span data-tel-quel>${esc(x)}</span>`).join('')}</button>` : ''}<div class="bib-sel-outils">
+  const h = `${com.length ? `<button class="bib-sel-latin vie-com" data-act="viecom"><b>Votre note</b>${com.map(x => `<span data-tel-quel>${esc(x)}</span>`).join('')}</button>` : ''}<div class="bib-sel-outils">
     ${Object.keys(C).map(c => `<button class="rond-couleur" data-act="viesurl-${c}" aria-label="Surligner en ${c}" aria-pressed="${l.every(x => annVie(id, x.dataset.k).c === c)}" style="background:${C[c]}"></button>`).join('')}
-    <span class="bib-sel-sep"></span><button class="bs-b${com.length ? ' on' : ''}" data-act="viecom">${com.length ? IS.notePlein : IS.note}<span>Commenter</span></button><button class="bs-b" data-act="viecopier">${IS.copier}<span>Copier</span></button></div>`;
+    <span class="bib-sel-sep"></span><button class="bs-b${com.length ? ' on' : ''}" data-act="viecom">${com.length ? IS.notePlein : IS.note}<span>Note</span></button><button class="bs-b" data-act="viecopier">${IS.copier}<span>Copier</span></button></div>`;
   if (anciens) { anciens.classList.remove('anim'); anciens.innerHTML = h; }
   else { $$('#surcouche .bib-sel').forEach(x => x.remove()); $('#surcouche').insertAdjacentHTML('beforeend', `<div class="bib-sel anim">${h}</div>`); }
 }
@@ -1249,8 +1249,8 @@ defile.addEventListener('scroll', () => { if (route.nom === 'saint' && etat.vieS
 function feuilleComVie() {
   const id = route.p, l = vieSels(); if (!l.length) return;
   const k = (l.find(x => annVie(id, x.dataset.k).n) || l[l.length - 1]).dataset.k;
-  pageBible(teteFeuille(esc(nomCourt(D.SAINTS[id].nom)), 'Mon', 'commentaire') + `<blockquote class="vie-cit" data-tel-quel>${esc(texteVie(l))}</blockquote><textarea id="txt-note" class="vie-txt" rows="6" aria-label="Commentaire" placeholder="Écrire un commentaire…">${esc(annVie(id, k).n || '')}</textarea><div class="vie-ok"><button class="btn-or" id="ok-note">Enregistrer</button></div>`, f => {
-    $('#ok-note', f).onclick = () => { const v = $('#txt-note', f).value.trim(), avait = annVie(id, k).n; ecrireVie(k, 'n', v); fermerFeuille(); if (v || avait) dire(v ? 'Commentaire enregistré' : 'Commentaire supprimé'); finVie(); };
+  pageBible(teteFeuille(esc(nomCourt(D.SAINTS[id].nom)), 'Ma', 'note') + `<blockquote class="vie-cit" data-tel-quel>${esc(texteVie(l))}</blockquote><textarea id="txt-note" class="vie-txt" rows="6" aria-label="Note" placeholder="Écrire une note…">${esc(annVie(id, k).n || '')}</textarea><div class="vie-ok"><button class="btn-or" id="ok-note">Enregistrer</button></div>`, f => {
+    $('#ok-note', f).onclick = () => { const v = $('#txt-note', f).value.trim(), avait = annVie(id, k).n; ecrireVie(k, 'n', v); fermerFeuille(); if (v || avait) dire(v ? 'Note enregistrée' : 'Note supprimée'); finVie(); };
     setTimeout(() => $('#txt-note', f).focus(), 300);
   });
 }
@@ -1265,7 +1265,7 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   /* résumé en tête ; pas quand il n'est que le début du texte, coupé par « … » */
   const chapeau = s.extrait && !(s.vie && s.extrait.endsWith('…')) ? s.extrait : '';
   const vie = s.vie ? `
-    ${Object.keys(etat.viesAnn).length ? '' : '<p class="pad vq-aide">Touchez une phrase pour la surligner ou la commenter.</p>'}
+    ${Object.keys(etat.viesAnn).length ? '' : '<p class="pad vq-aide">Touchez une phrase pour la surligner ou y ajouter une note.</p>'}
     <div class="lecture pad vq-texte" data-tel-quel style="font-size:${etat.police + 2}px">${lettrine(s.lettrine, true)}${s.vie.map((p, i) => `<p>${phrasesDe(p).map((x, j) => phraseVie(id, x, i, j)).join(' ')}</p>`).join('')}</div>
     ${s.source ? `<div class="vi-fin vq-fin"><span class="lc-croix">✣</span><p class="vq-src">Extrait du <b>Synaxaire</b> du hiéromoine Macaire de Simonos Pétra</p>${s.sansTome ? '' : '<p class="vq-src">Tome 2 · Novembre – Décembre</p>'}</div>` : ''}`
     : `<p class="pad vq-vide">La vie de ce saint sera bientôt disponible dans l’app.</p>`;
@@ -5286,12 +5286,21 @@ function imageVers(im, c) {
   const o = cadreImage(im, c), p = o.b.width / im.offsetWidth; st.animation = a; st.transform = tr;
   const k = c.w / o.w; return { o, de: { transformOrigin: '0 0', transform: `translate(${(c.x - o.b.left - (o.x - o.b.left) * k) / p}px, ${(c.y - o.b.top - (o.y - o.b.top) * k) / p}px) scale(${k})` } };
 }
+/* image plus large que l'écran : pendant le mouvement on la dessine en entier, côtés cachés compris, sinon deux bandes vides apparaissent à gauche et à droite */
+function imageEntiere(im, taille) {
+  const bw = im.offsetWidth, w = taille.nw * Math.max(bw / taille.nw, im.offsetHeight / taille.nh), x = parseFloat(getComputedStyle(im).objectPosition) / 100, st = im.style;
+  if (w < bw + 1) return () => {};
+  const av = [st.width, st.maxWidth, st.marginLeft]; st.width = w + 'px'; st.maxWidth = 'none'; st.marginLeft = (bw - w) * x + 'px';
+  return () => { [st.width, st.maxWidth, st.marginLeft] = av; };
+}
 /* s : la page quittée ; nv : la nouvelle ; c : la place de l'icône au moment de partir */
 function continuerVie(s, nv, c, retourArr) {
   const doux = 'cubic-bezier(.32,.72,0,1)', D = 640, H = defile.clientHeight, vie = retourArr ? s : nv, acc = retourArr ? nv : s;
   const imV = $('.vq-im img', vie), imA = $('.heros2-imgs img.on:not(.heros2-ancien)', acc), vq = $('.vq', vie), feuille = $('.vq-feuille', vie), hero = $('.heros2', acc);
   vq.style.boxShadow = '0 320px 0 var(--nuit)'; /* la nuit continue sous l'image : son bord reste caché derrière la feuille */
-  const fini = () => { s.remove(); vq.style.boxShadow = ''; if (defile.firstElementChild === nv) defile.style.backgroundColor = ''; };
+  vq.classList.add('vq-mouv'); [imV, imA].forEach(x => x.classList.add('im-mouv')); /* bords bas de l'image adoucis pendant le trajet */
+  const remettre = [imV, imA].map(x => imageEntiere(x, c));
+  const fini = () => { s.remove(); vq.style.boxShadow = ''; vq.classList.remove('vq-mouv'); [imV, imA].forEach(x => x.classList.remove('im-mouv')); remettre.forEach(f => f()); if (defile.firstElementChild === nv) defile.style.backgroundColor = ''; };
   const repos = { transformOrigin: '0 0', transform: 'none' }, fige = { duration: D, easing: doux, fill: 'both' };
   const blocs = [...hero.parentElement.children].filter(x => x !== hero), textes = $$('.heros2-texte, .heros2-points', hero);
   /* les deux images suivent le même trajet, l'une sur l'autre : le fondu entre les deux ne se voit pas */
@@ -5868,7 +5877,7 @@ if (!lire('tuto', false)) {
   /* retour haptique quand on active ou désactive un réglage (interrupteurs, choix des sélecteurs, menus déroulants, heure) */
   document.addEventListener('click', e => { if (e.target.closest('.inter, [role="switch"], .seg button, .seg [role="radio"]')) tic(); }, true);
   /* Bible, verset choisi : retour haptique pour copier, mettre en signet, écrire une note, partager */
-  document.addEventListener('click', e => { if (e.target.closest('[data-act="copier-verset"], [data-act="signet"], [data-act="note"], [data-act="partager"], [data-act="partager-versets"], [data-act="vj-copier"], [data-act="vj-partager"]')) tic(); }, true);
+  document.addEventListener('click', e => { if (e.target.closest('[data-act="copier-verset"], [data-act="signet"], [data-act="note"], [data-act="partager"], [data-act="partager-versets"], [data-act="vj-copier"], [data-act="vj-partager"], [data-act^="vieph-"], [data-act^="viesurl-"], [data-act="viecom"], [data-act="viecopier"]')) tic(); }, true);
   document.addEventListener('change', e => { if (e.target.matches('select, input[type="time"]')) tic(); }, true);
   let el = null, x0 = 0, y0 = 0, t0 = 0, anim = null;
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;

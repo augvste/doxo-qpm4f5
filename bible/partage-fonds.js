@@ -33,5 +33,5 @@ BIBLE.fondsPartage = [
     ['liturgie-04', 'Iconostase', { mode: 'photo' }], ['liturgie-05', 'Encensoir', { mode: 'photo', x: .42 }], ['liturgie-06', 'Rayon de lumière', { mode: 'photo' }]] },
   { id: 'nature', nom: 'Nature', f: [
     ['nature-01', 'Brume du matin', { mode: 'page' }], ['nature-02', 'Lever du soleil', { mode: 'page' }], ['nature-03', 'Forêt dorée', { mode: 'photo' }],
-    ['nature-04', 'Collines', { mode: 'photo' }], ['nature-05', 'Nuages', { mode: 'photo' }], ['nature-06', 'Cascade', { mode: 'photo' }]] }
+    ['nature-04', 'Collines', { mode: 'photo' }], ['nature-05', 'Nuages', { mode: 'photo' }], ['nature-06', 'Lac de montagne', { mode: 'photo' }]] }
 ];

@@ -6376,3 +6376,9 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .vie-cit{margin:0 0 18px;padding:0 0 0 14px;border-left:3px solid var(--trait);font:400 16px/1.5 var(--sans);color:var(--doux)}
 .app .vie-txt{display:block;width:100%;box-sizing:border-box;padding:16px;border:0;border-radius:18px;background:var(--gris);font:400 17px/1.5 var(--sans);color:var(--titre);resize:vertical}
 .vie-ok{display:flex;justify-content:flex-end;margin-top:12px}
+/* bouton « Enregistrer » d'une note (vies et Bible) : noir en clair, blanc en sombre */
+.app #ok-note{background:#111;color:#fff;box-shadow:none}
+:root[data-dx="sombre"] .app #ok-note,:root[data-dx="profond"] .app #ok-note{background:#fff;color:#111}
+/* « Lire la vie » : pendant le mouvement, la nuit couvre le bas de l'image qui dépasse encore, et l'image de l'accueil finit en fondu */
+.vq-mouv::after{box-shadow:0 320px 0 var(--nuit),0 600px 0 var(--nuit)}
+.app .im-mouv.im-mouv.im-mouv{-webkit-mask-image:linear-gradient(#000 74%,transparent)!important;mask-image:linear-gradient(#000 74%,transparent)!important}
