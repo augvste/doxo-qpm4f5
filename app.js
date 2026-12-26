@@ -1721,9 +1721,9 @@ const versetJour = iso => { const d = dateVerset(iso), G = prologueDe(cleJour(d)
 /* méditation du jour terminée (dernier écran atteint) : gardé sur l'appareil, avec l'année ; le bouton de l'accueil est alors validé, et permet toujours de relire */
 const medFaite = k => lire('prlFini', {})[k] === new Date().getFullYear();
 /* accueil : une grande photo, qui change chaque jour (v/verset/, tirées de v/bible/partage/), le verset en blanc, et des boutons en verre */
-const PHOTOS_VERSET = 7;
+const PHOTOS_VERSET = ['foret', 'mer', 'cascade', 'brume', 'chapelle', 'collines'];
 function blocVersetAccueil() {
-  const x = versetJour(), d = dateVerset(), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % PHOTOS_VERSET + 1, fini = x.prologue && medFaite(x.prologue);
+  const x = versetJour(), d = dateVerset(), n = PHOTOS_VERSET[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % PHOTOS_VERSET.length], fini = x.prologue && medFaite(x.prologue);
   const part = sv('<path d="M12 14.8V3.6M8.2 7.2L12 3.4l3.8 3.8"/><path d="M8.2 10.4h-.8a2.6 2.6 0 0 0-2.6 2.6v5a2.6 2.6 0 0 0 2.6 2.6h9.2a2.6 2.6 0 0 0 2.6-2.6v-5a2.6 2.6 0 0 0-2.6-2.6h-.8"/>', 20);
   const cop = `<i class="vj-cop" aria-hidden="true">${sv('<rect x="8.6" y="8.6" width="11.8" height="11.8" rx="3.4"/><path d="M15.4 5.4a2.9 2.9 0 0 0-2.8-1.8H6.8a3.2 3.2 0 0 0-3.2 3.2v5.8a2.9 2.9 0 0 0 1.8 2.8"/>', 20)}${sv('<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>', 20)}</i>`; /* deux carrés, puis une coche une fois copié */
   return `<div class="vp" data-photo="${n}"><img class="vp-i" src="v/verset/${n}.webp" alt="" decoding="async">
