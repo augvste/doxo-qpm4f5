@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<script>(function(){var V='1408';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem('dxMaj')!==t){sessionStorage.setItem('dxMaj',t);location.replace(location.pathname+'?maj='+t+location.hash)}}).catch(function(){})}catch(e){}})()</script>
+<script>(function(){var V='1409';try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&sessionStorage.getItem('dxMaj')!==t){sessionStorage.setItem('dxMaj',t);location.replace(location.pathname+'?maj='+t+location.hash)}}).catch(function(){})}catch(e){}})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 
 <title>Doxologie · l’application</title>
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto:wght@400;500&amp;display=swap"></noscript>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="app.css?v=1408">
+<link rel="stylesheet" href="app.css?v=1409">
 <style>
 html,body{margin:0;height:100%;background:#e9e5dc}
 :root[data-dx="sombre"] body{background:#0c0c0d}
@@ -109,7 +109,7 @@ html,body{margin:0;height:100%;background:#e9e5dc}
 <script src="bible/scenes.js?v=5"></script>
 <script src="suggestions.js?v=1"></script>
 <script src="lieux-saints.js?v=3"></script>
-<script src="precharge.js?v=1408"></script>
+<script src="precharge.js?v=1409"></script>
 <script>
 /* panneau du prototype (ordinateur) */
 const ECRANS = [['aujourdhui','Aujourd’hui'],['saint-alypios','Vie d’un saint'],['saints','Vies des saints du jour'],['lecture-evangile','L’Évangile du jour'],['lecture-apotre','L’Apôtre du jour'],['hymnographie','Hymnographie'],['videos','Nos vidéos'],['carte-paroisses','Carte'],['liste-paroisses','Paroisses'],['liste-saints','Saints gaulois'],['liste-reliques','Reliques'],['bible','Bible'],['calendrier','Calendrier'],['prieres','Prières'],['priere-soir','Prières du soir'],['parametres','Paramètres']];
@@ -261,7 +261,7 @@ addEventListener('resize', ajuster); ajuster();
   setTimeout(fermer, 8000);
 })();
 </script>
-<script src="anglais.js?v=1408"></script>
+<script src="anglais.js?v=1409"></script>
 <script>
 /* en anglais seulement : contenus traduits (en/), posés sur les données avant le démarrage de l'app */
 if (localStorage.getItem('dx2-langue') === '"en"') {
@@ -271,8 +271,8 @@ if (localStorage.getItem('dx2-langue') === '"en"') {
 </script>
 <script src="gaules-img.js?v=508"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="intentions.js?v=1408"></script>
-<script src="app.js?v=1408"></script>
+<script src="intentions.js?v=1409"></script>
+<script src="app.js?v=1409"></script>
 <script>
 /* mise à jour automatique : l'app ajoutée à l'écran d'accueil garde sa propre copie et ne se recharge pas d'elle-même.
    À l'ouverture et à chaque retour dans l'app, on regarde la version en ligne ; si elle est plus récente, on recharge sans cache. */

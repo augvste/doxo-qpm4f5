@@ -226,6 +226,7 @@ window.addEventListener('click', e => { /* une fenêtre ouverte au moment du cli
 window.addEventListener('click', e => { /* sur window : passe avant les autres gestionnaires (prières, calendrier…) */
   let b = e.target.closest('[data-go], [data-act]'); if (b && b.classList.contains('fc-g')) b = $('.fc-i', b.parentNode); /* fiche de la carte : la page s'ouvre depuis l'image */
   if (!b || !defile.contains(b) || b.closest('.feuille') || b.matches('.lien-souligne, .puce, .seg *, .pt')) return;
+  if (b.matches('.heros2 .cta-vie')) { etat.herosVie = { id: b.dataset.go.slice(6), t: Date.now() }; etat.zoom = null; return; } /* l'icône du héros devient celle de la page */
   if (b.matches('.st-saint')) { etat.zoom = { r: $('.st-rond', b).getBoundingClientRect(), t: Date.now(), rayon: 42 }; return; }
   const r = b.getBoundingClientRect(); if (r.width < 80 || r.height < 50) return;
   etat.zoom = { r, t: Date.now(), rayon: parseFloat(getComputedStyle(b).borderTopLeftRadius) || 18 };
@@ -715,7 +716,7 @@ document.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 40 && herosLibre()) herosMontrer(h, (herosEtape + (dx < 0 ? 1 : n - 1)) % n);
 }, true);
 function herosTic() {
-  const h = document.querySelector('.heros2');
+  const h = defile.querySelector('.heros2'); /* pas celui de la page quittée, encore visible pendant l'animation */
   if (!h) { if (herosEl) herosGarde = { k: herosEtape, ecoule: Date.now() - herosDebut }; herosEl = null; return; }
   if (h !== herosEl) { herosEl = h;
     /* retour sur l'accueil : on reprend le même saint, au même point, sans rejouer les apparitions */
@@ -1229,7 +1230,7 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
     : `<p class="pad vq-vide">La vie de ce saint sera bientôt disponible dans l’app.</p>`;
   const voir = (s.voirAussi || []).map(k => [k, D.SAINTS[k]]).filter(x => x[1]);
   return `<div class="vi-progres" data-fixe aria-hidden="true"><i></i></div>
-  <div class="vq${flou || !s.image ? ' vq-court' : ''}${forme ? ' vq-' + forme : ''}" style="--nuit:${nuit}">
+  <div class="vq${flou || !s.image ? ' vq-court' : ''}${forme ? ' vq-' + forme : ''}" data-saint="${id}" style="--nuit:${nuit}">
     ${s.image ? `<div class="vq-im"><img src="${s.image}" alt=""${cadre ? ` style="object-position:${cadre}"` : ''}></div>` : ''}
     <div class="vq-tx pad">
       ${honneur ? `<p class="vq-honneur">${esc(honneur)}</p>` : ''}
@@ -5227,6 +5228,48 @@ function continuerHeros(s, nv, retourArr) {
   document.addEventListener('touchend', lache(false), { passive: false, capture: true });
   document.addEventListener('touchcancel', lache(true), { capture: true });
 })();
+/* Accueil ↔ vie d'un saint, depuis « Lire la vie » dans le héros : l'icône ne quitte pas l'écran. Elle glisse de sa place dans le héros à sa place dans la page,
+   le texte de l'accueil s'efface, les blocs descendent et la feuille de la vie monte dessus ; au retour, même mouvement à l'envers.
+   cadreImage : où se trouve l'icône à l'écran (l'image entière, même la partie coupée) ; imageVers : la transformation qui la pose à cet endroit */
+function cadreImage(im, taille) {
+  const b = im.getBoundingClientRect(), nw = taille ? taille.nw : im.naturalWidth, nh = taille ? taille.nh : im.naturalHeight; if (!nw || !b.width) return null;
+  const e = Math.max(b.width / nw, b.height / nh), pos = getComputedStyle(im).objectPosition.split(' ').map(v => parseFloat(v) / 100), w = nw * e;
+  return { x: b.left + (b.width - w) * pos[0], y: b.top + (b.height - nh * e) * (pos[1] || 0), w, nw, nh, b };
+}
+function imageVers(im, c) {
+  const st = im.style, a = st.animation, tr = st.transform; st.animation = 'none'; st.transform = 'none';
+  const o = cadreImage(im, c), p = o.b.width / im.offsetWidth; st.animation = a; st.transform = tr;
+  const k = c.w / o.w; return { o, de: { transformOrigin: '0 0', transform: `translate(${(c.x - o.b.left - (o.x - o.b.left) * k) / p}px, ${(c.y - o.b.top - (o.y - o.b.top) * k) / p}px) scale(${k})` } };
+}
+/* s : la page quittée ; nv : la nouvelle ; c : la place de l'icône au moment de partir */
+function continuerVie(s, nv, c, retourArr) {
+  const doux = 'cubic-bezier(.32,.72,0,1)', D = 640, H = defile.clientHeight, vie = retourArr ? s : nv, acc = retourArr ? nv : s;
+  const imV = $('.vq-im img', vie), imA = $('.heros2-imgs img.on:not(.heros2-ancien)', acc), vq = $('.vq', vie), feuille = $('.vq-feuille', vie), hero = $('.heros2', acc);
+  vq.style.boxShadow = '0 320px 0 var(--nuit)'; /* la nuit continue sous l'image : son bord reste caché derrière la feuille */
+  const fini = () => { s.remove(); vq.style.boxShadow = ''; if (defile.firstElementChild === nv) defile.style.backgroundColor = ''; };
+  const repos = { transformOrigin: '0 0', transform: 'none' }, fige = { duration: D, easing: doux, fill: 'both' };
+  const blocs = [...hero.parentElement.children].filter(x => x !== hero), textes = $$('.heros2-texte, .heros2-points', hero);
+  /* les deux images suivent le même trajet, l'une sur l'autre : le fondu entre les deux ne se voit pas */
+  const qui = retourArr ? imV : imA, vient = retourArr ? imA : imV, arrive = imageVers(vient, c), part = imageVers(qui, c), va = imageVers(qui, arrive.o);
+  vient.animate([arrive.de, repos], { duration: D, easing: doux });
+  qui.animate([part.de, va.de], fige);
+  if (retourArr) {
+    s.style.zIndex = 5; /* la feuille descend devant l'accueil, sous la barre du haut et le menu */
+    vq.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 140, easing: 'ease-in-out', fill: 'both' });
+    $('.vq-tx', vie).animate([{ opacity: 0, offset: 1 }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
+    feuille.animate([{ transform: 'none' }, { transform: `translateY(${H}px)` }], { duration: D, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).onfinish = fini;
+    textes.forEach(x => x.animate([{ opacity: 0, offset: 0 }], { duration: 340, delay: 300, easing: 'ease-out', fill: 'backwards' }));
+    blocs.forEach(x => x.animate([{ opacity: 0, transform: 'translateY(90px)', offset: 0 }], { duration: 480, delay: 120, easing: doux, fill: 'backwards' }));
+    return;
+  }
+  defile.style.backgroundColor = 'transparent'; /* l'accueil reste visible dessous pendant le mouvement */
+  textes.forEach(x => x.animate([{ opacity: 0, offset: 1 }], { duration: 180, easing: 'ease-out', fill: 'forwards' }));
+  const flou = $('.heros2-imgs', hero); if (flou.style.filter) flou.animate([{ filter: 'blur(0px)', offset: 1 }], { duration: 300, fill: 'forwards' });
+  blocs.forEach(x => x.animate([{ opacity: 0, transform: 'translateY(140px)', offset: 1 }], { duration: 340, easing: 'cubic-bezier(.45,.05,.55,1)', fill: 'forwards' }));
+  vq.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: 60, easing: 'ease-in-out', fill: 'backwards' });
+  [...$('.vq-tx', vie).children].forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: 220 + i * 45, easing: doux, fill: 'backwards' }));
+  feuille.animate([{ transform: `translateY(${Math.max(120, H - feuille.offsetTop + 40)}px)` }, { transform: 'none' }], { duration: D, easing: doux, fill: 'backwards' }).onfinish = fini;
+}
 function rendre(nouvellePage) {
   /* une page encore en train de s'effacer (retour très rapide) : retirée tout de suite, sinon la nouvelle carte se dessinerait dans l'ancienne */
   if (nouvellePage) { $$('.page-sortie, .zoom-ombre').forEach(x => x.remove()); defile.style.backgroundColor = ''; }
@@ -5247,7 +5290,12 @@ function rendre(nouvellePage) {
   const glisse = nouvellePage && route.nom === 'bible' && etat.chapGlisse && Date.now() - etat.chapGlisse.t < 900 ? etat.chapGlisse.sens : 0; if (nouvellePage) etat.chapGlisse = null;
   /* même héros sur la page quittée et sur la nouvelle : voir continuerHeros */
   const continu = fondu && !etat.parOnglet && !!$('.iph', defile) && !matchMedia('(prefers-reduced-motion: reduce)').matches && (quittee === 'prieres' && route.nom === 'priez' && etat.avance || quittee === 'priez' && route.nom === 'prieres' && !etat.avance);
-  let pageCont = null; if (continu) etat.zoom = null;
+  /* « Lire la vie » dans le héros, et le retour vers ce même saint : voir continuerVie */
+  const hv = etat.herosVie, vqAv = $('.vq', defile), hAv = $('.heros2', defile), animVie = fondu && hv && !etat.parOnglet && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vieAller = animVie && etat.avance && !!hAv && route.nom === 'saint' && route.p === hv.id && Date.now() - hv.t < 1500;
+  const vieRetour = animVie && !etat.avance && !!vqAv && vqAv.dataset.saint === hv.id && route.nom === 'aujourdhui' && (positions['#aujourdhui'] || 0) < 300;
+  const imVie = vieAller ? $('.heros2-imgs img.on:not(.heros2-ancien)', hAv) : vieRetour ? $('.vq-im img', vqAv) : null, cadreVie = imVie && cadreImage(imVie); /* mesuré avant de toucher à la page */
+  let pageCont = null, pageVie = null; if (continu || cadreVie) etat.zoom = null;
   /* retour des intentions : la page des prières se rouvre tout en haut, sinon le bouton « Voir les intentions » restait à moitié effacé */
   if (continu && !etat.avance && positions['#prieres'] < 80) positions['#prieres'] = 0;
   if (fondu && defile.firstElementChild && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -5255,9 +5303,11 @@ function rendre(nouvellePage) {
     const ancienne = defile.firstElementChild, s = document.createElement('div');
     s.className = 'page-sortie'; ancienne.style.animation = 'none'; ancienne.style.transform = `translateY(${-y}px)`;
     const colle = $('.iph', ancienne); if (colle) { colle.style.position = 'relative'; colle.style.top = y + 'px'; } /* héros resté en haut de l'écran malgré le défilement */
+    if (vieRetour && cadreVie) { vqAv.style.position = 'relative'; vqAv.style.top = y + 'px'; ancienne.style.background = 'none'; }
     const zoomOk = etat.zoom && Date.now() - etat.zoom.t < 900;
-    s.appendChild(ancienne); if (zoomOk) defile.before(s); else defile.after(s); /* zoom : l'ancienne page reste dessous, la nouvelle s'ouvre par-dessus */
+    s.appendChild(ancienne); if (zoomOk || vieAller && cadreVie) defile.before(s); else defile.after(s); /* zoom : l'ancienne page reste dessous, la nouvelle s'ouvre par-dessus */
     if (continu) pageCont = s;
+    else if (cadreVie) pageVie = s;
     else if (zoomOk) { /* profondeur : la page quittée recule un peu et s'assombrit sous la nouvelle */
       s.style.transformOrigin = '50% 45%';
       s.animate([{ transform: 'scale(1)', filter: 'brightness(1)', borderRadius: '0px' }, { transform: 'scale(.9)', filter: 'brightness(.5)', borderRadius: '34px' }], { duration: 620, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards' }).onfinish = () => s.remove();
@@ -5280,7 +5330,7 @@ function rendre(nouvellePage) {
     const zoom = fondu && etat.zoom && Date.now() - etat.zoom.t < 900 ? etat.zoom : null; etat.zoom = null;
     const retourArr = nouvellePage && !etat.avance; /* retour en arrière : la page d'avant est déjà là, seule la page quittée s'efface par-dessus */
     if (glisse && !matchMedia('(prefers-reduced-motion: reduce)').matches) [...nv.children].filter(x => !x.matches('.bib-barre')).forEach(x => x.animate([{ opacity: 0, transform: `translateX(${34 * glisse}%)` }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 220, easing: 'cubic-bezier(.16,.84,.3,1)', fill: 'backwards' }));
-    else if (fondu && !zoom && !retourArr && !continu) nv.classList.add('entre');
+    else if (fondu && !zoom && !retourArr && !continu && !cadreVie) nv.classList.add('entre');
     etat.herosRetour = retourArr && route.nom === 'aujourdhui';
     nv._zoom = zoom;
     defile.innerHTML = ''; defile.appendChild(nv); RENDU.pr = copie; RENDU.map = new WeakMap(); lierRendu(copie, nv);
@@ -5313,6 +5363,10 @@ function rendre(nouvellePage) {
     requestAnimationFrame(() => { if (la()) defile.scrollTop = cible; setTimeout(() => { if (!la()) return; if (defile.scrollTop < cible - 2) defile.scrollTop = cible; etat.restaure = false; }, 120); });
   } else defile.scrollTop = nouvellePage ? 0 : y;
   if (nouvellePage) etat.avance = false;
+  if (pageVie) { const imA = $('.heros2-imgs img.on', defile);
+    if (vieRetour) herosDefilement();
+    if (vieRetour && (!imA || imA.getAttribute('src') !== imVie.getAttribute('src'))) pageVie.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = () => pageVie.remove(); /* le héros montre un autre saint : simple fondu */
+    else continuerVie(pageVie, defile.firstElementChild, cadreVie, vieRetour); }
   /* la nouvelle page sort du bloc touché et s'agrandit jusqu'à remplir l'écran (comme les apps iOS) */
   const pz = defile.firstElementChild; if (pz && pz._zoom) { const z = pz._zoom; pz._zoom = null;
     const b = pz.getBoundingClientRect(), d = defile.getBoundingClientRect();
