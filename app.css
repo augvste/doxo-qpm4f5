@@ -5411,7 +5411,7 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 .st-rang{display:flex;gap:14px;overflow-x:auto;margin:-12px 0;padding:18px 14px 22px;scroll-padding-inline:14px;scrollbar-width:none}
 .st-rang::-webkit-scrollbar{display:none}
 .st-saint{flex:none;width:84px;display:flex;flex-direction:column;align-items:center;gap:10px;-webkit-tap-highlight-color:transparent}
-.st-rond{width:84px;height:84px;border-radius:50%;border:3px solid #fff;background:#b8322c;padding:5px;box-shadow:0 2px 9px rgba(0,0,0,.26)}
+.st-rond{width:84px;height:84px;border-radius:50%;background:#fff;padding:5px;box-shadow:0 2px 9px rgba(0,0,0,.26)}
 .st-rond img,.st-rond b{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%}
 .st-rond b{background:#f1ece3;color:#141414;font-size:28px;font-weight:600}
 .st-saint{position:relative}
@@ -5692,7 +5692,7 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 .jre .pg-ajout{border-color:color-mix(in srgb,var(--d) 55%,transparent);color:var(--pg-t)}
 
 /* « Fêtés ce jour » : en mode sombre, le cercle extérieur est gris foncé */
-:root:is([data-dx="sombre"],[data-dx="profond"]) .st-rond{border-color:#3c3d44}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .st-rond{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 
 /* lecture de la Bible : mêmes couleurs neutres pour tous les livres (chapitre et numéros en gris, lettrine rouge, ombre noire).
    Les pages de présentation et la liste des livres (data-fond) gardent leur couleur */
