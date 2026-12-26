@@ -16,6 +16,9 @@ window.BIBLE = {
     vulgate: { nature: 'ecriture', langue: 'la', titre: 'Vulgate clémentine', droits: 'Domaine public', url: 'https://api.getbible.net/v2/vulgate/40.json' },
     elisabeth: { nature: 'ecriture', langue: 'cu', titre: 'Bible slavonne d’Élisabeth', edition: '1757, en caractères civils', droits: 'Domaine public', url: 'https://api.getbible.net/v2/csielizabeth/40.json' },
     web: { nature: 'ecriture', langue: 'en', titre: 'World English Bible', droits: 'Domaine public', url: 'https://api.getbible.net/v2/web/40.json' },
+    brenton: { nature: 'ecriture', langue: 'en', titre: 'The Septuagint, translated by Sir Lancelot C. L. Brenton', edition: 'London, 1851; verses numbered as in the French text of the app', droits: 'Public domain', url: 'https://ebible.org/details.php?id=eng-Brenton' },
+    webc: { nature: 'ecriture', langue: 'en', titre: 'World English Bible (Classic)', edition: 'eBible.org, 2020 stable text; verses numbered as in the French text of the app', droits: 'Public domain', url: 'https://ebible.org/details.php?id=eng-web' },
+    gray: { nature: 'ecriture', langue: 'en', titre: 'The Psalms of Solomon, translated by G. Buchanan Gray', edition: 'in R. H. Charles, The Apocrypha and Pseudepigrapha of the Old Testament, Oxford, 1913', statut: 'transcribed from a scan, to be proofread', droits: 'Public domain', url: 'https://archive.org/details/Charles_The-Apocrypha-of-the-Old-Testament-vol-2_1913' },
     giguet: { nature: 'ecriture', langue: 'fr', titre: 'Septante traduite par Pierre Giguet', edition: 'Paris, 1872, d’après Wikisource', droits: 'Domaine public', url: 'https://fr.wikisource.org/wiki/Traduction_de_la_Septante_et_du_Nouveau_Testament' },
     viteau: { nature: 'ecriture', langue: 'fr', titre: 'Les Psaumes de Salomon, traduction de Joseph Viteau', edition: 'Paris, 1911', statut: 'relevé sur une numérisation, à relire', droits: 'Domaine public', url: 'https://archive.org/details/lespsaumesdesalo00martuoft' },
     libre: { nature: 'ecriture', langue: 'fr', titre: 'Sainte Bible libre pour le monde', edition: 'traduction moderne en cours de révision', statut: 'provisoire', droits: 'Domaine public', url: 'https://ebible.org/details.php?id=frasbl' },
@@ -33,7 +36,7 @@ window.BIBLE = {
   },
   /* tous les autres livres : bible/fr/<livre>.js, français seul, fabriqués par outils/bible-complete.py.
      Ancien Testament : Giguet (Septante) ; Nouveau : Segond 1910 ; exceptions ci-dessous */
-  versionFr: 2,
+  versionFr: 2, versionEn: 1, /* versionEn : bible/en/, fabriqué par outils/bible-anglais.py */
   sourceFr: { psautier: ['giguet', 'libre'], /* libre : psaume 151 */ '1esdras': 'libre', '3maccabees': 'libre', '4maccabees': 'libre', psaumesdesalomon: 'viteau', prieredemanasse: 'manasse' },
   textes: {}, edition: {}
 };

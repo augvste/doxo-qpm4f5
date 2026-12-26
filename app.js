@@ -119,35 +119,33 @@ function dire(msg) {
 }
 window.dxDire = dire;
 
-/* ---------- langue : anglais (Réglages → Langue). Seule l'interface est traduite (anglais.js) ;
-   la Bible, les prières, les vies, les lectures, les hymnes et les citations restent en français ---------- */
+/* ---------- langue : anglais (Réglages → Langue). Le français reste la langue des données ; l'anglais se pose par-dessus :
+   anglais.js (interface) traduit chaque texte affiché ; en/*.js (vies, prières, introductions…) est posé sur les données au démarrage (EN.poser) ;
+   la Bible anglaise a ses propres fichiers (bible/en/). Un texte sans traduction reste en français. Changer de langue recharge la page. ---------- */
 etat.langue = lire('langue', 'fr');
-const NON_TRADUIT = '.be-nt,.be-inter,.pa-texte,.vi-texte,.lc-texte,.versets,.bib-texte,.pr-texte,.dp-txt,.dp-qui,.hymne .lecture,.lire-verset .it,.cit-ton blockquote,.bib-cite,.bib-sauv blockquote,script,style,svg,textarea';
-function traduireTexte(s) {
-  const t = s.replace(/\s+/g, ' ').trim();
-  if (!t || !window.EN) return null;
-  if (EN.t[t] != null) return s.replace(t, EN.t[t]);
-  let x = t; for (const [m, r] of EN.r) x = x.replace(m, r);
-  return x === t ? null : s.replace(t, x);
-}
+const JAMAIS_TRADUIT = '.dp-txt,.dp-qui,.pt-vue,[data-tel-quel],script,style,textarea,[contenteditable]'; /* écrit par les personnes */
+const CONTENU = '.prl-t,.be-nt,.be-inter,.pa-texte,.vi-texte,.lc-texte,.versets,.bib-texte,.pr-texte,.hymne .lecture,.lire-verset .it,.cit-ton blockquote,.bib-cite,.bib-sauv blockquote'; /* textes suivis : seulement les traductions exactes, jamais les règles */
+const traduireTexte = (s, exact) => window.EN && EN.dire ? EN.dire(s, exact) : null;
+const anglais = () => etat.langue === 'en';
+const enLangue = s => anglais() && s ? traduireTexte(String(s)) ?? s : s; /* pour les textes composés hors de la page (images, partage, recherche) */
 function traduireNoeud(n) {
-  if (etat.langue !== 'en') return;
+  if (!anglais()) return;
   if (n.nodeType === 3) {
-    const p = n.parentElement; if (!p || p.closest(NON_TRADUIT)) return;
-    const v = traduireTexte(n.nodeValue); if (v != null && v !== n.nodeValue) n.nodeValue = v; return;
+    const p = n.parentElement; if (!p || p.closest(JAMAIS_TRADUIT)) return;
+    const v = traduireTexte(n.nodeValue, !!p.closest(CONTENU)); if (v != null && v !== n.nodeValue) n.nodeValue = v; return;
   }
-  if (n.nodeType !== 1 || n.closest(NON_TRADUIT)) return;
+  if (n.nodeType !== 1 || n.closest(JAMAIS_TRADUIT)) return;
   const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t; const liste = [];
   while ((t = w.nextNode())) liste.push(t);
   liste.forEach(traduireNoeud);
-  [n, ...n.querySelectorAll('[aria-label],[placeholder],[title]')].forEach(e => ['aria-label', 'placeholder', 'title'].forEach(a => {
+  [n, ...n.querySelectorAll('[aria-label],[placeholder],[title],[alt]')].forEach(e => ['aria-label', 'placeholder', 'title', 'alt'].forEach(a => {
     const v = e.getAttribute && e.getAttribute(a); if (!v) return; const r = traduireTexte(v); if (r != null && r !== v) e.setAttribute(a, r);
   }));
 }
-new MutationObserver(ms => { if (etat.langue !== 'en') return; for (const m of ms) {
-  if (m.type === 'characterData') traduireNoeud(m.target); else m.addedNodes.forEach(traduireNoeud);
-} }).observe(document.body, { subtree: true, childList: true, characterData: true });
-function appliquerLangue() { document.documentElement.lang = etat.langue === 'en' ? 'en' : 'fr'; if (etat.langue === 'en') traduireNoeud(document.body); }
+new MutationObserver(ms => { if (!anglais()) return; for (const m of ms) {
+  if (m.type === 'characterData') traduireNoeud(m.target); else if (m.type === 'attributes') { const v = m.target.getAttribute(m.attributeName), r = v && traduireTexte(v); if (r != null && r !== v) m.target.setAttribute(m.attributeName, r); } else m.addedNodes.forEach(traduireNoeud);
+} }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title', 'alt'] });
+function appliquerLangue() { document.documentElement.lang = anglais() ? 'en' : 'fr'; if (anglais()) traduireNoeud(document.body); }
 
 /* ---------- thème ---------- */
 const media = matchMedia('(prefers-color-scheme: dark)');
@@ -520,7 +518,7 @@ function nomCourt(nom) {
   return `${fem ? 'Sainte' : 'Saint'} ${liste}`;
 }
 function titreCarte(nom) {
-  const m = nom.match(/^(Vénérable Père|Saint et Grand-Martyr|Saint Hiéromartyr|Hiéromartyr|Bienheureux|Bienheureuse|Sainte|Saint)\s+(.+)$/);
+  nom = enLangue(nom); const m = nom.match(/^(Our Venerable Father|Holy Great Martyr|Vénérable Père|Saint et Grand-Martyr|Saint Hiéromartyr|Hiéromartyr|Bienheureux|Bienheureuse|Sainte|Saint)\s+(.+)$/);
   return m ? `<span class="pre">${esc(m[1])}</span><span class="n">${esc(m[2])}</span>` : `<span class="n">${esc(nom)}</span>`;
 }
 /* nom de la paroisse sans « Cathédrale », « Église »… : « Cathédrale de la Sainte-Trinité » → « Sainte-Trinité » */
@@ -611,7 +609,7 @@ const puceFete = () => { const f = feteUtilisateur(), ic = sv('<path d="M12 3.2l
   if (estMaFete(etat.jour)) return `<button class="puce puce-fete puce-fete-jour" data-act="fete" aria-label="C’est aujourd’hui votre fête, saint ${esc(f.patron)}">${ic}<span class="puce-txt">Votre fête</span></button>`;
   return `<button class="puce puce-fete" data-act="fete" aria-label="Votre fête : ${esc(f.fete || 'à préciser')}, saint ${esc(f.patron)}">${ic}<span class="puce-txt">${f.fete ? 'Fête · ' + esc(f.fete) : 'Votre fête'}</span></button>`; };
 function titreSaint(nom) {
-  const m = nom.match(/^(Vénérable Père|Saint et Grand-Martyr|Sainte|Saint)\s+(.+)$/);
+  nom = enLangue(nom); const m = nom.match(/^(Our Venerable Father|Holy Great Martyr|Vénérable Père|Saint et Grand-Martyr|Sainte|Saint)\s+(.+)$/);
   const lg = t => t.length > 20 ? ' class="nom-tres-long"' : t.length > 15 ? ' class="nom-long"' : ''; /* noms complets (ville, titre) : un peu plus petits s'ils sont longs */
   return m ? `<span class="h-saint">${esc(m[1])}</span><em${lg(m[2])}>${esc(m[2])}</em>` : `<em${lg(nom)}>${esc(nom)}</em>`;
 }
@@ -1196,8 +1194,8 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   const s = D.SAINTS[id] || D.SAINTS.alypios;
   const fav = etat.favoris.includes(id);
   /* titre en deux temps : le titre d'honneur en petites capitales, le nom en grand */
-  const m = s.nom.match(/^(Saint et juste|Saints?|Sainte|Vénérable Père|Vénérable Mère|Vénérables Pères|Le Bienheureux|La Bienheureuse|Bienheureux|Bienheureuse)\s+(.*)$/);
-  const honneur = m ? m[1] : '', nom = m ? m[2] : s.nom;
+  const nomS = enLangue(s.nom), m = nomS.match(/^(Our Venerable Father|Saint et juste|Saints?|Sainte|Vénérable Père|Vénérable Mère|Vénérables Pères|Le Bienheureux|La Bienheureuse|Bienheureux|Bienheureuse)\s+(.*)$/);
+  const honneur = m ? m[1] : '', nom = m ? m[2] : nomS;
   const img = s.image ? `<div class="heros vi-heros"><img src="${s.image}" alt=""></div>` : `<div class="heros vi-heros" style="background:linear-gradient(160deg,#7c5a2a,#2b1d10)"><div class="lettre-fond" style="font-size:140px;background:none">${esc(nom[0])}</div></div>`;
   const mots = (s.vie || []).join(' ').split(/\s+/).length, minutes = Math.max(1, Math.round(mots / 200));
   const vie = s.vie ? `
@@ -1267,6 +1265,7 @@ const GAULES_NOV = [
 const MOIS_C = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
 const MOIS_L = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const VIE_IRENEE = {"id": "irenee", "nom": "Saint Irénée de Lyon", "titre": "Évêque de Lyon, théologien", "dates": "Vers 130/140 – vers 200", "ville": "Lyon", "fete": "Fêté le 23 août", "image": "v/irenee-grec.webp", "chapeau": "Venu d’Asie Mineure, disciple d’un disciple de l’apôtre Jean, Irénée fut évêque de Lyon et le premier grand théologien de l’Église en Gaule.", "article": [{"h": "De Smyrne à Lyon", "p": ["Irénée naît en Asie Mineure, vers 130-140. Dans une lettre conservée par Eusèbe de Césarée, il se souvient d’avoir écouté, adolescent, l’évêque Polycarpe de Smyrne raconter ce qu’il avait entendu de l’apôtre Jean et des autres témoins du Seigneur. Ce lien direct avec la génération apostolique fonde l’autorité de son témoignage.", "On ne sait pas quand il vint en Gaule. Lyon, carrefour commercial, abritait alors une communauté chrétienne de langue grecque, liée aux Églises d’Asie. Irénée y est prêtre quand éclate la persécution de 177."]}, {"h": "Les martyrs de Lyon", "p": ["En 177, des chrétiens de Lyon et de Vienne sont arrêtés, torturés et exécutés : l’évêque Pothin, presque nonagénaire, meurt en prison ; la jeune esclave Blandine est livrée aux bêtes dans l’amphithéâtre. La lettre que les survivants adressent aux Églises d’Asie et de Phrygie, conservée par Eusèbe, est l’un des plus anciens et des plus bouleversants documents du christianisme en Gaule.", "Irénée, envoyé à Rome pendant la persécution, échappe au martyre. À son retour, il succède à Pothin comme évêque de Lyon."]}, {"h": "Contre les hérésies", "p": ["Irénée affronte les doctrines gnostiques, qui opposaient au Dieu créateur un Dieu supérieur et méprisaient la chair. Dans son grand ouvrage, la « Dénonciation et réfutation de la gnose au nom menteur », dit Contre les hérésies, il expose ces systèmes, puis leur oppose la foi transmise par les apôtres, gardée dans les Églises par la succession des évêques et résumée dans la « règle de vérité ».", "Pour Irénée, un seul et même Dieu crée et sauve. Le Fils de Dieu « récapitule » en lui toute l’histoire humaine : nouvel Adam, il reprend le chemin de l’humanité pour le conduire à son accomplissement. Le salut n’est pas une fuite hors du corps, mais la vie de l’homme tout entier, chair comprise, dans la communion de Dieu."], "citation": ["Factus est quod sumus nos, uti nos perficeret esse quod est ipse.", "Il est devenu ce que nous sommes, pour faire de nous ce qu’il est lui-même.", "Contre les hérésies, V, préface"]}, {"h": "Un artisan de paix", "p": ["Vers 190, l’évêque de Rome Victor veut exclure de la communion les Églises d’Asie, qui célèbrent Pâques à une date différente. Irénée lui écrit pour l’en dissuader : les anciens, rappelle-t-il, avaient gardé la paix malgré ces différences. Eusèbe note qu’il portait bien son nom, qui signifie « pacifique »."]}, {"h": "Mémoire", "p": ["On ignore la date et les circonstances de sa mort ; la tradition qui fait de lui un martyr est tardive. Son tombeau était vénéré dans la crypte de l’église Saint-Irénée de Lyon, saccagée en 1562. Ses œuvres, écrites en grec, ne nous sont parvenues qu’en traduction : latine pour le Contre les hérésies, arménienne pour la Démonstration de la prédication apostolique.", "L’Église orthodoxe le commémore le 23 août comme hiéromartyr ; l’Occident le fête le 28 juin. Sa théologie de la récapitulation et de la divinisation de l’homme est très présente chez les théologiens orthodoxes."]}], "reperes": [["Naissance", "Asie Mineure, vers 130-140"], ["Évêque", "Lyon, après 177"], ["Mort", "Vers 200"], ["Fête", "23 août"]], "oeuvres": [["Contre les hérésies (Adversus haereses)", "Cinq livres ; original grec perdu, traduction latine ancienne complète."], ["Démonstration de la prédication apostolique", "Exposé de la foi ; conservé en arménien."]], "sources": ["Eusèbe de Césarée, Histoire ecclésiastique, V (lettre des Églises de Lyon et de Vienne ; Irénée).", "A. Rousseau, L. Doutreleau et al. (éd., trad.), Irénée de Lyon, Contre les hérésies, Paris, Cerf, Sources chrétiennes 100, 152-153, 210-211, 263-264, 293-294.", "A. Rousseau (éd., trad.), Démonstration de la prédication apostolique, Sources chrétiennes 406, 1995."], "credit": ""};
+if (anglais() && EN.poser) EN.poser(VIE_IRENEE);
 PAGES.gaules = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre() {
   /* Vies des saints des Gaules : mêmes codes que les pages de livres (en-tête flouté, vignette, cartes blanches, listes ; pas de doré) */
   const m = etat.moisGaules ?? 10, nov = m === 10;
@@ -1435,8 +1434,11 @@ const BI = window.BIBLE; BI.textes.jean = { 1: D.JEAN1 };
 /* tous les livres sont lisibles : ceux que bible.js ne décrit pas viennent de bible/fr/<livre>.js (français seul) */
 LIVRES.forEach(g => g.l.forEach(([, n, id]) => { if (!BI.livres[id]) BI.livres[id] = { chapitres: n, fichier: `bible/fr/${id}.js?v=${BI.versionFr}`, textes: [].concat(BI.sourceFr[id] || (g.nt ? 'segond1910' : 'giguet')) }; }));
 /* Jean 1 (cinq langues, commentaires) est toujours là ; les chapitres 2 à 21 se chargent à la demande */
-const livreCharge = l => !!BI.textes[l] && (l !== 'jean' || !!BI.textes.jean[2]);
+const fichierEn = l => l === 'matthieu' ? null : `bible/en/${l}.js?v=${BI.versionEn}`; /* Matthieu a déjà l'anglais dans son fichier */
+const enPret = {}; /* livres dont le texte anglais est chargé (ou introuvable) */
+const livreCharge = l => !!BI.textes[l] && (l !== 'jean' || !!BI.textes.jean[2]) && (etat.langue1 !== 'en' || !fichierEn(l) || !!enPret[l]);
 const nomLivre = l => (livreDe(l) || livreDe('jean')).nom;
+const nomLu = l => enLangue(nomLivre(l)); /* nom affiché ; nomLivre reste en français : il sert de clé aux notes et aux surlignages */
 const lisible = (l, c) => !!BI.livres[l] && c >= 1 && c <= BI.livres[l].chapitres;
 const editionDe = (l, c) => { const E = BI.edition[l]; return c == null ? E : E && E.chapitres[c]; };
 const pageLivre = l => (editionDe(l) || {}).icone ? 'evangile-' + l : 'chapitres-' + l;
@@ -1472,10 +1474,19 @@ function chargerTexte(l, suite) {
   const L = BI.livres[l]; if (!L || livreCharge(l)) return suite && suite();
   if (enCharge[l]) return suite && enCharge[l].push(suite);
   enCharge[l] = suite ? [suite] : [];
-  const x = document.createElement('script'); x.src = L.fichier;
-  x.onload = () => { if (l === 'jean') { const F = BI.textes.jean[1]; BI.textes.jean[1] = { ...D.JEAN1, fr: D.JEAN1.fr.concat(F ? F.fr.slice(D.JEAN1.fr.length) : []) }; } /* versets 1 à 14 en cinq langues, la suite en français */ const q = enCharge[l]; delete enCharge[l]; q.forEach(f => f()); };
-  x.onerror = () => { const q = enCharge[l]; delete enCharge[l]; x.remove(); if (q.length) dire('Texte indisponible sans connexion'); };
-  document.head.append(x);
+  const fini = () => { poserLangueBible(l); const q = enCharge[l]; delete enCharge[l]; q.forEach(f => f()); };
+  const script = (src, ok, rate) => { const x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = () => { x.remove(); rate(); }; document.head.append(x); };
+  const anglaisEnsuite = () => { const f = etat.langue1 === 'en' && !enPret[l] && fichierEn(l); if (!f) return fini();
+    script(f, () => { enPret[l] = 1; const T = (BI.anglaise || {})[l] || {}; for (const c in T) if (BI.textes[l][c]) Object.assign(BI.textes[l][c], T[c]); fini(); }, () => { enPret[l] = 1; fini(); setTimeout(() => delete enPret[l], 4000); }); };
+  if (BI.textes[l] && (l !== 'jean' || BI.textes.jean[2])) return anglaisEnsuite();
+  script(L.fichier, () => { if (l === 'jean') { const F = BI.textes.jean[1]; BI.textes.jean[1] = { ...D.JEAN1, fr: (D.JEAN1.vf || D.JEAN1.fr).concat(F ? F.fr.slice(D.JEAN1.fr.length) : []) }; } /* versets 1 à 14 en cinq langues, la suite en français */ anglaisEnsuite(); },
+    () => { const q = enCharge[l]; delete enCharge[l]; if (q.length) dire('Texte indisponible sans connexion'); });
+}
+/* « fr » est le texte principal, lu partout dans l'app (lecture, recherche, partage, copie) : en anglais, on y met l'anglais et le français attend dans « vf » */
+function poserLangueBible(l) {
+  for (const id of l ? [l] : Object.keys(BI.textes)) for (const c in BI.textes[id]) { const B = BI.textes[id][c]; if (!B.fr) continue;
+    B.vf = B.vf || B.fr; B.fr = etat.langue1 === 'en' && B.en ? B.vf.map((t, k) => B.en[k] || t) : B.vf; if (B.avantEn) { B.avantFr = B.avantFr || B.avant; B.avant = etat.langue1 === 'en' ? B.avantEn : B.avantFr; }
+    delete indexBible[id]; }
 }
 const lieuDeRef = ref => { const m = String(ref).match(/^(.+) (\d+), (\d+)$/); if (!m) return null; for (const l in BI.livres) if (nomLivre(l) === m[1] && lisible(l, +m[2])) return [l, +m[2], +m[3] - 1]; return null; };
 const texteRef = ref => { const x = lieuDeRef(ref), B = x && texteChap(x[0], x[1]); return B ? B.fr[x[2]] || '' : ''; };
@@ -1518,11 +1529,12 @@ function sommaire(l, court) {
 /* sources d'un livre, rangées par nature : Écritures, éditorial, tradition */
 const NATURES = [['ecriture', 'Saintes Écritures'], ['editorial', 'Contenus éditoriaux'], ['tradition', 'Textes traditionnels']];
 function sourcesDe(l) { const L = BI.livres[l] || {}, E = editionDe(l) || {};
-  return [...(L.textes || []), E.source, ANC.livres[l] && (l === 'apocalypse' ? 'andre' : 'slavon'), ...(ANC.synopses[l] || []).map(k => ANC.textes[k].synopse)].filter(Boolean).map(k => BI.sources[k]); }
+  const textes = etat.langue1 === 'en' && l !== 'matthieu' ? [l === 'psaumesdesalomon' ? 'gray' : livreDe(l).groupe.nt ? 'webc' : 'brenton'] : L.textes || []; /* texte anglais : bible/en/ */
+  return [...textes, E.source, ANC.livres[l] && (l === 'apocalypse' ? 'andre' : 'slavon'), ...(ANC.synopses[l] || []).map(k => ANC.textes[k].synopse)].filter(Boolean).map(k => BI.sources[k]); }
 function feuilleSources(l) {
   const S = sourcesDe(l), E = editionDe(l) || {};
   pageBible(`${teteFeuille(esc(nomLivre(l)), 'Sources', '')}<div class="be-sources be-nt">${NATURES.map(([n, t]) => { const g = S.filter(s => s.nature === n); if (!g.length) return '';
-    return `<h3>${t}</h3>${g.map(s => `<p><b>${esc(s.auteur ? s.auteur + ', ' : '')}${esc(s.titre)}</b>${[s.edition, s.traduction, s.statut && 'Texte ' + s.statut, s.droits].filter(Boolean).map(x => `<span>${ty(x[0].toUpperCase() + x.slice(1))}</span>`).join('')}</p>`).join('')}`; }).join('')}
+    return `<h3>${t}</h3>${g.map(s => `<p><b>${esc(s.auteur ? s.auteur + ', ' : '')}${esc(s.titre)}</b>${[s.edition, s.traduction, s.statut && (s.langue === 'en' ? 'Text ' : 'Texte ') + s.statut, s.droits].filter(Boolean).map(x => `<span>${ty(x[0].toUpperCase() + x.slice(1))}</span>`).join('')}</p>`).join('')}`; }).join('')}
     ${E.icone ? `<h3>Icône</h3><p><b>${ty(E.icone.credit)}</b><span>${esc(E.icone.droits)}</span></p>` : ''}${BI.illustrations[l] ? `<h3>Icônes des chapitres</h3>${Object.entries(BI.illustrations[l]).map(([c, n]) => `<p><b>${c}. ${ty(BI.scenes[n].credit)}</b><span>${esc(BI.scenes[n].droits)}, image recadrée</span></p>`).join('')}` : ''}</div>`);
 }
 const FLECHE = sv('<path d="M5 12h14M13 6l6 6-6 6"/>', 17);
@@ -1575,7 +1587,7 @@ PAGES.ancien = { onglet: 'bible', haut: 'retour', rendre(id) {
 PAGES.sommaire = { onglet: 'bible', haut: 'retour', rendre(l) {
   const A = ancienDe(l); if (!A.chapitres) return PAGES.chapitres.rendre(l);
   chargerTexte(l, BI.textes[l] || !BI.livres[l] ? null : () => { if (route.nom === 'sommaire') rendre(); });
-  return `<article class="pad be-page be-nt"><h1>Sommaire traditionnel</h1><p class="be-dates">Évangile selon ${esc(editionDe(l).nom)}</p>
+  return `<article class="pad be-page be-nt"><h1>Sommaire traditionnel</h1><p class="be-dates">${anglais() ? 'Gospel according to' : 'Évangile selon'} ${esc(editionDe(l).nom)}</p>
     ${Object.entries(A.chapitres).map(([c, x]) => { const B = texteChap(l, c); return `<section class="be-somt"><h2>Chapitre ${c}</h2>${x.map(([v, t]) => { const k = parseInt(v), ok = B && k <= B.fr.length;
       return `<${ok ? `button data-act="aller-ref-${l}-${c}-${k - 1}"` : 'p'} class="be-el"><span>${esc(v)}</span><span>${riche(t)}</span></${ok ? 'button' : 'p'}>`; }).join('')}</section>`; }).join('')}
     ${notesBas(A.notes)}${lienTexte(l + '-sections')}</article>`;
@@ -1688,7 +1700,7 @@ function blocVersetAccueil() {
 /* Prologue du jour en story plein écran, en fil continu : chaque toucher ajoute la suite sous le texte déjà lu ; on remonte librement
    (toucher ramène alors à l'endroit où l'on en était) et les barres du haut ne comptent que ce qui a été dévoilé.
    #prologue-MM-JJ : couverture, verset, homélie, méditation point par point, prière, fin ; #prologue-MM-JJ-reflexion : la réflexion, au choix du lecteur. Images : v/prologue/. */
-const phrasesPg = t => t.split(/(?<=[.!?…](?: »)?)\s+(?=[A-ZÀ-ÝŒ«])/);
+const phrasesPg = t => t.split(/(?<=[.!?…](?: »|”)?)\s+(?=[A-ZÀ-ÝŒ«“])/);
 /* regroupe les phrases en écrans d'une longueur agréable ; une phrase trop longue est coupée à une ponctuation forte */
 function ecransPg(paras, max = 210) {
   return paras.flatMap(p => {
@@ -1884,6 +1896,7 @@ async function dessinerPart(o, fond, format, photo, style, teinte) {
   return c;
 }
 function feuillePartage(o) {
+  o = { ...o, ref: enLangue(o.ref) };
   let fond = lire('fondPartage', 'livre'), format = lire('formatPartage', 'story'), style = lire('stylePartage', 'dessous'), teinte = lire('teintePartage', 'auto'), tour = 0, liste = [], i = 0;
   if (!catPart(fond)) fond = 'livre'; /* fond retiré depuis */
   let cat = catPart(fond).id; const faites = new Map(), places = {};      /* images déjà fabriquées ; dernière place dans chaque catégorie */
@@ -2218,7 +2231,13 @@ const confDemande = d => /-o$/.test(d.type || '') ? 'Orthodoxe' : d.conf && d.co
 const photoDemande = d => d.d ? `<span class="dp-av">${photoProfil()}</span>` : d.srv && imageSaint(d.av) ? `<span class="dp-av"><img src="${esc(imageSaint(d.av))}" alt=""></span>` : !d.srv && d.av ? `<span class="dp-av"><img src="v/avatars/${d.av}.webp" alt=""></span>` : `<span class="dp-av dp-av-v">${sv(ICO_PERSONNE, 24)}</span>`;
 const titreDemande = d => d.titre ? `<span class="dp-qui">${esc(d.titre)}</span>` : `<span>Pour</span> <span class="dp-qui">${esc(d.nom || '…')}</span>`;
 /* petite prière selon le sujet, en gris à gauche du bouton (rédaction Doxologie, à relire) */
-const PRIERES_DP = {
+const PRIERES_DP = anglais() ? {   /* English: our own translation, to be proofread */
+  sante: n => `O Lord, physician of souls and bodies, heal ${n}.`,
+  travail: n => `O Lord, uphold ${n} and bless the work of their hands.`,
+  foi: n => `O Lord, enlighten ${n} and strengthen their faith.`,
+  autre: n => `O Lord, have mercy on ${n} and grant them thy peace.`,
+  defunt: n => `Give rest, O Lord, to the soul of ${n}. Memory eternal!`
+} : {
   sante: n => `Seigneur, médecin des âmes et des corps, guéris ${n}.`,
   travail: n => `Seigneur, soutiens ${n} et bénis l’ouvrage de ses mains.`,
   foi: n => `Seigneur, éclaire ${n} et affermis sa foi.`,
@@ -2227,7 +2246,7 @@ const PRIERES_DP = {
 };
 /* le bouton réunit les mains jointes et le nombre de personnes qui prient */
 const basDemande = d => { const p = priee(d), n = (d.n || 0) + (p && !d.srv ? 1 : 0);
-  return `<div class="dp-b"><p class="dp-inv dp-qui">${PRIERES_DP[sujetDe(d)](esc(d.nom || 'ton serviteur'))}</p><button class="dp-mains" data-act="dp-prier-${d.id}" aria-pressed="${p}" aria-label="${p ? 'J’ai prié' : 'Prier'}, ${n}"><span aria-hidden="true">🕯️</span><b>${n}</b></button></div>`; };
+  return `<div class="dp-b"><p class="dp-inv dp-qui">${PRIERES_DP[sujetDe(d)](esc(d.nom || (anglais() ? 'thy servant' : 'ton serviteur')))}</p><button class="dp-mains" data-act="dp-prier-${d.id}" aria-pressed="${p}" aria-label="${p ? 'J’ai prié' : 'Prier'}, ${n}"><span aria-hidden="true">🕯️</span><b>${n}</b></button></div>`; };
 /* un post se lit de haut en bas : qui demande (photo, prénom), pour qui, l'intention, puis les mains jointes pour prier.
    Défunt dont c'est le 1er, 3e, 9e ou 40e jour (rappel à tous) : « pour qui » est posé sur la photo de la veilleuse */
 const ETATS_DP = { attente: 'En cours de relecture', refusee: 'Non publiée' };
@@ -2404,7 +2423,7 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
   const creer = vue === 'creer', mail = vue === 'mail', titreC = creer ? 'Créer un compte' : 'Se connecter';
   const priere = !!suite || ['prieres', 'priez'].includes(route.nom);   /* l'image de la prière ne sert que dans l'espace de prière */
   const deuxCases = `<label class="cpt-case"><input type="checkbox" id="dpc-lu"><span>J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la <a href="https://doxologie.fr/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
-    <label class="cpt-case"><input type="checkbox" id="dpc-acc"><span>J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.</span></label>`;
+    <label class="cpt-case"><input type="checkbox" id="dpc-acc"><span>J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.</span></label>${texteFr('J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la politique de confidentialité. J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.')}`;
   feuille((mail ? popRond('Vérifiez vos e-mails', 'lettre', 'bleu') : priere ? popPhoto(titreC, 'foret') : popBanniere(titreC)) + `<div class="dp-form">
     ${mail ? `<p class="dp-intro">Un lien de confirmation a été envoyé à cette adresse :</p><p class="dp-intro"><b>${esc(o.email)}</b></p><p class="dp-intro">Touchez ce lien, puis revenez ici pour vous connecter. Pensez aux indésirables.</p>`
       : `${o.note || creer || suite ? `<p class="dp-intro">${o.note || (creer ? 'Gratuit. Le même compte marche sur doxologie.fr.' : 'Un compte Doxologie est demandé pour prier, demander ou signaler. Lire reste libre.')}</p>` : ''}
@@ -2451,6 +2470,8 @@ function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
     ok.onclick = partir; f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) partir(); });
   });
 }
+/* en anglais : la traduction des accords n'est pas encore validée ; c'est le texte français, montré dessous, qui fait foi */
+const texteFr = t => anglais() ? `<details data-tel-quel class="accord-fr" style="font-size:13px;line-height:1.45;opacity:.75;margin:4px 0 12px"><summary>English translation for information. The French text applies.</summary><p lang="fr" style="margin-top:6px">${t}</p></details>` : '';
 function feuilleAccordDp(suite) {
   feuille(popPhoto('Votre accord', 'foret', true) + `<div class="dp-form dp-accord">
     <p class="dp-intro">Prier ici peut révéler votre foi, et une demande peut parler de la santé de quelqu’un. La loi demande donc votre accord.</p>
@@ -2458,6 +2479,7 @@ function feuilleAccordDp(suite) {
     ${IN.ia ? '<li>' + popIco('equipe', 'vert') + '<b>Relu par une IA</b><span>Le texte est vérifié par le service d’Anthropic (États-Unis), sans votre compte ni votre e-mail. Il y est effacé sous 30 jours, sauf abus ou obligation légale.</span></li>' : '<li>' + popIco('equipe', 'vert') + '<b>Relu par notre équipe</b><span>Chaque demande est lue par une personne de l’équipe avant de paraître.</span></li>'}
     <li>${popIco('temps', 'ambre')}<b>Effacé après 40 jours</b><span>Ou dès que vous le souhaitez, dans « Mes demandes ».</span></li></ul>
     <p>Pour un proche, demandez-lui son accord si vous le pouvez.</p>
+    ${texteFr(`Prier ici peut révéler votre foi, et une demande peut parler de la santé de quelqu’un. La loi demande donc votre accord. Visible de tous : le prénom, la confession et le texte d’une demande ; jamais votre compte ni votre e-mail. ${IN.ia ? 'Relu par une IA : le texte est vérifié par le service d’Anthropic (États-Unis), sans votre compte ni votre e-mail ; il y est effacé sous 30 jours, sauf abus ou obligation légale.' : 'Relu par notre équipe : chaque demande est lue par une personne de l’équipe avant de paraître.'} Effacé après 40 jours, ou dès que vous le souhaitez, dans « Mes demandes ». Pour un proche, demandez-lui son accord si vous le pouvez.`)}
     <button class="dp-envoi" id="dpa-oui">J’accepte</button><button class="dp-lien" data-ferme>Non merci</button></div>`, f => {
     $('#dpa-oui', f).onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await IN.accorder(); fermerFeuille(!suite); if (suite) suite(); } catch (x) { b.disabled = false; direErreur(x); } };
   });
@@ -4199,12 +4221,17 @@ const ALIAS_LIVRES = { genese: 'gn ge', exode: 'ex', levitique: 'lv', nombres: '
   osee: 'os', amos: 'am', michee: 'mi', joel: 'jl', abdias: 'ab', jonas: 'jon', nahum: 'na', habacuc: 'ha', sophonie: 'so', aggee: 'ag', zacharie: 'za', malachie: 'ml', isaie: 'is', jeremie: 'jr', baruch: 'ba', lamentations: 'lm', ezechiel: 'ez', daniel: 'dn',
   matthieu: 'mt', marc: 'mc', luc: 'lc', jean: 'jn', actesdesapotres: 'ac actes', romains: 'rm ro', '1corinthiens': '1 co', '2corinthiens': '2 co', galates: 'ga', ephesiens: 'ep eph', philippiens: 'ph', colossiens: 'col', '1thessaloniciens': '1 th', '2thessaloniciens': '2 th', '1timothee': '1 tm|1 ti', '2timothee': '2 tm|2 ti', tite: 'tt', philemon: 'phm', hebreux: 'he heb', jacques: 'jc', '1pierre': '1 p', '2pierre': '2 p', '1jean': '1 jn', '2jean': '2 jn', '3jean': '3 jn', apocalypse: 'ap' };
 const aliasDe = l => { const a = ALIAS_LIVRES[l] || ''; return /^\d/.test(a) ? a.split('|') : a.split(' ').filter(Boolean); };
+/* noms et abréviations anglais ; « 1 Samuel » est ici « 1 Kings » */
+const ALIAS_EN = { genese: 'gen', exode: 'exod', levitique: 'lev', nombres: 'num', deuteronome: 'deut', josue: 'josh', juges: 'judg', '1regnes': '1 samuel|1 sam', '2regnes': '2 samuel|2 sam', '3regnes': '3 kings|3 kgs', '4regnes': '4 kings|4 kgs', '1paralipomenes': '1 chronicles|1 chr', '2paralipomenes': '2 chronicles|2 chr',
+  nehemie: 'neh', tobie: 'tobit tob', psautier: 'psalm psalms pss', proverbes: 'prov', ecclesiaste: 'eccl', cantiquedescantiques: 'song', sagessedesalomon: 'wis wisdom', sagessedesirac: 'sirach sir ecclesiasticus', osee: 'hos', michee: 'mic', abdias: 'obad', nahum: 'nah', habacuc: 'hab', sophonie: 'zeph', aggee: 'hag', zacharie: 'zech', malachie: 'mal', isaie: 'isa', jeremie: 'jer', lamentations: 'lam', ezechiel: 'ezek', daniel: 'dan',
+  matthieu: 'matt', marc: 'mk', luc: 'lk', jean: 'jn', actesdesapotres: 'acts', romains: 'rom', '1corinthiens': '1 cor', '2corinthiens': '2 cor', galates: 'gal', ephesiens: 'eph', philippiens: 'phil', '1thessaloniciens': '1 thess', '2thessaloniciens': '2 thess', '1timothee': '1 tim', '2timothee': '2 tim', tite: 'titus', philemon: 'philem', jacques: 'james jas', '1pierre': '1 pet', '2pierre': '2 pet', apocalypse: 'rev' };
+const aliasEn = l => { const a = ALIAS_EN[l] || ''; return /^\d/.test(a) ? a.split('|') : a.split(' ').filter(Boolean); };
 /* « jean 3 16 », « ps 50 », « 1 co 13 », « jean » : { livres, c, v } */
 function lireReference(q) {
   const m = q.replace(/^(\d)([a-z])/, '$1 $2').match(/^((?:\d )?[a-z][a-z ]*?)(?: ?(\d+))?(?: (\d+))?$/); if (!m) return null;
   const n = m[1].trim(), c = +m[2] || 0, v = +m[3] || 0, ids = LIVRES.flatMap(g => g.l.map(x => x[2]));
-  const exact = ids.filter(l => pliBible(nomLivre(l)) === n || aliasDe(l).includes(n));
-  const livres = exact.length ? exact : n.length < 3 ? [] : ids.filter(l => { const p = pliBible(nomLivre(l)); return p.startsWith(n) || (' ' + p).includes(' ' + n) || aliasDe(l).some(a => a.length > 3 && a.startsWith(n)); });
+  const exact = ids.filter(l => pliBible(nomLivre(l)) === n || pliBible(nomLu(l)) === n || aliasDe(l).includes(n) || (anglais() && aliasEn(l).includes(n)));
+  const livres = exact.length ? exact : n.length < 3 ? [] : ids.filter(l => { const p = pliBible(nomLu(l)); return p.startsWith(n) || (' ' + p).includes(' ' + n) || aliasDe(l).some(a => a.length > 3 && a.startsWith(n)); });
   const ouverts = livres.filter(l => !c || lisible(l, c)); /* chapitre qui n'existe pas (« Jean 40 ») : on propose le livre */
   return ouverts.length ? { livres: ouverts.slice(0, 3), c, v } : livres.length ? { livres: livres.slice(0, 3), c: 0, v: 0 } : null;
 }
@@ -4236,33 +4263,33 @@ function bibleChercheOuvrir() {
   const q = $('#bc-q'), box = $('#bc-res'), livresIci = LIVRES.flatMap(g => g.l.map(x => x[2])); let portee = 'tout', attente = 0, reste = 0, combien = 40;
   box.style.height = Math.max(200, defile.getBoundingClientRect().bottom - box.getBoundingClientRect().top) + 'px';
   /* petite image du livre, sinon ses initiales sur sa couleur */
-  const image = (l, src) => { src = src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''); const m = nomLivre(l).match(/^(\d)?\s*(.{2})/); return `<span class="bc-im">${esc((m[1] || '') + m[2])}${src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`; };
+  const image = (l, src) => { src = src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''); const m = nomLu(l).match(/^(\d)?\s*(.{2})/); return `<span class="bc-im">${esc((m[1] || '') + m[2])}${src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`; };
   const ligne = (l, act, titre, sous, src) => `<button class="bc-ligne" data-ton="${tonDe(l)}" data-act="${act}">${image(l, src)}<span><b>${titre}</b><small>${sous}</small></span>${fleche}</button>`;
   const vide = () => { const rec = lire('bible-cherches', []);
     return `${rec.length ? `<p class="bc-h">Récemment<button type="button" class="bc-oublier">Effacer</button></p><div class="bc-puces">${rec.map(t => `<button type="button" data-bcq="${esc(t)}">${sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>', 15)}<span>${esc(t)}</span></button>`).join('')}</div>` : ''}
-      <p class="bc-h">Thèmes</p><div class="bc-puces">${THEMES_BIBLE.map(t => `<button type="button" data-bcq="${t}"><span>${t}</span></button>`).join('')}</div>
-      <p class="bc-h">Passages connus</p><div class="bc-carte">${CONNUS_BIBLE.map(([t, l, c]) => ligne(l, `bible-cherche-chap-${l}-${c}`, t, `${esc(nomLivre(l))} ${c}`, (sceneDe(l, c) || {}).src)).join('')}</div>`; };
+      <p class="bc-h">Thèmes</p><div class="bc-puces">${THEMES_BIBLE.map(t => `<button type="button" data-bcq="${enLangue(t)}"><span>${t}</span></button>`).join('')}</div>
+      <p class="bc-h">Passages connus</p><div class="bc-carte">${CONNUS_BIBLE.map(([t, l, c]) => ligne(l, `bible-cherche-chap-${l}-${c}`, t, `${esc(nomLu(l))} ${c}`, (sceneDe(l, c) || {}).src)).join('')}</div>`; };
   const maj = () => {
     if (!box.isConnected) return;
     $('.bc-vider', barre).hidden = !q.value;
     const v = pliBible(q.value), mots = [...new Set(v.split(' '))].filter(Boolean);
     if (v.length < 2) { box.innerHTML = vide(); return; }
     const R = lireReference(v); let h = '';
-    if (R && R.livres.length) h += `<div class="bc-carte">${R.livres.map(l => { const B = R.c && texteChap(l, R.c), t = R.v && B && B.fr[R.v - 1], E = editionDe(l, R.c) || {}, n = esc(nomLivre(l));
-      return t ? ligne(l, `bible-cherche-aller-${l}-${R.c}-${R.v - 1}`, `${n} ${R.c}, ${R.v}`, esc(t)) : R.c ? ligne(l, `bible-cherche-chap-${l}-${R.c}`, `${n} ${R.c}`, esc(E.t || 'Lire le chapitre'), (sceneDe(l, R.c) || {}).src)
+    if (R && R.livres.length) h += `<div class="bc-carte">${R.livres.map(l => { const B = R.c && texteChap(l, R.c), t = R.v && B && B.fr[R.v - 1], E = editionDe(l, R.c) || {}, n = esc(nomLu(l));
+      return t ? ligne(l, `bible-cherche-aller-${l}-${R.c}-${R.v - 1}`, anglais() ? `${n} ${R.c}:${R.v}` : `${n} ${R.c}, ${R.v}`, esc(t)) : R.c ? ligne(l, `bible-cherche-chap-${l}-${R.c}`, `${n} ${R.c}`, esc(E.t || 'Lire le chapitre'), (sceneDe(l, R.c) || {}).src)
         : ligne(l, `bible-cherche-livre-${l}`, n, `${livreDe(l).n} chapitre${livreDe(l).n > 1 ? 's' : ''}`); }).join('')}</div>`;
     const estRef = R && R.livres.length && R.c;
     const cote = l => livreDe(l).groupe.nt ? 'nt' : 'at';
     const P = estRef ? [] : lesPassages().map(x => [noteTexte(x[4], v, mots), x]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
-    if (P.length) h += `<p class="bc-h">Passages</p><div class="bc-carte">${P.map(([l, c, k, t]) => ligne(l, k > 1 ? `bible-cherche-aller-${l}-${c}-${k - 1}` : `bible-cherche-chap-${l}-${c}`, esc(t), `${esc(nomLivre(l))} ${c}${k > 1 ? ', ' + k : ''}`, (sceneDe(l, c) || {}).src)).join('')}</div>`;
+    if (P.length) h += `<p class="bc-h">Passages</p><div class="bc-carte">${P.map(([l, c, k, t]) => ligne(l, k > 1 ? `bible-cherche-aller-${l}-${c}-${k - 1}` : `bible-cherche-chap-${l}-${c}`, esc(t), `${esc(nomLu(l))} ${c}${k > 1 ? (anglais() ? ':' : ', ') + k : ''}`, (sceneDe(l, c) || {}).src)).join('')}</div>`;
     if (!estRef) {
       const trouver = large => livresIci.flatMap(l => versetsBible(l).map(x => [noteTexte(x[3], v, mots, large), l, x]).filter(x => x[0]));
       let tout = trouver(false); if (!tout.length) tout = trouver(true);
       tout.sort((a, b) => b[0] - a[0]); /* tri stable : à égalité, l'ordre de la Bible */
       const nb = { tout: tout.length, at: 0, nt: 0 }; tout.forEach(x => nb[cote(x[1])]++);
-      const r = portee === 'tout' ? tout : tout.filter(x => cote(x[1]) === portee), nombre = n => n.toLocaleString('fr-FR');
+      const r = portee === 'tout' ? tout : tout.filter(x => cote(x[1]) === portee), nombre = n => n.toLocaleString(anglais() ? 'en-GB' : 'fr-FR');
       if (tout.length) h += `<p class="bc-h">Versets</p><div class="bc-portee">${[['tout', 'Toute la Bible'], ['at', 'Ancien'], ['nt', 'Nouveau']].map(([k, t]) => `<button type="button" data-bcp="${k}" aria-pressed="${k === portee}"><span>${t}</span> <small>${nombre(nb[k])}</small></button>`).join('')}</div>
-        ${r.slice(0, combien).map(([, l, [c, i, t]]) => `<button class="bc-v" data-ton="${tonDe(l)}" data-act="bible-cherche-aller-${l}-${c}-${i}"><small>${esc(nomLivre(l))} ${c}, ${i + 1}</small><span>${marquerMots(t, mots)}</span></button>`).join('')}
+        ${r.slice(0, combien).map(([, l, [c, i, t]]) => `<button class="bc-v" data-ton="${tonDe(l)}" data-act="bible-cherche-aller-${l}-${c}-${i}"><small>${esc(nomLu(l))} ${c}${anglais() ? ':' : ', '}${i + 1}</small><span>${marquerMots(t, mots)}</span></button>`).join('')}
         ${r.length > combien ? '<button type="button" class="bc-plus">Afficher plus de versets</button>' : ''}${r.length ? '' : '<p class="bc-rien">Aucun verset dans cette partie de la Bible.</p>'}`;
       if (reste) h += '<p class="bc-rien">Recherche en cours…</p>';
       else if (!h) h = `<div class="bc-zero">${sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 30)}<b>Aucun verset trouvé</b><span>Essayez un autre mot, ou une référence comme « Jean 3, 16 ».</span></div>`;
@@ -4481,6 +4508,7 @@ function texteCommentaire(v, i) {
   return `${c.auteur}, sur Jean 1, ${v + 1}\n« ${D.JEAN1.fr[v]} »\n\n${paras.join('\n\n')}\n\n${c.oeuvre} · Doxologie`;
 }
 function copierTexte(t) {
+  if (anglais()) t = EN.references(t).replace(/«\s?/g, '“').replace(/\s?»/g, '”');
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(t).then(() => true, () => copierVieux(t));
   return Promise.resolve(copierVieux(t));
 }
@@ -4634,13 +4662,13 @@ function feuilleRecherche() {
     { t: 'Hymnographie du jour', s: 'Tropaires et kondakia', c: 'pages', go: 'hymnographie', ico: I.coeur },
     { t: 'Mon profil', s: 'Saint patron, église, compte', c: 'pages', go: 'profil', ico: I.globe, m: 'profil compte photo connexion deconnexion patron' },
     { t: 'Réglages', s: 'Calendrier, usage, apparence', c: 'pages', go: 'parametres', ico: I.globe, m: 'parametres theme notifications langue' }
-  ].map(x => ({ ...x, kt: ` ${pliBible(x.t)}`, k: ` ${pliBible(`${x.t} ${x.s} ${x.m || ''}`)}` }));
+  ].map(x => { const t = enLangue(x.t), u = enLangue(x.s); return { ...x, t, s: u, kt: ` ${pliBible(t)}`, k: ` ${pliBible(`${t} ${u} ${x.t} ${x.m || ''}`)}` }; });
   const CATS = [['saints', 'Saints'], ['prieres', 'Prières'], ['bible', 'Bible'], ['eglises', 'Églises'], ['reliques', 'Reliques'], ['pages', 'Pages']];
   const image = x => `<span class="bc-im rch-im">${x.ico || ''}${x.im ? `<img src="${x.im}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`;
   const colle = t => t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»'); /* un guillemet ne reste jamais seul à la ligne */
   const fleche = sv('<path d="M9 6l6 6-6 6"/>', 16);
   const ligne = (x, mots = []) => `<button class="bc-ligne" ${x.go ? `data-go="${x.go}"` : `data-act="${x.act}"`} data-ferme data-garde>${image(x)}<span><b>${mots.length ? marquerMots(colle(x.t), mots) : esc(colle(x.t))}</b><small>${esc(x.s)}</small></span>${fleche}</button>`;
-  const passage = (l, c, k, t) => ({ t, s: `${nomLivre(l)} ${c}${k > 1 ? ', ' + k : ''}`, c: 'bible', act: k > 1 ? `bible-cherche-aller-${l}-${c}-${k - 1}` : `bible-cherche-chap-${l}-${c}`, im: (sceneDe(l, c) || {}).src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''), ico: esc(nomLivre(l).slice(0, 2)) });
+  const passage = (l, c, k, t) => ({ t, s: enLangue(`${nomLivre(l)} ${c}${k > 1 ? ', ' + k : ''}`), c: 'bible', act: k > 1 ? `bible-cherche-aller-${l}-${c}-${k - 1}` : `bible-cherche-chap-${l}-${c}`, im: (sceneDe(l, c) || {}).src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''), ico: esc(nomLu(l).slice(0, 2)) });
   const raccourcis = [['Lectures du jour', 'lecture-apotre'], soir() ? ['Prières du soir', 'priere-soir'] : ['Prières du matin', 'priere-matin'], ['Calendrier', 'calendrier'], ['Vies des saints', 'saints'], ['Églises', 'liste-paroisses']];
   const decouvrir = [L.find(x => x.go === 'saint-' + j.une), passage('luc', 15, 0, 'Le fils prodigue'), L.find(x => x.c === 'reliques' && x.im), L.find(x => x.go === 'priez')].filter(Boolean);
   let cat = 'tout';
@@ -4657,7 +4685,7 @@ function feuilleRecherche() {
       if (v.length < 2) { res.innerHTML = vide(); return; }
       const trouve = (k, m) => k.includes(' ' + m) || (m.length > 3 && k.includes(m));
       const note = x => !mots.every(m => trouve(x.k, m)) ? 0 : x.kt.startsWith(' ' + v) ? 4 : x.kt.includes(' ' + v) ? 3 : mots.every(m => trouve(x.kt, m)) ? 2 : 1;
-      const R = lireReference(v), refs = R ? R.livres.map(l => ({ ...passage(l, R.c || 1, R.v, `${nomLivre(l)}${R.c ? ' ' + R.c : ''}${R.c && R.v ? ', ' + R.v : ''}`), s: R.c ? (editionDe(l, R.c) || {}).t || 'Lire le chapitre' : `${livreDe(l).n} chapitre${livreDe(l).n > 1 ? 's' : ''}`, ...(R.c ? {} : { act: 'bible-cherche-livre-' + l }) })) : [];
+      const R = lireReference(v), refs = R ? R.livres.map(l => ({ ...passage(l, R.c || 1, R.v, enLangue(`${nomLivre(l)}${R.c ? ' ' + R.c : ''}${R.c && R.v ? ', ' + R.v : ''}`)), s: R.c ? (editionDe(l, R.c) || {}).t || 'Lire le chapitre' : `${livreDe(l).n} chapitre${livreDe(l).n > 1 ? 's' : ''}`, ...(R.c ? {} : { act: 'bible-cherche-livre-' + l }) })) : [];
       const passages = R && R.c ? [] : lesPassages().map(x => [noteTexte(x[4], v, mots), x]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 30).map(([, [l, c, k, t]]) => passage(l, c, k, t));
       const par = { bible: [...refs, ...passages] };
       L.map(x => [note(x), x]).filter(x => x[0]).sort((a, b) => b[0] - a[0]).forEach(([, x]) => (par[x.c] = par[x.c] || []).push(x));
@@ -4795,7 +4823,7 @@ function action(a, el) {
   if (a === 'cherche-bible') return bibleChercheOuvrir();
   if (a === 'affichage') return feuilleAffichage();
   if (a === 'reglages-bible') return feuilleReglagesBible();
-  if (a.startsWith('langue1-')) { const l = a.slice(8); if (LANGUES1[l]) { etat.langue1 = l; ecrire('langue1', l); } const ap = $('#fe #apercu'); if (ap) ap.textContent = APERCU[etat.langue1]; rendre(); return; }
+  if (a.startsWith('langue1-')) { const l = a.slice(8); if (LANGUES1[l]) { etat.langue1 = l; ecrire('langue1', l); poserLangueBible(); } const ap = $('#fe #apercu'); if (ap) ap.textContent = APERCU[etat.langue1]; rendre(); return; }
   if (a.startsWith('liturg-')) { const l = a.slice(7); etat.bilingue = !!LANGUES2[l]; if (LANGUES2[l]) { etat.langue2 = l; ecrire('langue2', l); } else { etat.latinSeul = false; ecrire('latinSeul', false); } ecrire('bilingue', etat.bilingue); rendre(); majReglagesBible(); return; }
   if (a.startsWith('liturgaff-')) { etat.latinSeul = a.endsWith('seule'); ecrire('latinSeul', etat.latinSeul); rendre(); majReglagesBible(); return; }
   if (a === 'commentaires') { const l = selV().length ? selV() : [0]; etat.comSel = 0; etat.comFiltre = null; return aller('commentaires-' + l.join(',')); }
@@ -4838,7 +4866,7 @@ function action(a, el) {
   if (a.startsWith('usage-')) { etat.usage = a.slice(6); ecrire('usage', etat.usage); $('#bulle')?.remove(); return rendre(); }
   if (a.startsWith('cal-')) { etat.calendrier = a.slice(4); ecrire('calendrier', etat.calendrier); return rendre(); }
   if (a.startsWith('theme-')) { window.dxTheme(a.slice(6)); return rendre(); }
-  if (a.startsWith('langue-')) { etat.langue = a.slice(7); ecrire('langue', etat.langue); appliquerLangue(); return rendre(); }
+  if (a.startsWith('langue-')) { const l = a.slice(7); if (l === etat.langue) return; ecrire('langue', l); ecrire('langue1', l); location.reload(); return; } /* la Bible suit la langue de l'app ; on peut ensuite la changer dans ses réglages */
   if (a === 'ma-fete') { const f = feteUtilisateur(); return dire(f && f.fete ? `Votre fête : ${f.fete} (saint ${f.patron})` : 'Choisissez votre saint patron dans votre compte'); }
   if (a === 'compte') return IN.actif && !IN.connecte() ? feuilleConnexionDp(null, 'creer') : etat.compte ? aller('profil') : feuilleCompte();
   if (a === 'compte-connexion') return IN.actif ? feuilleConnexionDp() : feuilleCompte();

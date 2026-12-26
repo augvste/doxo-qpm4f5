@@ -1,8 +1,15 @@
 /* Traduction anglaise de l'interface (Réglages → Langue → English).
-   Seuls les textes d'interface sont traduits : la Bible, les prières, les vies des saints,
-   les lectures, les hymnes, les citations et les titres de vidéos restent en français.
+   Ici, les textes d'interface ; les contenus (vies, prières, introductions…) sont dans en/ et la Bible dans bible/en/.
    EN.t : texte exact (tel qu'affiché) → anglais ; EN.r : règles pour les textes qui contiennent des nombres ou des dates. */
 window.EN = { t: {
+  /* relevés au contrôle des écrans */
+  'Prototype interactif repris de l’app iPhone. Touchez l’écran comme sur un téléphone.': 'Interactive prototype based on the iPhone app. Touch the screen as on a phone.', 'Écrans': 'Screens', 'Commandes du prototype': 'Prototype controls', 'Anciennes maquettes (canevas) →': 'Old mock-ups (canvas) →',
+  'Saint Séraphim': 'Saint Seraphim', 'Saint Pacôme': 'Saint Pachomius', 'Saint Alypios': 'Saint Alypius', 'Saint Nicon': 'Saint Nikon', 'Saint Gédéon': 'Saint Gideon', 'Saint Athanase et Théodose': 'Saint Athanasius and Theodosius', 'Saint Vsévolod': 'Saint Vsevolod', 'Alypios': 'Alypius', 'Nicon': 'Nikon', 'Athanase et Théodose': 'Athanasius and Theodosius', 'Vsévolod': 'Vsevolod', 
+  'La Pentecôte': 'Pentecost', 'Cathédrale Notre-Dame': 'Notre-Dame Cathedral', '8 caractères, lettres et chiffres': '8 characters, letters and digits', 'Pacôme': 'Pachomius', 'Gédéon': 'Gideon', 'Rémi': 'Remigius', 'Remi': 'Remigius', 'Vierge': 'Virgin', 'fêtée le 3 janvier': 'feast day: 3 January', 'Nouveau calendrier': 'New calendar', 'Ancien calendrier': 'Old calendar', 'Nativité le 25 décembre': 'Nativity on 25 December', 'Nativité le 7 janvier': 'Nativity on 7 January', 'Prêtre': 'Priest', 'Prophète': 'Prophet', 'Moine': 'Monk', 'Hiérarque': 'Hierarch', 'Second higoumène de Landévennec': 'Second abbot of Landévennec', 'le 28 juin 2027 (un seul jour cette année)': '28 June 2027 (a single day this year)',
+  'Nativité de notre Seigneur Jésus-Christ': 'Nativity of our Lord Jesus Christ', 'Théophanie de notre Seigneur': 'Theophany of our Lord', 'Sainte Rencontre du Seigneur': 'Meeting of the Lord', 'Exaltation de la Sainte Croix': 'Exaltation of the Holy Cross',
+  'L’Apôtre et l’Évangile de ce jeudi': 'This Thursday’s Epistle and Gospel', 'Vies des saints d’Occident, des premiers siècles jusqu’au schisme. D’après Mgr Paul Guérin, Les Petits Bollandistes.': 'Lives of the saints of the West, from the first centuries to the schism. After Mgr Paul Guérin, Les Petits Bollandistes.',
+  'Métropolite': 'Metropolitan', 'Archiprêtre': 'Archpriest', 'Higoumène': 'Abbot', 'Fin du chapitre': 'End of the chapter',
+  'Saints Archanges Michel, Gabriel et Raphaël': 'Holy Archangels Michael, Gabriel and Raphael', 'Sainte-Trinité': 'Holy Trinity', 'Vers 200': 'About 200', 'Irénée de Lyon': 'Irenaeus of Lyons', 'Icône de saint Irénée de Lyon': 'Icon of Saint Irenaeus of Lyons',
   /* barre du haut, menu, navigation */
   'Accueil': 'Home', 'Carte': 'Map', 'Explorer': 'Explore', 'Bible': 'Bible', 'Calendrier': 'Calendar', 'Prières': 'Prayers', 'Aujourd’hui': 'Today',
   'Rechercher': 'Search', 'Menu': 'Menu', 'Paramètres': 'Settings', 'Fermer le menu': 'Close menu', 'Fermer': 'Close', 'Retour': 'Back',
@@ -402,6 +409,10 @@ window.EN = { t: {
 },
 /* règles : [motif, remplacement], appliquées dans l'ordre aux textes absents de la liste ci-dessus */
 r: [
+  /* siècles : « XIIᵉ – XIVᵉ siècle », « début du XVIᵉ siècle » */
+  [/^(Fin du |fin du |Début du |début du |Milieu du |milieu du )?([IVX]+)(?:ᵉ|e|ᵉʳ|er)(?: (?:–|-|et|au) ([IVX]+)(?:ᵉ|e))? siècles?$/, (m, a, b, c) => {
+    const n = x => { const V = { I: 1, V: 5, X: 10 }; let t = 0; for (let i = 0; i < x.length; i++) t += V[x[i]] < (V[x[i + 1]] || 0) ? -V[x[i]] : V[x[i]]; return t + (t % 10 === 1 && t !== 11 ? 'st' : t % 10 === 2 && t !== 12 ? 'nd' : t % 10 === 3 && t !== 13 ? 'rd' : 'th'); };
+    const d = a ? { f: 'late ', d: 'early ', m: 'mid-' }[a[0].toLowerCase()] : ''; return d + n(b) + (c ? ' – ' + n(c) : '') + ' century'; }],
   [/^Aujourd’hui, (\d+)\S* jour de (.+)$/, 'Today: day $1 for $2'],
   [/^Les versets avec «\s(.+)\s»$/, 'Verses with “$1”'],
   [/^(\d+) personnes à porter dans la prière$/, '$1 people to hold in prayer'],
@@ -418,7 +429,9 @@ r: [
   [/^Pentateuque/, 'Pentateuch'], [/^De Josué à Esther/, 'Joshua to Esther'], [/^Psautier et Sagesse/, 'Psalter and Wisdom'], [/^Petits et grands prophètes/, 'Minor and major prophets'],
   [/^Saint Paul, épîtres catholiques, Apocalypse/, 'Saint Paul, catholic epistles, Revelation'], [/^Livres lus dans l’Église/, 'Books read in the Church'],
   [/^([\d\s\u202f]+) personnes ont lu sa vie$/, (m, n) => n.replace(/[\s\u202f]/g, ',') + ' people have read this life'],
-  [/^Jean (\d+), verset (\d+)$/, 'John $1, verse $2'], [/^Ch\. (\d+)$/, 'Ch. $1'],
+  [/^(.+ \d+), verset (\d+)$/, '$1, verse $2'], [/^(?:Chapitre) (\d+)$/, 'Chapter $1'], [/^Lire le chapitre (\d+)$/, 'Read chapter $1'], [/^Fin du chapitre (\d+)$/, 'End of chapter $1'], [/^Fin du psaume (\d+)$/, 'End of Psalm $1'],
+  [/(\d),(\d) km\b/g, '$1.$2 km'], [/, jeûne$/, ', fast'], [/, carême$/, ', Lenten fast'], [/^Prêtre · /, 'Priest · '], [/^Prophète · /, 'Prophet · '], [/^Moine · /, 'Monk · '], [/^Hiérarque · /, 'Hierarch · '], [/^Évangile selon saint /, 'Gospel according to Saint '], [/^Évangile selon /, 'Gospel according to '],
+  [/\bPère (?=[A-ZÀ-Ý])/g, 'Father '], [/\bArchiprêtre (?=[A-ZÀ-Ý])/g, 'Archpriest '], [/\bHigoumène (?=[A-ZÀ-Ý])/g, 'Abbot '], [/^Ch\. (\d+)$/, 'Ch. $1'],
   [/^Chapitre (\d+) : disponible dans l’app iPhone$/, 'Chapter $1: available in the iPhone app'], [/^Signet ajouté à (.+)$/, 'Bookmark added to $1'],
   [/^(\d+) vidéos$/, '$1 videos'], [/(\d+),(\d) k vues/, '$1.$2K views'], [/(\d+) k vues/, '$1K views'], [/(\d+) vues/, '$1 views'], [/^Avec /, 'With '],
   [/^Diapo (\d+)$/, 'Slide $1'], [/^Vidéo (\d+)$/, 'Video $1'],
@@ -441,3 +454,75 @@ r: [
   [/\b[Jj]uillet\b|\bjuil\./g, 'July'], [/\baoût\b|\bAoût\b/g, 'August'], [/\b[Ss]eptembre\b|\bsept\./g, 'September'], [/\b[Oo]ctobre\b|\boct\./g, 'October'],
   [/\b[Nn]ovembre\b|\bnov\./g, 'November'], [/[Dd]écembre|déc\./g, 'December']
 ] };
+
+/* Contenus (vies, prières, introductions…) : en/<groupe>.js, chargés seulement en anglais (fin de index.html), fabriqués par outils/anglais.js.
+   Chaque traduction y est rangée sous l'empreinte de son texte français : si le français change, l'app montre de nouveau le français. */
+EN.versionEn = 4;
+EN.d = {};
+EN.ajouter = o => Object.assign(EN.d, o);
+EN.empreinte = s => { /* cyrb53 */
+  let a = 0xdeadbeef, b = 0x41c6ce57; const t = s.replace(/\s+/g, ' ').trim();
+  for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+};
+
+/* références bibliques : « Jean 3, 16 », « 1 Timothée 4.4-8, 16 », « Psaume 50 » → « John 3:16 »… Les noms suivent la Septante (1 à 4 Kings). */
+EN.livres = { 'Genèse': 'Genesis', 'Exode': 'Exodus', 'Lévitique': 'Leviticus', 'Nombres': 'Numbers', 'Deutéronome': 'Deuteronomy', 'Josué': 'Joshua', 'Juges': 'Judges', 'Ruth': 'Ruth', 'Rois': 'Kings', 'Règnes': 'Kings', 'Samuel': 'Samuel',
+  'Paralipomènes': 'Chronicles', 'Chroniques': 'Chronicles', '1 Esdras': '1 Esdras', 'Esdras': 'Ezra', 'Néhémie': 'Nehemiah', 'Esther': 'Esther', 'Judith': 'Judith', 'Tobie': 'Tobit', 'Tobit': 'Tobit', 'Maccabées': 'Maccabees', 'Psaumes de Salomon': 'Psalms of Solomon',
+  'Psaumes': 'Psalms', 'Psaume': 'Psalm', 'Psautier': 'Psalm', 'Proverbes': 'Proverbs', 'Ecclésiaste': 'Ecclesiastes', 'Cantique des cantiques': 'Song of Songs', 'Cantique': 'Song of Songs', 'Job': 'Job', 'Sagesse de Salomon': 'Wisdom of Solomon', 'Sagesse de Sirac': 'Wisdom of Sirach',
+  'Sagesse': 'Wisdom', 'Siracide': 'Sirach', 'Prière de Manassé': 'Prayer of Manasseh', 'Osée': 'Hosea', 'Amos': 'Amos', 'Michée': 'Micah', 'Joël': 'Joel', 'Abdias': 'Obadiah', 'Jonas': 'Jonah', 'Nahum': 'Nahum', 'Habacuc': 'Habakkuk', 'Sophonie': 'Zephaniah',
+  'Aggée': 'Haggai', 'Zacharie': 'Zechariah', 'Malachie': 'Malachi', 'Isaïe': 'Isaiah', 'Ésaïe': 'Isaiah', 'Lettre de Jérémie': 'Letter of Jeremiah', 'Jérémie': 'Jeremiah', 'Baruch': 'Baruch', 'Lamentations': 'Lamentations', 'Ézéchiel': 'Ezekiel', 'Suzanne': 'Susanna',
+  'Daniel': 'Daniel', 'Bel et le dragon': 'Bel and the Dragon', 'Matthieu': 'Matthew', 'Marc': 'Mark', 'Luc': 'Luke', 'Jean': 'John', 'Actes des Apôtres': 'Acts of the Apostles', 'Actes': 'Acts', 'Romains': 'Romans', 'Corinthiens': 'Corinthians', 'Galates': 'Galatians',
+  'Éphésiens': 'Ephesians', 'Philippiens': 'Philippians', 'Colossiens': 'Colossians', 'Thessaloniciens': 'Thessalonians', 'Timothée': 'Timothy', 'Tite': 'Titus', 'Philémon': 'Philemon', 'Hébreux': 'Hebrews', 'Jacques': 'James', 'Pierre': 'Peter', 'Jude': 'Jude', 'Apocalypse': 'Revelation' };
+EN.references = (() => {
+  const re = new RegExp('(^|[^\\p{L}\\d])(' + Object.keys(EN.livres).sort((a, b) => b.length - a.length).join('|') + ') (\\d+)((?:, ?|\\.)\\d[\\d\\-–.,; ]*)?(?![\\d\\p{L}])', 'gu');
+  return t => t.replace(re, (_, av, nom, c, suite) => { let q = suite || '', fin = q.match(/[ .,;]*$/)[0]; q = q.slice(0, q.length - fin.length);
+    return `${av}${EN.livres[nom]} ${c}${q.replace(/^(?:, ?|\.)/, ':').replace(/(\d+)\.(\d)/g, '$1:$2').replace(/ ;/g, ';')}${fin}`; });
+})();
+/* EN.p : textes à trous (« {} étapes ») ; ce qui remplit chaque trou est traduit à son tour. {1}, {2} : trou par son rang ; {s} : pluriel. Les plus longs passent d'abord. */
+EN.p = { 'Fin du chapitre {}': 'End of chapter {}', 'Fin du psaume {}': 'End of Psalm {}', 'Lire le chapitre {}': 'Read chapter {}', '{}, {}, carême': '{}, {}, Lenten fast', '{}, {}, jeûne': '{}, {}, fast', 'Il mourut à Ravenne en 448. Fête : {}.': 'He died at Ravenna in 448. Feast day: {}.' };
+EN.dire = (() => {
+  const vus = new Map(); let motifs = null;
+  const preparer = () => motifs = Object.entries(EN.p).sort((a, b) => b[0].replace(/\{\}/g, '').length - a[0].replace(/\{\}/g, '').length)
+    .map(([f, e]) => [new RegExp('^' + f.split('{}').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.*?)') + '$'), e]);
+  const exact = t => Object.hasOwn(EN.t, t) ? EN.t[t] : (x => x == null ? null : x)(EN.d[EN.empreinte(t)]);
+  const regles = t => { let x = EN.references(t); for (const [m, r] of EN.r) x = x.replace(m, r); return x === t ? null : x; };
+  const trouver = (t, n) => {
+    const x = exact(t); if (x != null) return x;
+    if (n === 0) { const y = EN.references(t); if (y !== t && !/[a-zà-ÿ]{3}/i.test(t.replace(/^\d /, '').replace(new RegExp(Object.keys(EN.livres).join('|'), 'g'), ''))) return y; } /* rien qu'une référence */
+    if (!/[A-Za-zÀ-ÿ]{2}/.test(t)) return null;
+    if (n < 3) for (const [m, e] of motifs) { const g = t.match(m); if (g) { let i = 0; const L = g.slice(1).map(y => { const z = y.trim(); return z ? y.replace(z, () => trouver(z, n + 1) ?? z.replace(/^(\d+),(\d)$/, '$1.$2')) : y; }); const un = L.find(y => /^\d+$/.test(y.trim())) === '1';
+      return e.replace(/\{(\d?|s|y)\}/g, (_, k) => k === 's' ? un ? '' : 's' : k === 'y' ? un ? 'y' : 'ies' : L[k ? k - 1 : i++] ?? ''); } }
+    if (n < 2 && t.includes(' · ')) { let un = false; const L = t.split(' · ').map(x => { const y = trouver(x, 2); if (y != null) un = true; return y ?? x.replace(/^(\d+),(\d)$/, '$1.$2'); }); if (un) return L.join(' · '); } /* suite d'éléments : chacun à part */
+    return regles(t);
+  };
+  return (s, seulExact) => {
+    const t = s.replace(/\s+/g, ' ').trim(); if (!t) return null;
+    if (!motifs) preparer();
+    const c = (seulExact ? '=' : '~') + t; let r = vus.get(c);
+    if (r === undefined) { r = seulExact ? exact(t) ?? (/^(Chapitre|Psaume) \d+$/.test(t) ? regles(t) : null) : trouver(t, 0); if (vus.size > 6000) vus.clear(); vus.set(c, r); }
+    if (r == null) return null;
+    return s.match(/^\s*/)[0] + r + s.match(/\s*$/)[0];
+  };
+})();
+/* pose les traductions sur les données elles-mêmes (textes découpés à l'affichage : lettrines, notes, prières, homélies…) ;
+   « sauf » : champs à laisser en français parce que l'app s'en sert pour comparer ; l'affichage les traduit */
+EN.poser = (o, sauf = []) => {
+  const pas = new Set(sauf), vu = new Set(), tr = s => EN.d[EN.empreinte(s)];
+  (function va(x) {
+    if (!x || typeof x !== 'object' || vu.has(x)) return; vu.add(x);
+    if (x.lettrine) for (const k of ['vie', 'texte']) { const p = Array.isArray(x[k]) ? x[k][0] : x[k], e = typeof p === 'string' && tr(x.lettrine + p);
+      if (e) { x.lettrine = e[0]; if (Array.isArray(x[k])) x[k][0] = e.slice(1); else x[k] = e.slice(1); } }
+    for (const k of Object.keys(x)) { if (pas.has(k)) continue;
+      if (typeof x[k] === 'string') { const e = tr(x[k]); if (e != null) x[k] = e; } else va(x[k]); }
+  })(o);
+};
+/* appelée au démarrage, en anglais seulement, une fois en/*.js chargés */
+EN.demarrer = () => {
+  EN.poser(window.DX, ['LECTURES', 'JEAN1', 'nom', 'nomHeros', 'type', 'fete', 'cat', 'siecle', 'ville', 'lieu', 'adresse', 'juridiction', 'JURIDICTIONS', 'langues', 'calendrier', 'region', 'genre']);
+  EN.poser(window.PROLOGUE); EN.poser(BIBLE.edition); EN.poser(BIBLE.anciens); EN.poser(BIBLE.sources); EN.poser(BIBLE.scenes); EN.poser(BIBLE.fondsPartage);
+  EN.poser(window.PELERINAGES, ['nom', 'ville']); EN.poser(window.LIEUX_SAINTS, ['nom', 'ville']);
+  if (EN.ecritures) EN.ecritures(); /* en/ecritures.js : lectures du jour, versets du jour, versets cités */
+};
