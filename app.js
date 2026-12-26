@@ -2436,7 +2436,7 @@ function feuilleDemande() {
 }
 /* --- avec le serveur : connexion, accord, dépôt vérifié, signalement --- */
 const ERREURS_DP = { reseau: 'Pas de connexion. Réessayez dans un instant.', limite: 'Vous avez déposé assez de demandes pour aujourd’hui. Revenez demain.', bloque: 'Vous ne pouvez plus déposer de demande.', interdit: 'Cette action n’est pas possible avec votre compte.',
-  introuvable: 'Cette demande n’est plus visible.', trop_signalements: 'Vous avez fait beaucoup de signalements aujourd’hui. Revenez demain.', invalid_credentials: 'E-mail ou mot de passe incorrect.', email_not_confirmed: 'Confirmez d’abord votre adresse, avec le lien reçu par e-mail.', captcha_failed: 'La vérification a échoué. Réessayez.', weak_password: 'Mot de passe trop faible : 8 caractères au moins, avec des lettres et des chiffres.', email_address_invalid: 'Cette adresse e-mail n’est pas valide.', validation_failed: 'Cette adresse e-mail n’est pas valide.',
+  introuvable: 'Cette demande n’est plus visible.', trop_signalements: 'Vous avez fait beaucoup de signalements aujourd’hui. Revenez demain.', invalid_credentials: 'E-mail ou mot de passe incorrect.', email_not_confirmed: 'Confirmez d’abord votre adresse, avec le lien reçu par e-mail.', captcha_failed: 'La vérification a échoué. Réessayez.', same_password: 'Choisissez un mot de passe différent de l’ancien.', bad_jwt: 'Ce lien n’est plus valable. Demandez-en un nouveau.', session_not_found: 'Ce lien n’est plus valable. Demandez-en un nouveau.', weak_password: 'Mot de passe trop faible : 8 caractères au moins, avec des lettres et des chiffres.', email_address_invalid: 'Cette adresse e-mail n’est pas valide.', validation_failed: 'Cette adresse e-mail n’est pas valide.',
   over_email_send_rate_limit: 'Trop d’e-mails envoyés pour le moment. Réessayez dans une heure, ou continuez avec Google.', email_address_not_authorized: 'L’inscription par e-mail n’est pas encore ouverte. Continuez avec Google.', over_request_rate_limit: 'Trop d’essais. Patientez quelques minutes.', signup_disabled: 'Les inscriptions sont fermées pour le moment.', non_connecte: 'Reconnectez-vous pour continuer.' };
 const direErreur = e => dire(ERREURS_DP[e.code] || 'Une erreur est survenue. Réessayez.');
 /* ce que l'auteur peut corriger lui-même, selon la réponse du filtre */
@@ -2447,57 +2447,66 @@ function connecteDp() {
   chargerDemandes();
   if ($('#onb.onb-bv') && BV.k === 1) bienvenue(2);   /* compte créé pendant l'accueil : étape suivante */
 }
-/* une seule feuille pour se connecter, créer un compte (vue « creer ») et attendre l'e-mail de confirmation (vue « mail ») */
+/* une seule feuille pour se connecter, créer un compte (vue « creer »), attendre l'e-mail de confirmation (« mail »),
+   demander un nouveau mot de passe (« oubli », puis « envoye », puis « nouveau » en revenant par le lien reçu). On passe d'une vue à l'autre en fondu, dans la même fenêtre ;
+   « o.de » : la vue d'où l'on vient, où ramène la croix (ou un toucher à côté, ou la fenêtre glissée vers le bas) */
 function feuilleConnexionDp(suite, vue = 'connexion', o = {}) {
   let jetonC = '', c = null, caseVue = false;
-  const creer = vue === 'creer', mail = vue === 'mail', titreC = creer ? 'Créer un compte' : 'Se connecter';
+  const creer = vue === 'creer', oubli = vue === 'oubli', envoye = vue === 'envoye', nouveau = vue === 'nouveau', mail = vue === 'mail' || envoye, connexion = vue === 'connexion', titreC = creer ? 'Créer un compte' : oubli ? 'Mot de passe oublié' : nouveau ? 'Nouveau mot de passe' : 'Se connecter';
   const priere = !!suite || ['prieres', 'priez'].includes(route.nom);   /* l'image de la prière ne sert que dans l'espace de prière */
   const deuxCases = `<label class="cpt-case"><input type="checkbox" id="dpc-lu"><span>J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la <a href="https://doxologie.fr/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
     <label class="cpt-case"><input type="checkbox" id="dpc-acc"><span>J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.</span></label>${texteFr('J’ai 15 ans ou plus, ou l’accord d’un parent, et j’ai lu la politique de confidentialité. J’accepte que Doxologie conserve mon compte et ce que j’y enregistre, qui peuvent révéler mes convictions religieuses. Je peux retirer cet accord à tout moment.')}`;
-  feuille((mail ? popRond('Vérifiez vos e-mails', 'lettre', 'bleu') : priere ? popPhoto(titreC, 'foret') : popBanniere(titreC)) + `<div class="dp-form">
-    ${mail ? `<p class="dp-intro">Un lien de confirmation a été envoyé à cette adresse :</p><p class="dp-intro"><b>${esc(o.email)}</b></p><p class="dp-intro">Touchez ce lien, puis revenez ici pour vous connecter. Pensez aux indésirables.</p>`
-      : `${o.note || creer || suite ? `<p class="dp-intro">${o.note || (creer ? 'Gratuit. Le même compte marche sur doxologie.fr.' : 'Un compte Doxologie est demandé pour publier dans l’espace de prières.')}</p>` : ''}
-    ${creer ? '<label for="dpc-p">Prénom</label><input id="dpc-p" type="text" maxlength="40" autocomplete="given-name" placeholder="Séraphim">' : '<button class="dp-envoi" id="dpc-a">' + ICO_APPLE + '<span>Continuer avec Apple</span></button><button class="dp-envoi" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>'}
-    <label for="dpc-e">E-mail</label><input id="dpc-e" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.fr">
-    <label for="dpc-m">Mot de passe</label><input id="dpc-m" type="password" autocomplete="${creer ? 'new-password' : 'current-password'}"${creer ? ' placeholder="8 caractères, lettres et chiffres"' : ''}>
+  changerFeuille('compte', (mail ? popRond('Vérifiez vos e-mails', 'lettre', 'bleu') : priere ? popPhoto(titreC, 'foret') : popBanniere(titreC)) + `<div class="dp-form">
+    ${envoye ? `<p class="dp-intro">Si un compte existe pour cette adresse, un lien vient de partir :</p><p class="dp-intro"><b>${esc(o.email)}</b></p><p class="dp-intro">Touchez ce lien pour choisir un nouveau mot de passe. Pensez aux indésirables.</p>`
+      : mail ? `<p class="dp-intro">Un lien de confirmation a été envoyé à cette adresse :</p><p class="dp-intro"><b>${esc(o.email)}</b></p><p class="dp-intro">Touchez ce lien, puis revenez ici pour vous connecter. Pensez aux indésirables.</p>`
+      : `${o.note || creer || oubli || suite ? `<p class="dp-intro">${o.note || (oubli ? 'Indiquez votre e-mail : vous recevrez un lien pour choisir un nouveau mot de passe.' : creer ? 'Gratuit. Le même compte marche sur doxologie.fr.' : 'Un compte Doxologie est demandé pour publier dans l’espace de prières.')}</p>` : ''}
+    ${creer ? '<label for="dpc-p">Prénom</label><input id="dpc-p" type="text" maxlength="40" autocomplete="given-name" placeholder="Séraphim">' : oubli || nouveau ? '' : '<button class="dp-envoi" id="dpc-a">' + ICO_APPLE + '<span>Continuer avec Apple</span></button><button class="dp-envoi" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>'}
+    ${nouveau ? '' : '<label for="dpc-e">E-mail</label><input id="dpc-e" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.fr">'}
+    ${oubli ? '' : `<label for="dpc-m">Mot de passe</label><input id="dpc-m" type="password" autocomplete="${creer || nouveau ? 'new-password' : 'current-password'}"${creer || nouveau ? ' placeholder="8 caractères, lettres et chiffres"' : ''}>`}
     ${creer ? deuxCases : ''}`}
     <div class="dp-captcha" id="dpc-c"></div>
     <div class="dp-corr" id="dp-corr" role="alert" hidden></div>
-    <button class="dp-envoi${creer ? '' : ' dp-second'}" id="dpc-ok">${mail ? 'Renvoyer l’e-mail' : creer ? 'Créer mon compte' : 'Se connecter'}</button>
+    <button class="dp-envoi${creer || oubli || nouveau ? '' : ' dp-second'}" id="dpc-ok">${mail ? 'Renvoyer l’e-mail' : oubli ? 'Recevoir le lien' : nouveau ? 'Enregistrer' : creer ? 'Créer mon compte' : 'Se connecter'}</button>
     ${creer ? '<button class="dp-envoi dp-second" id="dpc-a">' + ICO_APPLE + '<span>Continuer avec Apple</span></button><button class="dp-envoi dp-second" id="dpc-g">' + ICO_GOOGLE + '<span>Continuer avec Google</span></button>' : ''}
-    <button class="${vue === 'connexion' ? 'dp-envoi' : 'dp-lien'}" id="dpc-autre">${mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
-    ${creer || mail ? '' : '<a class="dp-lien dp-lien2" href="https://doxologie.fr/fr/compte/mot-de-passe-oublie" target="_blank" rel="noopener">Mot de passe oublié ?</a>'}</div>`, f => {
-    c = IN.captcha($('#dpc-c', f), j => { jetonC = j; }, v => { caseVue = v; });
+    <button class="${connexion ? 'dp-envoi' : 'dp-lien'}" id="dpc-autre">${oubli || envoye || nouveau ? 'Retour à la connexion' : mail ? 'J’ai confirmé : me connecter' : creer ? 'J’ai déjà un compte' : 'Créer un compte'}</button>
+    ${connexion ? '<button class="dp-lien dp-lien2" id="dpc-oubli">Mot de passe oublié ?</button>' : ''}</div>`, f => {
+    c = nouveau ? { refaire() {} } : IN.captcha($('#dpc-c', f), j => { jetonC = j; }, v => { caseVue = v; });
     const val = s => ($(s, f)?.value || '').trim(), ok = $('#dpc-ok', f), z = $('#dp-corr', f);
     const faute = t => { z.textContent = t; z.hidden = !t; if (t) voirCorr(z); };
     const accepte = () => $('#dpc-lu', f).checked && $('#dpc-acc', f).checked;
-    if (o.email && !mail) $('#dpc-e', f).value = o.email;
-    if (!mail) [['#dpc-a', IN.apple], ['#dpc-g', IN.google]].forEach(([b, aller]) => { $(b, f).onclick = () => { if (creer && !accepte()) return faute('Cochez les deux cases pour créer un compte.'); aller(creer).catch(direErreur); }; });
-    $('#dpc-autre', f).onclick = () => feuilleConnexionDp(suite, vue === 'connexion' ? 'creer' : 'connexion', { email: mail ? o.email : val('#dpc-e') });
+    if (o.email && !mail && !nouveau) $('#dpc-e', f).value = o.email;
+    if (connexion || creer) [['#dpc-a', IN.apple], ['#dpc-g', IN.google]].forEach(([b, aller]) => { $(b, f).onclick = () => { if (creer && !accepte()) return faute('Cochez les deux cases pour créer un compte.'); aller(creer).catch(direErreur); }; });
+    const vers = v => feuilleConnexionDp(suite, v, { email: mail ? o.email : val('#dpc-e'), de: v === o.de ? '' : mail ? '' : vue });
+    $('#dpc-autre', f).onclick = () => vers(connexion ? 'creer' : 'connexion');
+    if (connexion) $('#dpc-oubli', f).onclick = () => vers('oubli');
+    f._retour = o.de ? () => vers(o.de) : null;
     const partir = async () => {
       if (ok.disabled) return;
-      const e = mail ? o.email : val('#dpc-e'), m = mail ? '' : $('#dpc-m', f).value, p = val('#dpc-p');
+      const e = mail ? o.email : val('#dpc-e'), m = mail || oubli ? '' : $('#dpc-m', f).value, p = val('#dpc-p');
       if (creer && p.length < 2) return faute('Indiquez votre prénom.');
-      if (!mail && (!/^\S+@\S+\.\S+$/.test(e) || !m)) return faute('Indiquez votre e-mail et votre mot de passe.');
-      if (creer && (m.length < 8 || !/[a-z]/i.test(m) || !/\d/.test(m))) return faute(ERREURS_DP.weak_password);
+      if (oubli && !/^\S+@\S+\.\S+$/.test(e)) return faute(ERREURS_DP.validation_failed);
+      if (!mail && !oubli && !nouveau && (!/^\S+@\S+\.\S+$/.test(e) || !m)) return faute('Indiquez votre e-mail et votre mot de passe.');
+      if ((creer || nouveau) && (m.length < 8 || !/[a-z]/i.test(m) || !/\d/.test(m))) return faute(ERREURS_DP.weak_password);
       if (creer && !accepte()) return faute('Cochez les deux cases pour créer un compte.');
       faute(''); ok.disabled = true;
-      if (IN.avecCaptcha && !jetonC) {   /* vérification anti-robot, cachée : on l'attend sans rien demander, sauf si Cloudflare montre sa case */
+      if (IN.avecCaptcha && !jetonC && !nouveau) {   /* vérification anti-robot, cachée : on l'attend sans rien demander, sauf si Cloudflare montre sa case */
         for (let i = 0; i < 60 && !jetonC && !caseVue && f.contains(ok); i++) await new Promise(r => setTimeout(r, 250));
         if (!f.contains(ok)) return;
         if (!jetonC) { ok.disabled = false; if (!caseVue) c.refaire(); return faute(caseVue ? 'Cochez la case de vérification, juste au-dessus.' : 'La vérification a échoué. Réessayez.'); }
       }
       try {
+        if (oubli || envoye) { await IN.oubliMdp(e, jetonC || undefined, anglais()); if (oubli) return f.contains(ok) ? feuilleConnexionDp(suite, 'envoye', { email: e, de: 'connexion' }) : undefined; ok.disabled = false; c.refaire(); return dire('E-mail renvoyé'); }
         if (mail) { await IN.renvoyerMail(e, jetonC || undefined); ok.disabled = false; c.refaire(); return dire('E-mail renvoyé'); }
         if (creer) { if (!await IN.inscription(p, e, m, jetonC || undefined)) return feuilleConnexionDp(suite, 'mail', { email: e }); }
+        else if (nouveau) await IN.nouveauMdp(m);
         else await IN.connexion(e, m, jetonC || undefined);
       } catch (x) {
         if (x.code === 'email_not_confirmed') return feuilleConnexionDp(suite, 'mail', { email: e });
         ok.disabled = false; c.refaire(); return faute(ERREURS_DP[x.code] || 'Une erreur est survenue. Réessayez.');
       }
-      fermerFeuille(!suite); connecteDp(); if (suite) suite(); else dire(creer ? 'Votre compte est créé' : 'Vous êtes connecté');
+      fermerFeuille(!suite); connecteDp(); if (suite) suite(); else dire(creer ? 'Votre compte est créé' : nouveau ? 'Votre nouveau mot de passe est enregistré' : 'Vous êtes connecté');
     };
-    ok.onclick = partir; f.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) partir(); });
+    ok.onclick = partir; $('.dp-form', f).addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input:not([type=checkbox])')) partir(); });
   });
 }
 /* en anglais : la traduction des accords n'est pas encore validée ; c'est le texte français, montré dessous, qui fait foi */
@@ -2583,7 +2592,7 @@ async function prierServeur(id) {
   d.envoi = false; redessiner();
 }
 if (IN.actif) IN.retourGoogle.then(ok => { if (ok == null) return; if (ok) { connecteDp(); dire('Vous êtes connecté'); } else dire('La connexion n’a pas abouti'); });
-if (IN.actif && IN.retourMail) setTimeout(() => IN.retourMail === 'ok' ? feuilleConnexionDp(null, 'connexion', { note: 'Votre adresse est confirmée. Vous pouvez vous connecter.' }) : feuilleConnexionDp(null, 'connexion', { note: 'Ce lien a expiré ou a déjà servi. Connectez-vous : si besoin, un nouveau lien vous sera proposé.' }), 900);
+if (IN.actif && IN.retourMail) setTimeout(() => IN.retourMail === 'mdp' ? feuilleConnexionDp(null, 'nouveau', { note: 'Choisissez votre nouveau mot de passe.' }) : IN.retourMail === 'ok' ? feuilleConnexionDp(null, 'connexion', { note: 'Votre adresse est confirmée. Vous pouvez vous connecter.' }) : feuilleConnexionDp(null, 'connexion', { note: 'Ce lien a expiré ou a déjà servi. Connectez-vous : si besoin, un nouveau lien vous sera proposé.' }), 900);
 function actionDemande(a) {
   if (enLigne() && actionServeur(a)) return;
   if (a === 'dp-demander') return feuilleDemande();
@@ -3846,7 +3855,7 @@ function pageBible(html, apres) {
   if (!(history.state && history.state.pleine)) history.pushState({ ...history.state, pleine: 1 }, '');
   etapePleine = true;
 }
-const quitterFeuille = f => f.classList.contains('feuille-pleine') && history.state && history.state.pleine ? history.back() : fermerFeuille(true);
+const quitterFeuille = f => f._retour ? f._retour() : f.classList.contains('feuille-pleine') && history.state && history.state.pleine ? history.back() : fermerFeuille(true);
 addEventListener('popstate', e => {
   const s = e.state, avant = etapePleine; etapePleine = !!(s && s.pleine);
   if (!avant || etapePleine || !s || s.n !== etat.n) return;
@@ -3857,9 +3866,31 @@ function feuille(html, apres) {
   const v = document.createElement('div'); v.className = 'feuille-voile'; v.id = 'fv';
   const f = document.createElement('div'); f.className = 'feuille'; f.id = 'fe'; f.setAttribute('role', 'dialog');
   f.innerHTML = `<div class="poignee"></div>${html}`;
-  v.onclick = () => fermerFeuille(true); f.addEventListener('click', e => { if (e.target.closest('[data-ferme]')) quitterFeuille(f); });
+  v.onclick = () => f._retour ? f._retour() : fermerFeuille(true); f.addEventListener('click', e => { if (e.target.closest('[data-ferme]')) quitterFeuille(f); });
   app.append(v, f); if (apres) apres(f);
   if (etat.retourFeuille) { etat.retourFeuille = false; const y = memFeuille[cleFeuille(f)]; if (y) f.scrollTop = y; }
+}
+/* même fenêtre, autre contenu (ex. : « Se connecter » → « Créer un compte ») : le texte s'efface, la fenêtre prend sa nouvelle hauteur et le nouveau texte apparaît.
+   L'image d'en-tête reste en place quand elle ne change pas ; « f._retour », s'il existe, remplace la fermeture par un retour à la vue précédente */
+function changerFeuille(nom, html, apres) {
+  const f = $('#fe'), pret = x => { x._nom = nom; apres(x); };
+  if (!f || f._nom !== nom) return feuille(html, pret);
+  if (f._change) return; f._change = true; f._retour = null; f.style.pointerEvents = 'none';
+  const neuf = document.createElement('div'); neuf.innerHTML = html;
+  const T = $('.pop-photo', f), T2 = $('.pop-photo', neuf), garde = T && T2 && T.className === T2.className && T.dataset.photo === T2.dataset.photo;
+  const texte = () => garde ? [$('h2', T), ...[...f.children].filter(x => x !== T && !x.matches('.poignee'))] : [...f.children].filter(x => !x.matches('.poignee'));
+  const poser = () => {
+    if (!f.isConnected) return; const h0 = f.offsetHeight;
+    if (garde) { $('h2', T).textContent = $('h2', T2).textContent; [...f.children].forEach(x => { if (x !== T && !x.matches('.poignee')) x.remove(); }); T2.remove(); }
+    else [...f.children].forEach(x => { if (!x.matches('.poignee')) x.remove(); });
+    f.append(...neuf.childNodes); f.scrollTop = 0; f._change = false; f.style.pointerEvents = '';
+    pret(f); deplierDoux(f, h0);
+    if (!calmeF) texte().forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }));
+  };
+  const calmeF = matchMedia('(prefers-reduced-motion: reduce)').matches; if (calmeF) return poser();
+  if (f.scrollTop) f.scrollTo({ top: 0, behavior: 'smooth' });
+  texte().forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'forwards' }));
+  setTimeout(() => { if (garde) $('h2', T).getAnimations().forEach(a => a.cancel()); poser(); }, 170);
 }
 /* Calendrier : glisser le doigt à gauche / à droite sur la grille pour changer de mois (la grille suit le doigt, puis le nouveau mois arrive du bon côté) */
 (() => {
@@ -3913,13 +3944,15 @@ function feuille(html, apres) {
   const fin = () => {
     if (!f) return; const el = f; f = null; if (!actif) return;
     const vitesse = dy / Math.max(1, performance.now() - t0);
-    if (dy > 120 || (vitesse > .6 && dy > 40)) {
+    const part = dy > 120 || (vitesse > .6 && dy > 40), ret = part && el._retour;
+    if (part && !ret) {
       el.style.transition = 'transform .24s cubic-bezier(.4,0,1,1)'; el.style.transform = 'translateY(100%)';
       const v = $('#fv'); if (v) { v.style.transition = 'opacity .24s'; v.style.opacity = '0'; }
       setTimeout(() => { if (document.getElementById('fe') === el) fermerFeuille(false); else el.remove(); }, 240);
     } else {
       el.style.transition = 'transform .32s cubic-bezier(.2,.9,.3,1.1)'; el.style.transform = '';
       const v = $('#fv'); if (v) { v.style.transition = 'opacity .3s'; v.style.opacity = ''; }
+      if (ret) ret();   /* fenêtre du compte : elle revient en place, sur la vue précédente */
     }
   };
   document.addEventListener('touchstart', debut, { passive: true });

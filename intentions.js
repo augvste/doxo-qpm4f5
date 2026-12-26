@@ -97,9 +97,11 @@ if (g && (q.has('code') || q.has('error'))) {
     .then(() => { if (g.accepte) envoyer('/auth/v1/user', { data: { accord: accordCompte() } }, session.a, 'PUT').catch(() => {}); return true; }, () => false) : Promise.resolve(false);
 }
 /* retour du lien de confirmation reçu par e-mail (#access_token=… ou #error=…) : on nettoie l'adresse sans garder le jeton, la personne se connecte ensuite elle-même */
-let retourMail = null;
+let retourMail = null, recup = null;
 if (actif && /^#(.*&)?(access_token|error_code)=/.test(location.hash)) {
-  retourMail = /access_token=/.test(location.hash) ? 'ok' : 'expire';
+  const h = new URLSearchParams(location.hash.slice(1));
+  retourMail = h.get('type') === 'recovery' && h.has('access_token') ? 'mdp' : h.has('access_token') ? 'ok' : 'expire';
+  if (retourMail === 'mdp') recup = { access_token: h.get('access_token'), refresh_token: h.get('refresh_token'), expires_in: +h.get('expires_in') || 3600 }; /* lien « mot de passe oublié » : gardé en mémoire seulement, le temps de choisir le nouveau */
   history.replaceState(null, '', location.pathname);
 }
 
@@ -122,6 +124,9 @@ window.INTENTIONS = {
     garder(j); accord = equipe = null; return true;
   },
   renvoyerMail: (email, captcha_token) => envoyer('/auth/v1/resend?' + new URLSearchParams({ redirect_to: ici() }), { type: 'signup', email, gotrue_meta_security: { captcha_token } }),
+  /* mot de passe oublié : le lien reçu par e-mail ramène dans l'app, qui demande le nouveau (la page du site n'accepte que les liens demandés depuis le site) */
+  oubliMdp: (email, captcha_token) => envoyer('/auth/v1/recover?' + new URLSearchParams({ redirect_to: ici() }), { email, gotrue_meta_security: { captcha_token } }),
+  async nouveauMdp(password) { if (!recup) throw erreur('non_connecte'); const user = await envoyer('/auth/v1/user', { password }, recup.access_token, 'PUT'); garder({ ...recup, user }); recup = accord = equipe = null; },
   async supprimerCompte() {
     exiger(); const j = await jeton();
     const id = JSON.parse(atob(j.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub;
