@@ -1721,9 +1721,9 @@ const versetJour = iso => { const d = dateVerset(iso), G = prologueDe(cleJour(d)
 /* méditation du jour terminée (dernier écran atteint) : gardé sur l'appareil, avec l'année ; le bouton de l'accueil est alors validé, et permet toujours de relire */
 const medFaite = k => lire('prlFini', {})[k] === new Date().getFullYear();
 /* accueil : une grande photo, qui change chaque jour (v/verset/, tirées de v/bible/partage/), le verset en blanc, et des boutons en verre */
-const PHOTOS_VERSET = ['foret', 'mer', 'cascade', 'brume', 'chapelle', 'collines'];
+const PHOTOS_VERSET = { nature: 5, mosaique: 5, liturgie: 4 }; /* une famille par jour, à tour de rôle ; les images sont numérotées dans chaque famille */
 function blocVersetAccueil() {
-  const x = versetJour(), d = dateVerset(), n = PHOTOS_VERSET[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % PHOTOS_VERSET.length], fini = x.prologue && medFaite(x.prologue);
+  const x = versetJour(), d = dateVerset(), j = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), [fam, nb] = Object.entries(PHOTOS_VERSET)[j % 3], n = `${fam}-${Math.floor(j / 3) % nb + 1}`, fini = x.prologue && medFaite(x.prologue);
   const part = sv('<path d="M12 14.8V3.6M8.2 7.2L12 3.4l3.8 3.8"/><path d="M8.2 10.4h-.8a2.6 2.6 0 0 0-2.6 2.6v5a2.6 2.6 0 0 0 2.6 2.6h9.2a2.6 2.6 0 0 0 2.6-2.6v-5a2.6 2.6 0 0 0-2.6-2.6h-.8"/>', 20);
   const cop = `<i class="vj-cop" aria-hidden="true">${sv('<rect x="8.6" y="8.6" width="11.8" height="11.8" rx="3.4"/><path d="M15.4 5.4a2.9 2.9 0 0 0-2.8-1.8H6.8a3.2 3.2 0 0 0-3.2 3.2v5.8a2.9 2.9 0 0 0 1.8 2.8"/>', 20)}${sv('<path d="M5.5 12.6l4.3 4.3 8.9-9.2"/>', 20)}</i>`; /* deux carrés, puis une coche une fois copié */
   return `<div class="vp" data-photo="${n}"><img class="vp-i" src="v/verset/${n}.webp" alt="" decoding="async">
@@ -1836,6 +1836,7 @@ const TEINTES_PART = { ocre: '#8a4a08', vermillon: '#8f2415', vert: '#134f3f', p
 const COULEURS_PART = [['#101011', 'Noir'], ['#f5ecdc', 'Crème'], ['#ffffff', 'Blanc'], ['#761932', 'Grenat'], ['#22397a', 'Bleu'], ['#134f3f', 'Vert'], ['#474c10', 'Olive'], ['#8a4a08', 'Ocre'], ['#482c74', 'Violet'], ['#3a4652', 'Ardoise']];
 /* vrai si la couleur est claire : le texte passe alors en noir */
 const estClaire = h => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b > .18; };
+const nomFond = c => c.id === 'nature' && anglais() ? 'Landscapes' : c.nom; /* « Nature » se traduit déjà par « Type » dans les filtres de la carte */
 const catPart = k => BIBLE.fondsPartage.find(c => c.f.some(f => f[0] === k));
 const fondPart = k => { const c = catPart(k); return c ? c.f.find(f => f[0] === k) : ['photo', 'Votre photo', { y: .5 }]; };
 const imagePart = src => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = src; });
@@ -1935,11 +1936,11 @@ function feuillePartage(o) {
   if (!catPart(fond)) fond = 'livre'; /* fond retiré depuis */
   let cat = catPart(fond).id; const faites = new Map(), places = {};      /* images déjà fabriquées ; dernière place dans chaque catégorie */
   pageBible(`${teteFeuille('Verset', 'Partager', '')}
-    <div class="pt-cats" data-glisse>${BIBLE.fondsPartage.map(c => `<button data-cat="${c.id}">${c.nom}</button>`).join('')}</div>
+    <label class="pt-format pt-fond"><span>Fond</span><b></b>${sv('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>', 18)}<select aria-label="Fond de l’image">${BIBLE.fondsPartage.map(c => `<option value="${c.id}">${nomFond(c)}</option>`).join('')}</select></label>
     <div class="pt-vue" data-glisse></div><p class="pt-nom" aria-live="polite"></p>
     <div class="seg pt-seg pt-style"><button data-style="dessous">Texte dessous</button><button data-style="degrade">Dégradé noir</button></div>
     <div class="pt-teintes" data-glisse><button data-teinte="auto" aria-label="Couleur d’origine" title="Couleur d’origine"></button>${COULEURS_PART.map(([c, n]) => `<button data-teinte="${c}" aria-label="${n}" title="${n}" style="background:${c}"></button>`).join('')}<label class="pt-libre" aria-label="Choisir une autre couleur" title="Autre couleur"><input type="color" value="${teinte === 'auto' ? '#761932' : teinte}"></label></div>
-    <label class="pt-format"><span>Format</span><b></b>${sv('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>', 18)}<select aria-label="Format de l’image"><option value="story">9:16</option><option value="post">4:5</option></select></label>
+    <label class="pt-format pt-taille"><span>Format</span><b></b>${sv('<path d="M8 10l4-4 4 4M8 14l4 4 4-4"/>', 18)}<select aria-label="Format de l’image"><option value="story">9:16</option><option value="post">4:5</option></select></label>
     <div class="pt-b"><button class="pt-go" data-pt="partager" disabled>${I.partage}Partager</button><button data-pt="enregistrer" disabled>Enregistrer</button></div>`, f => {
     f.classList.add('feuille-partage');
     const vue = $('.pt-vue', f), btn = $$('[data-pt]', f), cle = k => [k, format, style, teinte].join('|');
@@ -1968,8 +1969,8 @@ function feuillePartage(o) {
     const pas = () => vue.children.length > 1 ? vue.children[1].offsetLeft - vue.children[0].offsetLeft : 1;
     const monte = () => {                                                /* (re)construit la rangée d'images de la catégorie */
       liste = BIBLE.fondsPartage.find(c => c.id === cat).f.map(x => x[0]); i = Math.max(0, liste.indexOf(fond));
-      $$('[data-cat]', f).forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
-      $('.pt-format select', f).value = format; $('.pt-format b', f).textContent = format === 'story' ? '9:16' : '4:5'; $$('[data-style]', f).forEach(b => b.setAttribute('aria-pressed', b.dataset.style === style));
+      $('.pt-fond select', f).value = cat; $('.pt-fond b', f).textContent = nomFond(catPart(fond));
+      $('.pt-taille select', f).value = format; $('.pt-taille b', f).textContent = format === 'story' ? '9:16' : '4:5'; $$('[data-style]', f).forEach(b => b.setAttribute('aria-pressed', b.dataset.style === style));
       const s = cat !== 'icones'; $('.pt-style', f).hidden = s; const t = cat === 'mosaiques' || (!s && style === 'dessous'); $('.pt-teintes', f).hidden = !t; vue.className = `pt-vue ${format}${s ? ' haute' : ''}${t ? ' teintes' : ''}`; peint();
       vue.innerHTML = liste.map((k, j) => `<button data-n="${j}" aria-label="${esc(fondPart(k)[1])}"><img alt=""></button>`).join('');
       marque(); vue.scrollLeft = i * pas(); dessine();
@@ -1980,7 +1981,6 @@ function feuillePartage(o) {
     f.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.n) vue.scrollTo({ left: b.dataset.n * pas(), behavior: 'smooth' });
-      else if (b.dataset.cat) { cat = b.dataset.cat; fond = BIBLE.fondsPartage.find(c => c.id === cat).f[places[cat] || 0][0]; monte(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
       else if (b.dataset.teinte) colore(b.dataset.teinte);
       else if (b.dataset.style) { style = b.dataset.style; ecrire('stylePartage', style); monte(); }
       else if (b.dataset.pt) {
@@ -1988,9 +1988,10 @@ function feuillePartage(o) {
         const F = [new File([v.blob], nom(), { type: 'image/jpeg' })]; if (navigator.canShare?.({ files: F })) navigator.share({ files: F }).catch(() => {}); else enregistre(v.blob);
       }
     });
-    $('.pt-format select', f).addEventListener('change', e => { format = e.target.value; ecrire('formatPartage', format); monte(); });
+    $('.pt-fond select', f).addEventListener('change', e => { cat = e.target.value; fond = BIBLE.fondsPartage.find(c => c.id === cat).f[places[cat] || 0][0]; monte(); });
+    $('.pt-taille select', f).addEventListener('change', e => { format = e.target.value; ecrire('formatPartage', format); monte(); });
     let attT = 0; $('.pt-libre input', f).addEventListener('input', e => { const c = e.target.value; clearTimeout(attT); attT = setTimeout(() => colore(c), 160); });
-    monte(); const a = $(`[data-cat="${cat}"]`, f); a.parentNode.scrollLeft = a.offsetLeft - 80;
+    monte();
   });
 }
 const BLOCS_ACC = [['verset', 'Verset du jour'], ['cal', 'Prochaine fête'], ['fetes', 'Fêtés ce jour'], ['priere', 'Prière de l’heure'], ['radio', 'Radio'], ['lectures', 'Lectures du jour'], ['videos', 'Nos vidéos'], ['carte', 'Églises et reliques'], ['saints', 'Vies des saints'], ['gaules', 'Saints des Gaules']];
