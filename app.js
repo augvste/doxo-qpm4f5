@@ -1215,8 +1215,48 @@ const ofH = t => t.replace(':', ' h ').trim().replace(/ h$/, ' h');
    NUIT_SAINT : couleur de la nuit, et cadrage si besoin ; sans : gris nuit. flou : image trop petite ou sans visage, montrée seulement en fond flou ; bas : image en largeur, montrée moins haute */
 const NUIT_SAINT = { alexisUgine: ['#1d2226'], seraphim: ['#1a1d10'], david: ['#1f1730'], pacome: ['#12183a', '50% 0'], alypios: ['#1d1012'], nicon: ['#1c1810', '50% 0'], georges: ['#27130b'], innocent: ['#1e0f0d', '62% 0'], stylianos: ['#0f1a26'], jacquesPersan: ['#14161d', '48% 0', 'bas'], vsevolod: ['#2a1c08', '', 'flou'], diodore: ['#2a1812', '', 'flou'],
   barbe: ['#2a1210', '50% 0'], sabbas: ['#17252b', '50% 0'], nicolas: ['#1c2416', '50% 0'], ambroise: ['#2a2010', '50% 0'], danielStylite: ['#2a1610', '50% 0'], spyridon: ['#132430', '50% 0'], lucie: ['#231d14', '50% 0'], danielProphete: ['#221a10', '50% 20%'], sebastien: ['#2a1c08', '50% 0'], ignace: ['#24140c', '50% 0'], naum: ['#1f1a0c', '50% 0'], etienne: ['#0f1f33', '50% 0'] };
+/* Annoter la vie d'un saint : on touche une ou plusieurs phrases, puis une couleur ou « Commenter ». Gardé seulement sur ce téléphone.
+   viesAnn : { saint : { 'fr:empreinte de la phrase' : { c : couleur, n : commentaire } } }. L'empreinte suit la phrase elle-même :
+   si un autre passage de la vie est corrigé, l'annotation reste à sa place. Les annotations sont propres à la langue du texte. */
+etat.viesAnn = lire('viesAnn', {}); etat.vieSel = [];
+const phrasesDe = p => (String(p).match(/.+?(?:[.!?…]+(?:[\s\u00a0\u202f]?[»”’)])*(?=\s+[«“A-ZÀ-ÖØ-ÝŒ])|$)/g) || [String(p)]).map(x => x.trim()).filter(Boolean);
+const cleVie = x => { let h = 7; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return etat.langue + ':' + h.toString(36); };
+const annVie = (id, k) => (etat.viesAnn[id] || {})[k] || {};
+const noteVie = () => `<span class="v-note" role="img" aria-label="Votre commentaire">${I.notePlein}</span>`;
+const phraseVie = (id, x, i, j) => { const k = cleVie(x), a = annVie(id, k); return `<span class="phrase${a.c ? ' surl-' + a.c : ''}" data-act="vieph-${i}-${j}" data-k="${k}">${esc(x)}${a.n ? noteVie() : ''}</span>`; };
+const vieSels = () => $$('#defile .vq-texte .phrase').filter(x => etat.vieSel.includes(x.dataset.act));
+const texteVie = l => l.map(x => { const c = x.cloneNode(true); c.querySelector('.v-note')?.remove(); return (x.dataset.act === 'vieph-0-0' ? D.SAINTS[route.p].lettrine : '') + c.textContent; }).join(' ');
+function ecrireVie(k, champ, v) {
+  const A = etat.viesAnn[route.p] = etat.viesAnn[route.p] || {}, x = A[k] = A[k] || {}; if (v) x[champ] = v; else delete x[champ];
+  if (!Object.keys(x).length) delete A[k]; if (!Object.keys(A).length) delete etat.viesAnn[route.p]; ecrire('viesAnn', etat.viesAnn);
+}
+/* couleurs, commentaires et barre d'outils remis à jour sur place, sans redessiner la page */
+let vieY = 0;
+function majVie() {
+  const id = route.p, l = vieSels(), anciens = $('#surcouche .bib-sel:not(.sort)');
+  $$('#defile .vq-texte .phrase').forEach(x => { const a = annVie(id, x.dataset.k), n = x.querySelector('.v-note'); x.className = `phrase${a.c ? ' surl-' + a.c : ''}${l.includes(x) ? ' choisi' : ''}`; if (a.n && !n) x.insertAdjacentHTML('beforeend', noteVie()); if (!a.n && n) n.remove(); });
+  if (!l.length) { if (anciens) { anciens.classList.add('sort'); setTimeout(() => anciens.remove(), 400); } return; }
+  const com = l.map(x => annVie(id, x.dataset.k).n).filter(Boolean), C = { jaune: '#f5d660', vert: '#9fd6a8', rose: '#f0b3c6', bleu: '#a9c6f0' };
+  const h = `${com.length ? `<button class="bib-sel-latin vie-com" data-act="viecom"><b>Votre commentaire</b>${com.map(x => `<span data-tel-quel>${esc(x)}</span>`).join('')}</button>` : ''}<div class="bib-sel-outils">
+    ${Object.keys(C).map(c => `<button class="rond-couleur" data-act="viesurl-${c}" aria-label="Surligner en ${c}" aria-pressed="${l.every(x => annVie(id, x.dataset.k).c === c)}" style="background:${C[c]}"></button>`).join('')}
+    <span class="bib-sel-sep"></span><button class="bs-b${com.length ? ' on' : ''}" data-act="viecom">${com.length ? IS.notePlein : IS.note}<span>Commenter</span></button><button class="bs-b" data-act="viecopier">${IS.copier}<span>Copier</span></button></div>`;
+  if (anciens) { anciens.classList.remove('anim'); anciens.innerHTML = h; }
+  else { $$('#surcouche .bib-sel').forEach(x => x.remove()); $('#surcouche').insertAdjacentHTML('beforeend', `<div class="bib-sel anim">${h}</div>`); }
+}
+const finVie = () => { etat.vieSel = []; majVie(); };
+defile.addEventListener('scroll', () => { if (route.nom === 'saint' && etat.vieSel.length && !$('#fe') && Math.abs(defile.scrollTop - vieY) > 50) finVie(); }, { passive: true });
+/* le commentaire se range sur la dernière phrase choisie, ou sur celle qui en a déjà un */
+function feuilleComVie() {
+  const id = route.p, l = vieSels(); if (!l.length) return;
+  const k = (l.find(x => annVie(id, x.dataset.k).n) || l[l.length - 1]).dataset.k;
+  pageBible(teteFeuille(esc(nomCourt(D.SAINTS[id].nom)), 'Mon', 'commentaire') + `<blockquote class="vie-cit" data-tel-quel>${esc(texteVie(l))}</blockquote><textarea id="txt-note" class="vie-txt" rows="6" aria-label="Commentaire" placeholder="Écrire un commentaire…">${esc(annVie(id, k).n || '')}</textarea><div class="vie-ok"><button class="btn-or" id="ok-note">Enregistrer</button></div>`, f => {
+    $('#ok-note', f).onclick = () => { const v = $('#txt-note', f).value.trim(), avait = annVie(id, k).n; ecrireVie(k, 'n', v); fermerFeuille(); if (v || avait) dire(v ? 'Commentaire enregistré' : 'Commentaire supprimé'); finVie(); };
+    setTimeout(() => $('#txt-note', f).focus(), 300);
+  });
+}
 PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   if (!D.SAINTS[id]) id = 'alypios';
+  etat.vieSel = [];
   const s = D.SAINTS[id], fav = etat.favoris.includes(id), [nuit, cadre, forme] = NUIT_SAINT[id] || ['#1b1b1e'], flou = forme === 'flou';
   /* titre en deux temps : le titre d'honneur en petit, le nom en grand */
   const nomS = enLangue(s.nom), m = nomS.match(/^(Our Venerable Father|Saint et Grand-Martyr|Saint et juste|Saints?|Sainte|Vénérable Père|Vénérable Mère|Vénérables Pères|Le Bienheureux|La Bienheureuse|Bienheureux|Bienheureuse)\s+(.*)$/);
@@ -1225,7 +1265,8 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   /* résumé en tête ; pas quand il n'est que le début du texte, coupé par « … » */
   const chapeau = s.extrait && !(s.vie && s.extrait.endsWith('…')) ? s.extrait : '';
   const vie = s.vie ? `
-    <div class="lecture pad vq-texte" style="font-size:${etat.police + 2}px">${lettrine(s.lettrine, true)}<p>${esc(s.vie[0])}</p>${s.vie.slice(1).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+    ${Object.keys(etat.viesAnn).length ? '' : '<p class="pad vq-aide">Touchez une phrase pour la surligner ou la commenter.</p>'}
+    <div class="lecture pad vq-texte" data-tel-quel style="font-size:${etat.police + 2}px">${lettrine(s.lettrine, true)}${s.vie.map((p, i) => `<p>${phrasesDe(p).map((x, j) => phraseVie(id, x, i, j)).join(' ')}</p>`).join('')}</div>
     ${s.source ? `<div class="vi-fin vq-fin"><span class="lc-croix">✣</span><p class="vq-src">Extrait du <b>Synaxaire</b> du hiéromoine Macaire de Simonos Pétra</p>${s.sansTome ? '' : '<p class="vq-src">Tome 2 · Novembre – Décembre</p>'}</div>` : ''}`
     : `<p class="pad vq-vide">La vie de ce saint sera bientôt disponible dans l’app.</p>`;
   const voir = (s.voirAussi || []).map(k => [k, D.SAINTS[k]]).filter(x => x[1]);
@@ -4941,6 +4982,10 @@ function action(a, el) {
   if (a.startsWith('com-plein-')) { const [v, i] = a.slice(10).split('-').map(Number); return aller(`commentaire-${v}-${i}`); }
   if (a.startsWith('com-')) { etat.comSel = 0; etat.comFiltre = null; return aller('commentaires-' + a.slice(4)); }
   if (a === 'chap-suivant') return chapVoisin(1);
+  if (a.startsWith('vieph-')) { const S = etat.vieSel, i = S.indexOf(a); if (i < 0) S.push(a); else S.splice(i, 1); vieY = defile.scrollTop; $('#defile .vq-aide')?.remove(); return majVie(); }
+  if (a.startsWith('viesurl-')) { const c = a.slice(8), l = vieSels(), tous = l.every(x => annVie(route.p, x.dataset.k).c === c); l.forEach(x => ecrireVie(x.dataset.k, 'c', tous ? '' : c)); return finVie(); }
+  if (a === 'viecom') return feuilleComVie();
+  if (a === 'viecopier') { copierTexte(`${cite(texteVie(vieSels()))} (${enLangue(D.SAINTS[route.p].nom)})`).then(ok => { dire(ok ? 'Texte copié' : 'Copie impossible ici'); if (ok) finVie(); }); return; }
   if (a.startsWith('surl-')) { const l = selV(), c = a.slice(5), cles = l.map(k => prefIci() + (k + 1)), tous = cles.every(x => etat.surl[x] === c); cles.forEach(x => { if (tous) delete etat.surl[x]; else etat.surl[x] = c; }); ecrire('surl', etat.surl); dire(tous ? 'Surlignage retiré' : l.length > 1 ? 'Versets surlignés' : 'Verset surligné'); return rendre(); }
   /* signet : le verset est ajouté (ou retiré) ; l'icône se remplit (noir en clair, blanc en sombre) */
   if (a === 'signet') { const l = selV(), pre = prefIci(), ajout = !l.every(k => etat.signets.includes(pre + (k + 1))); l.map(k => pre + (k + 1)).forEach(k => { const i = etat.signets.indexOf(k); if (ajout && i < 0) etat.signets.push(k); if (!ajout && i >= 0) etat.signets.splice(i, 1); }); ecrire('signets', etat.signets);
@@ -4974,7 +5019,7 @@ function action(a, el) {
   if (a === 'tuto') return lancerTuto();
   if (a === 'onb-bienvenue') return bienvenue(0);
   if (a === 'onb-nouv') return nouveautes();
-  if (a === 'raz') { etat.surl = {}; etat.notes = {}; ecrire('surl', {}); ecrire('notes', {}); return dire('Progression remise à zéro'); }
+  if (a === 'raz') { etat.surl = {}; etat.notes = {}; etat.viesAnn = {}; ecrire('surl', {}); ecrire('notes', {}); ecrire('viesAnn', {}); return dire('Progression remise à zéro'); }
   if (a === 'merci') return aller('merci');
   /* Carte */
   if (a === 'carte-cherche') return carteChercheOuvrir();

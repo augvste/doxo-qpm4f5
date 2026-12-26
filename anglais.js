@@ -77,6 +77,7 @@ window.EN = { t: {
   'Synaxaire du père Macaire de Simonos-Pétra': 'Synaxarion of Father Macarius of Simonopetra', 'Les Petits Bollandistes': 'The Petits Bollandistes',
   'Vie complète': 'Full life', 'Autres vies à lire': 'More lives to read', 'Hiéromartyr': 'Hieromartyr', 'Moine': 'Monk', 'Moine ·': 'Monk ·', 'Moines': 'Monks', 'Moniale': 'Nun', 'Martyr': 'Martyr', 'Martyre': 'Martyr', 'Hiérarque': 'Hierarch',
   'Juste': 'Righteous', 'Évêque': 'Bishop', 'Évêques': 'Bishops', 'Évêque et confesseur': 'Bishop and confessor', 'Prophète': 'Prophet', 'Apôtre': 'Apostle',
+  'Mon': 'My', 'commentaire': 'comment', 'Commentaire': 'Comment', 'Commentaire enregistré': 'Comment saved',   'Touchez une phrase pour la surligner ou la commenter.': 'Tap a sentence to highlight it or comment on it.', 'Votre commentaire': 'Your comment', 'Commenter': 'Comment', 'Mon commentaire': 'My comment', 'Écrire un commentaire…': 'Write a comment…', 'Commentaire supprimé': 'Comment deleted',
   'Vénérable Père': 'Venerable Father', 'Favori': 'Favourite', 'Dans vos favoris': 'In your favourites', 'Partager': 'Share', 'Taille du texte': 'Text size',
   'Extrait du': 'Excerpt from the', 'du hiéromoine Macaire de Simonos Pétra': 'by Hieromonk Macarius of Simonopetra', 'Tome 2 · Novembre – Décembre': 'Volume 2 · November – December',
   'Fêtés le même jour': 'Celebrated the same day', 'Collection': 'Collection', 'des Gaules': 'of Gaul', 'Vies des saints des Gaules': 'Lives of the saints of Gaul',

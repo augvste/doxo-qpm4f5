@@ -6364,3 +6364,15 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .vp:is([data-photo^="mosaique"],[data-photo^="liturgie"])::before{background:linear-gradient(rgba(12,12,16,.5),rgba(12,12,16,.44) 24%,rgba(12,12,16,.6) 55%,rgba(12,12,16,.82))}
 .vp[data-photo^="liturgie"]::before{background:linear-gradient(rgba(12,10,8,.36),rgba(12,10,8,.26) 24%,rgba(12,10,8,.46) 55%,rgba(12,10,8,.8))}
 .pt-format.pt-fond+.pt-format{margin-top:8px}
+/* Annoter la vie d'un saint : phrases à toucher, surlignage, commentaire */
+.phrase{cursor:pointer;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .25s;-webkit-tap-highlight-color:transparent}
+.phrase.choisi{background:color-mix(in srgb,var(--titre) 10%,transparent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--titre) 45%,transparent)}
+.app .phrase .v-note{margin-left:5px;color:var(--titre);font-size:16px}
+.app .vq-aide{margin:0 0 18px;font:400 14px/1.4 var(--sans);color:var(--doux)}
+.app .vie-com{display:block;width:100%;max-height:34vh;overflow-y:auto;border:0;text-align:left;color:var(--titre)}
+.app .vie-com b{display:block;margin:0 0 6px;font:600 13px/1.2 var(--sans);color:var(--doux)}
+.app .vie-com span{display:block;font:400 16px/1.45 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere}
+.app .vie-com span+span{margin-top:10px}
+.app .vie-cit{margin:0 0 18px;padding:0 0 0 14px;border-left:3px solid var(--trait);font:400 16px/1.5 var(--sans);color:var(--doux)}
+.app .vie-txt{display:block;width:100%;box-sizing:border-box;padding:16px;border:0;border-radius:18px;background:var(--gris);font:400 17px/1.5 var(--sans);color:var(--titre);resize:vertical}
+.vie-ok{display:flex;justify-content:flex-end;margin-top:12px}
