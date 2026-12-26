@@ -1212,7 +1212,7 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   const voir = (s.voirAussi || []).map(k => [k, D.SAINTS[k]]).filter(x => x[1]);
   return `<div class="vi-progres" data-fixe aria-hidden="true"><i></i></div>
   <div class="vq${flou || !s.image ? ' vq-court' : ''}${forme ? ' vq-' + forme : ''}" style="--nuit:${nuit}">
-    ${s.image ? `<div class="heros vq-im"><img src="${s.image}" alt=""${cadre ? ` style="object-position:${cadre}"` : ''}></div>` : ''}
+    ${s.image ? `<div class="vq-im"><img src="${s.image}" alt=""${cadre ? ` style="object-position:${cadre}"` : ''}></div>` : ''}
     <div class="vq-tx pad">
       ${honneur ? `<p class="vq-honneur">${esc(honneur)}</p>` : ''}
       <h1 class="vq-nom${nom.length > 30 ? ' long' : nom.length > 15 ? ' moyen' : ''}">${esc(nom).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</h1>
@@ -1231,6 +1231,8 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   </div>
   <button id="enhaut" data-fixe hidden data-act="haut" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:25;height:38px;padding:0 16px;border-radius:999px;background:var(--carte);box-shadow:var(--ombre);font-weight:600;color:var(--titre);display:inline-flex;align-items:center;gap:6px">${sv('<path d="M6 15l6-6 6 6"/>', 16)}En haut</button>`;
 } };
+/* même effet que la page d'une église : l'icône reste en place, la feuille glisse dessus ; l'icône s'assombrit doucement, le nom s'efface */
+defile.addEventListener('scroll', () => { const h = route.nom === 'saint' && $('.vq'); if (h) h.style.setProperty('--s', Math.max(0, Math.min(1, defile.scrollTop / (h.offsetHeight - 90))).toFixed(3)); }, { passive: true });
 /* fine barre de progression de lecture sous la barre du haut */
 defile.addEventListener('scroll', () => { const b = $('.vi-progres i'); if (!b) return; const max = defile.scrollHeight - defile.clientHeight; b.style.transform = `scaleX(${max > 0 ? Math.min(1, defile.scrollTop / max) : 0})`; }, { passive: true });
 

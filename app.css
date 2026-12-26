@@ -6306,8 +6306,7 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .vq{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:624px;padding-bottom:56px;background:var(--nuit);overflow:hidden}
 .vq-court{min-height:400px;padding-top:120px}
 .app .vq-im{position:absolute;left:0;right:0;top:0;height:540px}
-.app .vq-im img{object-position:50% 0}
-.app .vq-im::after{display:none}
+.app .vq-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(calc(1 + var(--s)*.1));transform-origin:50% 30%}
 .vq::after{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:var(--vqh,544px);background:linear-gradient(transparent 46%,color-mix(in srgb,var(--nuit) 55%,transparent) 66%,color-mix(in srgb,var(--nuit) 90%,transparent) 82%,var(--nuit) 97%)}
 .app .vq-flou .vq-im{height:100%}
 .vq-flou::after{height:auto;bottom:0;-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);background:color-mix(in srgb,var(--nuit) 62%,transparent)}
@@ -6342,3 +6341,10 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .vq-c small{display:block;margin-top:4px;font:400 13px/1.2 var(--sans);color:rgba(255,255,255,.78)}
 .vq-bas{--vqh:384px;min-height:500px}
 .app .vq-bas .vq-im{height:380px}
+/* la feuille passe par-dessus l'icône, qui reste en place (comme la page d'une église) */
+.vq{--s:0;position:sticky;top:0;z-index:0}
+.vq::before{content:"";position:absolute;inset:0;z-index:1;background:#0c0c10;opacity:calc(var(--s)*.5);pointer-events:none}
+.vq-tx{opacity:calc(1 - var(--s)*1.5);transform:translateY(calc(var(--s)*-46px))}
+.vq-feuille{min-height:100vh;box-shadow:0 -10px 30px -4px rgba(0,0,0,.42)} /* même ombre que la page Prières */
+:root[data-dx="sombre"] .vq-feuille{box-shadow:0 -10px 34px rgba(0,0,0,.72)}
+@media (prefers-reduced-motion:reduce){.app .vq-im img,.vq-tx{transform:none}}
