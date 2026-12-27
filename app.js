@@ -10,7 +10,14 @@ const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;
 /* ---------- état (gardé sur l'appareil) ---------- */
 const lire = (k, d) => { try { const v = localStorage.getItem('dx2-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem('dx2-' + k, JSON.stringify(v)); } catch (e) {} };
-const AUJ = '2026-11-26';
+/* début du jour (Réglages) : à minuit, ou la veille au soir comme dans l'Église, où le jour commence aux vêpres (18 h ici).
+   veilleSoir vaut 1 quand, le soir, on est déjà au lendemain ; AUJ est le jour de démonstration du 26 novembre, ou le 27 dans ce cas */
+const HEURE_VEPRES = 18;
+let debutJour = lire('debutJour', 'minuit');
+const veilleSoir = () => debutJour === 'vepres' && new Date().getHours() >= HEURE_VEPRES ? 1 : 0;
+const maintenantEglise = () => { const d = new Date(); d.setDate(d.getDate() + veilleSoir()); return d; };
+const aujDe = () => veilleSoir() ? '2026-11-27' : '2026-11-26';
+let AUJ = aujDe();
 const etat = {
   compte: window.INTENTIONS && window.INTENTIONS.actif && !window.INTENTIONS.connecte() ? null : lire('compte', null), /* avec le serveur, pas de compte sans vraie connexion */
   fondCarte: lire('fondCarte', 'plan'),
@@ -729,11 +736,12 @@ function herosTic() {
   if (Date.now() - herosDebut >= HEROS_MS) herosMontrer(h, (herosEtape + 1) % h.querySelectorAll('.heros2-points i').length);
 }
 setInterval(herosTic, 200);
-/* minuit : si l'accueil est affiché, les saints du héros et le verset passent au nouveau jour sans rouvrir l'app (aussi en y revenant le lendemain) */
-let jourVu = new Date().toDateString();
+/* nouveau jour, à minuit ou aux vêpres selon le réglage : la date, les saints du héros et le verset changent sans rouvrir l'app (aussi en y revenant le lendemain) */
+let jourVu = maintenantEglise().toDateString();
 function veilleMinuit() {
-  const k = new Date().toDateString(); if (k === jourVu) return; jourVu = k;
-  if (route.nom === 'aujourdhui') changerJourHeros(1);
+  const k = maintenantEglise().toDateString(); if (k === jourVu) return; jourVu = k;
+  const avant = AUJ; AUJ = aujDe(); if (etat.jour === avant) etat.jour = AUJ;
+  if (route.nom === 'aujourdhui') changerJourHeros(1); else if (route.nom === 'calendrier') rendre();
 }
 setInterval(veilleMinuit, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) veilleMinuit(); });
@@ -1092,13 +1100,13 @@ PAGES.aujourdhui = { onglet: 'aujourdhui', image: true, rendre() {
   const j = jourDonnees(), s = D.SAINTS[j.une];
   const heure = new Date().getHours(); /* bonjour 6 h-18 h, bonsoir le reste du temps (soir et nuit) */
   const maFete = estMaFete(etat.jour);
-  const salut = salutFete(new Date()) || (maFete ? 'Bonne fête ' + prenomCompte() + ',' : (heure >= 6 && heure < 18 ? 'Bonjour' : 'Bonsoir') + ' ' + prenomCompte() + ',');
+  const salut = salutFete(maintenantEglise()) || (maFete ? 'Bonne fête ' + prenomCompte() + ',' : (heure >= 6 && heure < 18 ? 'Bonjour' : 'Bonsoir') + ' ' + prenomCompte() + ',');
   const autre = etat.jour !== AUJ, pucesOuvertes = !!maFete || lire('pucesOuvertes', false); /* « Votre église » et « Votre fête » : repliées par défaut, toujours visibles le jour de sa fête */
   return `
   ${herosAccueil(j)}
   <div class="accueil-jour pad">
     <p class="it salut">${salut}</p>
-    <p class="salut-date">${(d => d[0].toUpperCase() + d.slice(1))(dateLongue(etat.jour))}</p>
+    <p class="salut-date">${(d => d[0].toUpperCase() + d.slice(1))(dateLongue(etat.jour))}${veilleSoir() && etat.jour === AUJ ? '<span class="salut-vepres">depuis les vêpres</span>' : ''}</p>
     ${maFete ? `<p class="fete-voeu">${/^(Marie|Anne|Catherine|Hélène|Sophie|Xénia|Geneviève)/.test(maFete.patron) ? 'Sainte' : 'Saint'} ${esc(maFete.patron)}, priez Dieu pour nous.</p>` : ''}
     <div class="jour-infos"><button class="puce" data-act="ton">Ton ${j.ton}</button><button class="puce puce-jeune" data-act="jeune">${(() => { const c = caremeDu(etat.jour); return c ? `<span class="point point-careme"></span>${esc(c[0])}` : `<span class="point ${j.jeuneNiveau === 'strict' ? 'jeune-strict' : 'jeune-permis'}"></span>${j.jeune}`; })()}</button><button class="puce puce-plier" data-act="puces" aria-expanded="${pucesOuvertes}" aria-controls="jour-plus" aria-label="Votre église et votre fête">${sv('<path d="M6 9.5l6 6 6-6"/>', 16)}</button></div>
     <div class="jour-plus${pucesOuvertes ? ' ouvert' : ''}" id="jour-plus"${pucesOuvertes ? '' : ' inert'}><div><div class="jour-infos"><button class="puce" data-go="liste-paroisses"><span class="ico-paroisse" aria-hidden="true"></span><span class="puce-txt">${etat.paroisse ? esc(nomParoisse(etat.paroisse)) : 'Votre église'}</span></button>${puceFete()}</div></div></div>
@@ -1876,7 +1884,7 @@ const prologueDe = k => (window.PROLOGUE || {})[k], cleJour = d => String(d.getM
 /* le jour du verset : celui choisi sur l'accueil. Les jours de démonstration (26 et 27 novembre) comptent comme aujourd'hui et demain.
    Calendrier julien : treize jours de moins, pour que chaque texte tombe à la même date de l'Église */
 function dateVerset(iso = etat.jour) {
-  const d = D.JOURS[iso] ? new Date() : dateDe(iso);
+  const d = D.JOURS[iso] ? maintenantEglise() : dateDe(iso);
   if (D.JOURS[iso]) d.setDate(d.getDate() + Math.round((dateDe(iso) - dateDe(AUJ)) / 864e5));
   if (etat.calendrier === 'julien') d.setDate(d.getDate() - 13);
   return d;
@@ -2264,6 +2272,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('change', e => {
   const s = e.target.closest('select[data-menu]'); if (!s) return;
+  if (s.dataset.menu === 'debut') { debutJour = s.value === 'vepres' ? 'vepres' : 'minuit'; ecrire('debutJour', debutJour); veilleMinuit(); return; }
   if (s.dataset.menu === 'semaine') { etat.semaine = s.value === 'dimanche' ? 'dimanche' : 'lundi'; ecrire('semaine', etat.semaine); return; }
   action(s.dataset.menu + '-' + s.value, s);
 });
@@ -2915,6 +2924,7 @@ PAGES.parametres = { haut: 'retour', rendre() {
     <div class="rg-g">
       ${menu('langue', 'Langue', 'langue', [['fr', 'Français'], ['en', 'English']], etat.langue === 'en' ? 'en' : 'fr')}
       ${menu('cal', 'Calendrier', 'cal', [['revise', 'Révisé'], ['julien', 'Julien']], etat.calendrier)}
+      ${menu('lune', 'Début du jour', 'debut', [['minuit', 'À minuit'], ['vepres', 'Aux vêpres (18 h)']], debutJour)}
       ${menu('cal', 'Début de semaine', 'semaine', [['lundi', 'Lundi'], ['dimanche', 'Dimanche']], etat.semaine)}
       ${menu('lecture', 'Usage des lectures', 'usage', [['grec', 'Grec'], ['slave', 'Slave']], etat.usage)}
       ${lien('data-act="reglages-bible"', 'livre', 'Réglages de la Bible')}

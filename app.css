@@ -6412,3 +6412,6 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app.en-ecoute .bulle{bottom:calc(var(--bas) + 162px)}
 
 .app a.mc-l{color:inherit;text-decoration:none}
+
+/* accueil, jour commencé aux vêpres (Réglages, « Début du jour ») */
+.salut-vepres{margin-left:8px;font-weight:500;letter-spacing:0;text-transform:none}
