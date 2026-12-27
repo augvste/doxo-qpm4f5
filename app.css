@@ -6390,20 +6390,22 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 #ecoute[hidden]{display:none}
 :root:is([data-dx="sombre"],[data-dx="profond"]) #ecoute{background:#29292c}
 #ecoute button{flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
-.ec-haut{display:flex;align-items:center;gap:4px}
-#ecoute .ec-t{flex:1;min-width:0;justify-content:flex-start;gap:12px;text-align:left}
+.ec-haut{display:flex;align-items:center;gap:7px}
+#ecoute .ec-t{flex:1;min-width:0;justify-content:flex-start;gap:10px;text-align:left}
 .ec-im{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.16);box-shadow:0 4px 12px -4px rgba(0,0,0,.5)}
 .ec-im img{width:100%;height:100%;object-fit:cover}
 .ec-tx{min-width:0;display:block}
 .ec-tx :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ec-tx b{font:600 16px/1.25 var(--sans);letter-spacing:-.01em;color:#fff}
+.ec-tx b{font:600 15px/1.25 var(--sans);letter-spacing:-.01em;color:#fff}
 .ec-tx small{margin-top:2px;font:500 13px/1.25 var(--sans);color:rgba(255,255,255,.78)}
 #ecoute .ec-play{width:46px;height:46px;border-radius:50%;background:#fff;color:#141414}
-#ecoute .ec-play:active{transform:scale(.95)}
+#ecoute :is(.ec-play,.ec-v,.ec-x){position:relative;transition:transform .2s,background-color .2s}
+#ecoute :is(.ec-play,.ec-v,.ec-x):active{transform:scale(.92)}
+#ecoute :is(.ec-v,.ec-x)::after{content:"";position:absolute;inset:-6px -5px} /* zone de toucher plus large que le dessin */
 #ecoute.charge .ec-play svg{animation:ec-attend 1s ease-in-out infinite alternate}
 @keyframes ec-attend{to{opacity:.3}}
-#ecoute .ec-v{min-width:44px;height:44px;font:600 14px/1 var(--sans)}
-#ecoute .ec-x{width:34px;height:44px;color:rgba(255,255,255,.72)}
+#ecoute .ec-v{min-width:42px;height:34px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.13);font:600 13.5px/1 var(--sans);font-variant-numeric:tabular-nums}
+#ecoute .ec-x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.13)}
 .ec-bas{display:flex;align-items:center;gap:10px;margin-top:4px;padding:0 4px}
 .ec-temps{flex:none;min-width:32px;font:500 11.5px/1 var(--sans);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.78)}
 .ec-reste{text-align:right}
