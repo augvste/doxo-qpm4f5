@@ -1285,7 +1285,8 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   return `<div class="vi-progres" data-fixe aria-hidden="true"><i></i></div>
   <div class="vq${flou || !s.image ? ' vq-court' : ''}${forme ? ' vq-' + forme : ''}" data-saint="${id}" style="--nuit:${nuit}">
     ${s.image ? `<div class="vq-im"><img src="${s.image}" alt=""${cadre ? ` style="object-position:${cadre}"` : ''}></div>` : ''}
-    <div class="vq-tx pad">
+  </div>
+  <div class="vq-tt"><div class="vq-tx pad">
       ${honneur ? `<p class="vq-honneur">${esc(honneur)}</p>` : ''}
       <h1 class="vq-nom${nom.length > 30 ? ' long' : nom.length > 15 ? ' moyen' : ''}">${esc(nom).replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»')}</h1>
       <p class="vq-meta"><span>${esc(s.type)}${s.type ? ' · ' : ''}${/^Sainte\b/.test(s.nom) ? 'Fêtée' : 'Fêté'} le ${esc(s.fete)}</span>${s.vie ? ` · <span>${minutes} min de lecture</span>` : ''}</p>
@@ -1293,8 +1294,7 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
         <button data-act="fav-${id}" aria-pressed="${fav}">${fav ? sv('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="currentColor"/>', 18) : I.coeur}${fav ? 'Dans vos favoris' : 'Favori'}</button>
         <button data-act="partager">${I.partage}Partager</button>
       </div>
-    </div>
-  </div>
+  </div></div>
   <div class="vq-feuille">
   ${chapeau ? `<p class="pad vq-chapeau">${esc(chapeau)}</p>` : ''}
   ${vie}
@@ -1303,8 +1303,10 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   </div>
   <button id="enhaut" data-fixe hidden data-act="haut" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:25;height:38px;padding:0 16px;border-radius:999px;background:var(--carte);box-shadow:var(--ombre);font-weight:600;color:var(--titre);display:inline-flex;align-items:center;gap:6px">${sv('<path d="M6 15l6-6 6 6"/>', 16)}En haut</button>`;
 } };
-/* même effet que la page d'une église : l'icône reste en place, la feuille glisse dessus ; l'icône s'assombrit doucement, le nom s'efface */
-defile.addEventListener('scroll', () => { const h = (route.nom === 'saint' || route.nom === 'priere') && $('.vq'); if (h) h.style.setProperty('--s', Math.max(0, Math.min(1, defile.scrollTop / (h.offsetHeight - 90))).toFixed(3)); }, { passive: true });
+/* même effet que la page d'une église : l'icône reste en place, la feuille glisse dessus ; l'icône s'assombrit doucement */
+defile.addEventListener('scroll', () => { const h = (route.nom === 'saint' || route.nom === 'priere') && $('.vq', defile); if (!h) return; h.style.setProperty('--s', Math.max(0, Math.min(1, defile.scrollTop / (h.offsetHeight - 90))).toFixed(3));
+  /* le titre remonte avec la feuille et s'efface en arrivant sous la barre du haut */
+  const x = $('.vq-tx', defile), y = h.offsetHeight - 56 - x.offsetHeight - defile.scrollTop, o = Math.max(0, Math.min(1, (y - 70) / 110)); x.style.opacity = o === 1 ? '' : o.toFixed(3); x.style.pointerEvents = o < .3 ? 'none' : ''; }, { passive: true });
 /* fine barre de progression de lecture sous la barre du haut */
 defile.addEventListener('scroll', () => { const b = $('.vi-progres i'); if (!b) return; const max = defile.scrollHeight - defile.clientHeight; b.style.transform = `scaleX(${max > 0 ? Math.min(1, defile.scrollTop / max) : 0})`; }, { passive: true });
 
@@ -2407,11 +2409,11 @@ PAGES.priere = { onglet: 'prieres', haut: 'retour', image: true, rendre(id) {
   const autres = Object.keys(D.PRIERES).filter(k => k !== id && k !== p.suite), i0 = Object.keys(D.PRIERES).indexOf(id), voir = [...autres.slice(i0), ...autres.slice(0, i0)].slice(0, 5);
   return `<div class="vq${forme ? ' vq-' + forme : ''}" style="--nuit:${nuit}">
     <div class="vq-im"><img src="${p.image}" alt="" style="object-position:${cadre}"></div>
-    <div class="vq-tx pad">
+  </div>
+  <div class="vq-tt"><div class="vq-tx pad">
       <p class="vq-honneur">${esc(p.sous || 'Prière')}</p>
       <h1 class="vq-nom${p.titre.length > 24 ? ' long' : p.titre.length > 15 ? ' moyen' : ''}">${esc(p.titre)}</h1>
-    </div>
-  </div>
+  </div></div>
   <div class="vq-feuille">
     <div class="pad pr-texte" style="font-size:${etat.police + 2}px">${sections.join('')}</div>
     <div class="vi-fin vq-fin" aria-hidden="true"><span class="lc-croix">✣</span></div>
