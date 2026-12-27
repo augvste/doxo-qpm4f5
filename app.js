@@ -1306,7 +1306,9 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
 /* même effet que la page d'une église : l'icône reste en place, la feuille glisse dessus ; l'icône s'assombrit doucement */
 defile.addEventListener('scroll', () => { const h = (route.nom === 'saint' || route.nom === 'priere') && $('.vq', defile); if (!h) return; h.style.setProperty('--s', Math.max(0, Math.min(1, defile.scrollTop / (h.offsetHeight - 90))).toFixed(3));
   /* le titre remonte avec la feuille ; il commence à s'effacer à 215 points du haut (hauteur choisie par la personne), et a disparu 90 points plus haut */
-  const x = $('.vq-tx', defile), y0 = h.offsetHeight - 56 - x.offsetHeight, y = y0 - defile.scrollTop, o = Math.max(0, Math.min(1, (y - Math.min(215, y0 - 10)) / 90 + 1)); x.style.opacity = o === 1 ? '' : o.toFixed(3); x.style.pointerEvents = o < .3 ? 'none' : ''; }, { passive: true });
+  const x = $('.vq-tx', defile), y0 = h.offsetHeight - 56 - x.offsetHeight, y = y0 - defile.scrollTop, o = Math.max(0, Math.min(1, (y - Math.min(215, y0 - 10)) / 90 + 1)); x.style.opacity = o === 1 ? '' : o.toFixed(3); x.style.pointerEvents = o < .3 ? 'none' : '';
+  /* vie d'un saint : « Favori » et « Partager » s'effacent dès le début du défilement */
+  const b = $('.vq-act', x), ob = Math.max(0, Math.min(1, 1 - defile.scrollTop / 50)); if (b) { b.style.opacity = ob === 1 ? '' : ob.toFixed(3); b.style.pointerEvents = ob < .5 ? 'none' : ''; } }, { passive: true });
 /* fine barre de progression de lecture sous la barre du haut */
 defile.addEventListener('scroll', () => { const b = $('.vi-progres i'); if (!b) return; const max = defile.scrollHeight - defile.clientHeight; b.style.transform = `scaleX(${max > 0 ? Math.min(1, defile.scrollTop / max) : 0})`; }, { passive: true });
 
