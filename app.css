@@ -6498,3 +6498,6 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .rd-latin[open] summary svg{transform:rotate(180deg)}
 .rd-latin p{margin:0 0 6px}
 .rd-latin[open] p{animation:fond .3s both}
+/* paroles : traduction dans la police habituelle de l'app */
+.pa-strophe .pa-f{font:400 15px/1.4 var(--sans);margin:2px 0 11px}
+.pa-texte:not(.or) p{font:400 17px/1.55 var(--sans)}
