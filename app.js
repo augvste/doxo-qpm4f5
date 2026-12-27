@@ -951,7 +951,7 @@ function feuilleRadio() {
     <button class="rd-direct" data-rd-direct><span class="radio-direct"><span class="point"></span>Direct</span><span>Revenir au direct</span>${sv('<path d="M9 5l7 7-7 7"/>', 14)}</button>
     <div class="seg2 rd-onglets">${RADIO.listes.map((x, k) => `<button data-rd-onglet="${k}" aria-pressed="${k === ongletRadio}">${x.titre}</button>`).join('')}</div>
     ${RADIO.bloque ? '<p class="rd-note">Ici, seuls les chants marqués d’une note se lisent ; tous seront disponibles dans l’app.</p>' : ''}
-    <details class="rd-latin" hidden><summary>Pourquoi le latin ?${sv('<path d="M6 9l6 6 6-6"/>', 14)}</summary><p>Le latin fut la langue de prière de l’Occident dès les premiers siècles, quand il était en pleine communion avec l’Église orthodoxe. La plupart de ces chants remontent au début du Moyen Âge : des psaumes et des hymnes au Christ, à la Mère de Dieu, aux saints ou pour les fêtes. Certains, comme l’Ave Maria, sont plus tardifs, mais pleinement orthodoxes et pleinement dans la tradition occidentale.</p></details>
+    <details class="rd-latin" hidden><summary>Pourquoi le latin ?${sv('<path d="M6 9l6 6 6-6"/>', 14)}</summary><p>Le latin fut la langue de prière de l’Occident dès les premiers siècles, quand il était en pleine communion avec l’Église orthodoxe. Beaucoup de ces chants reprennent les psaumes ou des textes des premiers siècles ; la plupart des mélodies remontent au début du Moyen Âge. Ils chantent le Christ, la Mère de Dieu, les saints et les fêtes. Certains chants, comme l’Ave Maria, sont plus tardifs, mais pleinement orthodoxes et pleinement dans la tradition occidentale.</p></details>
     <ol class="rd-liste"></ol>`, f => {
     f.classList.add('feuille-radio');
     f.addEventListener('click', e => {
