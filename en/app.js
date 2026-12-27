@@ -98,7 +98,7 @@ EN.ajouter({
 "f7l9st974w":"My soul doth magnify the Lord",
 "z98oww6gg6":"God is with us; understand, all ye nations, and submit yourselves",
 "1eru3hwav1f":"Congaudeant catholici",
-"uam7pps54w":"Let all the faithful rejoice together",
+"g3a3h1k2l2":"Let Catholics rejoice together",
 "20yhomwpac8":"Congaudeant Catholici",
 "3vv9s9jegq":"Circumdederunt me",
 "1v17o2hnbol":"They have compassed me about",
