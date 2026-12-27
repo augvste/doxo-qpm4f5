@@ -332,7 +332,7 @@ function herosDefilement() {
   /* image de fond des autres pages (vie d'un saint, lectures, hymnographie…) : même mouvement que sur le site */
   const fond = document.querySelector('.heros > img, .heros-hymno > img');
   if (fond) { const m = Math.min(1, Math.max(0, y / H)); fond.style.transform = `translate3d(0, ${22 * m}%, 0) scale(${1 + .14 * m})`; }
-  const h = document.querySelector('.heros2'); if (!h) return;
+  const h = defile.querySelector('.heros2'); if (!h) return; /* seulement la page affichée, pas celle dessinée dessous pendant un retour au doigt */
   const t = (a, b) => Math.min(1, Math.max(0, (y - a * H) / ((b - a) * H)));
   const im = h.querySelector('.heros2-imgs'), m = t(0, 1);
   /* flou progressif de l'icône : il monte dès qu'on descend et disparaît quand on remonte (par quarts de pixel, pour rester fluide) ;
@@ -5298,14 +5298,16 @@ function continuerHeros(s, nv, retourArr) {
   p.classList.add('part'); p.animate([{ transform: 'none' }, { transform: `translateY(${H - a + 90}px)` }], { duration: D, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).onfinish = fini;
   if (plus && !retourArr) plus.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 340, fill: 'backwards' });
 }
-/* Retour au doigt depuis « Priez les uns pour les autres » : même animation que la flèche, mais elle suit le doigt posé au bord gauche.
+/* Retour au doigt depuis « Priez les uns pour les autres », et depuis la vie d'un saint ouverte par le héros de l'accueil (preparerVie) : même animation que la flèche, mais elle suit le doigt posé au bord gauche.
    Le panneau descend, les buissons se referment, la phrase et le bouton reviennent ; relâché trop tôt, tout revient en place.
    La page des prières est dessinée dessous pendant le geste ; on n'y va vraiment qu'à la fin, sans que rien ne bouge.
    Le geste du système est retenu (sinon il ferait glisser une image de la page) : un simple toucher au bord reste un toucher. */
 (() => {
   const BORD = 30, D = 640; let g = null, occupe = false;
-  const possible = t => route.nom === 'priez' && !occupe && t.clientX - app.getBoundingClientRect().left < BORD && !$('#fe, #tuto, .voile-modal') && $('.iph', defile)
-    && ((etat.noeuds[etat.n] || {}).parent || { hash: 'prieres' }).hash === 'prieres' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vers = () => route.nom === 'priez' ? 'prieres' : 'aujourdhui';
+  const possible = t => !occupe && t.clientX - app.getBoundingClientRect().left < BORD && !$('#fe, #tuto, .voile-modal')
+    && (route.nom === 'priez' && $('.iph', defile) || route.nom === 'saint' && etat.herosVie && (route.p === etat.herosVie.id) && $('.vq-im img', defile))
+    && ((etat.noeuds[etat.n] || {}).parent || { hash: route.nom === 'priez' ? 'prieres' : '' }).hash === vers() && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   function preparer() {
     const s = defile.firstElementChild, hs = $('.iph', s), p = $('.dp-panneau', s), pg = $('.dp-page', s), plus = $('#surcouche .dp-plus'), H = defile.clientHeight, y = defile.scrollTop;
     const d = document.createElement('div'), nv = document.createElement('div'); d.className = 'page-sortie'; nv.className = 'page'; nv.innerHTML = PAGES.prieres.rendre(); $$('[data-fixe],[data-fond]', nv).forEach(x => x.remove());
@@ -5321,6 +5323,19 @@ function continuerHeros(s, nv, retourArr) {
     const fond = pg && pg.style.background; if (pg) pg.style.background = 'none'; hs.style.opacity = 0; p.classList.add('part');
     return { an, poser: k => an.forEach(n => { n.currentTime = Math.min(D - .01, k * D); }), ranger() { an.forEach(n => n.cancel()); d.remove(); hs.style.opacity = ''; p.classList.remove('part'); if (pg) pg.style.background = fond; }, retirer: () => d.remove() };
   }
+  /* vie d'un saint : l'accueil est dessiné dessous, tout en haut et sur le même saint ; continuerVie prépare le mouvement, le doigt le fait avancer */
+  function preparerVie() {
+    const s = defile.firstElementChild, imV = $('.vq-im img', s), c = cadreImage(imV); if (!c) return null;
+    const d = document.createElement('div'), nv = document.createElement('div'); d.className = 'page-sortie'; nv.className = 'page'; nv.innerHTML = PAGES.aujourdhui.rendre(); $$('[data-fixe],[data-fond]', nv).forEach(x => x.remove());
+    const h = $('.heros2', nv), k = h ? $$('.heros2-imgs img', h).findIndex(x => x.getAttribute('src') === imV.getAttribute('src')) : -1; if (k < 0) return null; /* le héros ne montre plus ce saint */
+    d.appendChild(nv); defile.before(d); herosGarde = { k, ecoule: 0 }; herosMontrer(h, k); h.classList.add('heros-retour');
+    const an = [], avant = new Set(document.getAnimations()), z = s.style.zIndex, nettoyer = continuerVie(s, nv, c, true, true);
+    defile.style.backgroundColor = 'transparent';
+    [...$('#surcouche').children].forEach(x => x.animate([{ opacity: 0, offset: .3 }, { opacity: 0 }], { duration: D, fill: 'both' }));
+    [s, nv, $('#surcouche')].forEach(x => x.getAnimations({ subtree: true }).forEach(a => { if (!avant.has(a) && a.constructor === Animation) { a.pause(); an.push(a); } }));
+    const poser = k => an.forEach(n => { n.currentTime = Math.min(D - .01, k * D); }); poser(0);
+    return { an, poser, ranger() { an.forEach(n => n.cancel()); nettoyer(); s.style.zIndex = z; defile.style.backgroundColor = ''; d.remove(); }, retirer: () => d.remove() };
+  }
   /* termine (ou annule) le mouvement depuis l'endroit où le doigt l'a laissé */
   function finir(v, k0, but, apres) {
     const t0 = performance.now(), T = 180 + 300 * Math.abs(but - k0), pas = t => { const u = Math.min(1, Math.max(0, (t - t0) / T)), e = 1 - Math.pow(1 - u, 3); v.poser(k0 + (but - k0) * e); if (u < 1) requestAnimationFrame(pas); else apres(); };
@@ -5334,7 +5349,7 @@ function continuerHeros(s, nv, retourArr) {
   document.addEventListener('touchmove', e => {
     if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
     if (e.cancelable) e.preventDefault(); e.stopPropagation();
-    if (!g.sens) { if (Math.hypot(dx, dy) < 8) return; g.sens = dx > Math.abs(dy) ? 'h' : 'v'; if (g.sens === 'h') g.vue = preparer(); }
+    if (!g.sens) { if (Math.hypot(dx, dy) < 8) return; g.sens = dx > Math.abs(dy) ? 'h' : 'v'; if (g.sens === 'h') { g.vue = route.nom === 'saint' ? preparerVie() : preparer(); if (!g.vue) { g = null; return retour(); } } }
     if (g.sens === 'v') { defile.scrollTop = g.haut - dy; return; } /* geste vertical parti du bord : la page défile comme ailleurs */
     const m = performance.now(); g.v = (t.clientX - g.dernier) / Math.max(1, m - g.t); g.dernier = t.clientX; g.t = m;
     g.k = Math.min(1, Math.max(0, dx / (defile.clientWidth * .85))); g.vue.poser(g.k);
@@ -5345,10 +5360,10 @@ function continuerHeros(s, nv, retourArr) {
     if (x.sens === 'v') return;
     occupe = true;
     if (annule || !(x.k > .38 || x.v > .45 && x.k > .06)) return finir(x.vue, x.k, 0, () => { x.vue.ranger(); occupe = false; });
-    barreHaut(PAGES.prieres);
+    const la = vers(); barreHaut(PAGES[la]);
     finir(x.vue, x.k, 1, () => {
-      /* la page des prières prend la place de son dessin : tout en haut, sans fondu */
-      const p = (etat.noeuds[etat.n] || {}).parent; if (p) p.y = 0; positions['#prieres'] = 0; etat.sansFondu = true;
+      /* la page d'avant prend la place de son dessin : tout en haut, sans fondu */
+      const p = (etat.noeuds[etat.n] || {}).parent; if (p) p.y = 0; positions['#' + la] = 0; etat.sansFondu = true;
       addEventListener('hashchange', () => { x.vue.retirer(); occupe = false; }, { once: true });
       retour();
     });
@@ -5377,27 +5392,29 @@ function imageEntiere(im, taille) {
   return () => { [st.width, st.maxWidth, st.marginLeft] = av; };
 }
 /* s : la page quittée ; nv : la nouvelle ; c : la place de l'icône au moment de partir */
-function continuerVie(s, nv, c, retourArr) {
+function continuerVie(s, nv, c, retourArr, doigt) { /* doigt : le mouvement suit le doigt (retour au doigt), à vitesse constante ; renvoie de quoi tout remettre en place */
   const doux = 'cubic-bezier(.32,.72,0,1)', D = 640, H = defile.clientHeight, vie = retourArr ? s : nv, acc = retourArr ? nv : s;
   const imV = $('.vq-im img', vie), imA = $('.heros2-imgs img.on:not(.heros2-ancien)', acc), vq = $('.vq', vie), feuille = $('.vq-feuille', vie), hero = $('.heros2', acc);
   vq.style.boxShadow = '0 320px 0 var(--nuit)'; /* la nuit continue sous l'image : son bord reste caché derrière la feuille */
   vq.classList.add('vq-mouv'); [imV, imA].forEach(x => x.classList.add('im-mouv')); /* bords bas de l'image adoucis pendant le trajet */
   const remettre = [imV, imA].map(x => imageEntiere(x, c));
-  const fini = () => { s.remove(); vq.style.boxShadow = ''; vq.classList.remove('vq-mouv'); [imV, imA].forEach(x => x.classList.remove('im-mouv')); remettre.forEach(f => f()); if (defile.firstElementChild === nv) defile.style.backgroundColor = ''; };
-  const repos = { transformOrigin: '0 0', transform: 'none' }, fige = { duration: D, easing: doux, fill: 'both' };
+  const nettoyer = () => { vq.style.boxShadow = ''; vq.classList.remove('vq-mouv'); [imV, imA].forEach(x => x.classList.remove('im-mouv')); remettre.forEach(f => f()); if (defile.firstElementChild === nv) defile.style.backgroundColor = ''; };
+  const fini = () => { s.remove(); nettoyer(); }, trajet = doigt ? 'linear' : doux;
+  const repos = { transformOrigin: '0 0', transform: 'none' }, fige = { duration: D, easing: trajet, fill: 'both' };
   const blocs = [...hero.parentElement.children].filter(x => x !== hero), textes = $$('.heros2-texte, .heros2-points', hero);
   /* les deux images suivent le même trajet, l'une sur l'autre : le fondu entre les deux ne se voit pas */
   const qui = retourArr ? imV : imA, vient = retourArr ? imA : imV, arrive = imageVers(vient, c), part = imageVers(qui, c), va = imageVers(qui, arrive.o);
-  vient.animate([arrive.de, repos], { duration: D, easing: doux });
+  vient.animate([arrive.de, repos], { duration: D, easing: trajet });
   qui.animate([part.de, va.de], fige);
   if (retourArr) {
     s.style.zIndex = 5; /* la feuille descend devant l'accueil, sous la barre du haut et le menu */
     vq.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 140, easing: 'ease-in-out', fill: 'both' });
     $('.vq-tx', vie).animate([{ opacity: 0, offset: 1 }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
-    feuille.animate([{ transform: 'none' }, { transform: `translateY(${H}px)` }], { duration: D, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }).onfinish = fini;
+    const haut = (feuille.getBoundingClientRect().top - defile.getBoundingClientRect().top) * feuille.offsetWidth / (feuille.getBoundingClientRect().width || 1); /* page déjà descendue : la feuille part de plus haut */
+    const va2 = feuille.animate([{ transform: 'none' }, { transform: `translateY(${doigt ? H - haut + 40 : Math.max(H, H - haut + 40)}px)` }], { duration: D, easing: doigt ? 'linear' : 'cubic-bezier(.45,.05,.25,1)', fill: 'forwards' }); if (!doigt) va2.onfinish = fini;
     textes.forEach(x => x.animate([{ opacity: 0, offset: 0 }], { duration: 340, delay: 300, easing: 'ease-out', fill: 'backwards' }));
     blocs.forEach(x => x.animate([{ opacity: 0, transform: 'translateY(90px)', offset: 0 }], { duration: 480, delay: 120, easing: doux, fill: 'backwards' }));
-    return;
+    return nettoyer;
   }
   defile.style.backgroundColor = 'transparent'; /* l'accueil reste visible dessous pendant le mouvement */
   textes.forEach(x => x.animate([{ opacity: 0, offset: 1 }], { duration: 180, easing: 'ease-out', fill: 'forwards' }));
