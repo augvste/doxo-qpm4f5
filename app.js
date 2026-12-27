@@ -784,8 +784,8 @@ const egaliseur = '<span class="eg" aria-hidden="true"><i></i><i></i><i></i><i><
 /* bloc radio de l'accueil (27 décembre 2026) : une seule ligne, dans le même style que la barre de la Bible audio (noir charbon).
    Toucher l'image ou le titre ouvre la liste des chants */
 const RC_NOTE = '<path d="M4 6h9M4 10h9M4 14h6M17 4.5v11M17 4.5l3.5-1M17 15.5a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5"/>';
-/* vignette de la radio : notre logo au centre, deux ondes de chaque côté (elles s'animent pendant l'écoute) */
-const vignetteRadio = `<span class="rv"><i></i><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M11.3 18.5A16.5 16.5 0 0 0 11.3 33.5M40.7 18.5A16.5 16.5 0 0 1 40.7 33.5"/><path d="M8.2 13.1A22 22 0 0 0 8.2 38.9M43.8 13.1A22 22 0 0 1 43.8 38.9"/></svg></span>`;
+/* vignette de la radio : l'ange (l'essai avec le logo et les ondes n'a pas été gardé) ; de petites barres s'animent dessus pendant l'écoute */
+const vignetteRadio = `<span class="rv"><img src="v/radio-ange.webp" alt="">${egaliseur}</span>`;
 function carteRadio(pop) {
   return `<div class="rc"><button class="rc-l" data-act="radio-demande" aria-label="Choisir un chant">${vignetteRadio}<span class="rc-tx"><small></small><b></b></span></button>${pop ? '' : `<button class="rc-p" data-act="paroles" aria-label="Paroles du chant">${sv(RC_NOTE, 17)}</button>`}<button class="rc-b" data-act="radio"></button>${pop ? `<button class="rc-p rc-x" data-act="radio-pop-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17"/>', 16)}</button>` : ''}</div>`;
 }
