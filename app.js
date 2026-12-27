@@ -1581,7 +1581,7 @@ function allerVerset(l, c, k) {
 }
 function surJean1() { if (lieuBible()[0] === 'jean') return; etat.lieu = ['jean', 1]; ecrire('lieu', etat.lieu); ecrire('lecture', 0); history.replaceState(history.state, '', '#bible'); route = lireHash(); }
 /* Écouter le Nouveau Testament : enregistrement de Trésor Sonore (Segond 1910, le texte même de l'app), lu à la demande depuis archive.org ; rien n'est copié dans l'app.
-   Conditions de www.tresorsonore.com (mentions légales, lues le 27 décembre 2026) : diffusion permise si la source est affichée et cliquable, aucun commerce.
+   Conditions de www.tresorsonore.com (mentions légales, lues le 27 décembre 2026) : diffusion permise si la source est affichée et cliquable (lien dans les Remerciements), aucun commerce.
    L'Ancien Testament n'y est pas : l'app affiche la Septante, l'enregistrement lit la Segond. Un livre = son numéro dans l'enregistrement (40 à 66) */
 const LIVRES_AUDIO = 'matthieu marc luc jean actesdesapotres romains 1corinthiens 2corinthiens galates ephesiens philippiens colossiens 1thessaloniciens 2thessaloniciens 1timothee 2timothee tite philemon hebreux jacques 1pierre 2pierre 1jean 2jean 3jean jude apocalypse'.split(' ');
 const EC = { audio: null, l: '', c: 0, joue: false, charge: false, vit: lire('ecVitesse', 1) };
@@ -1622,7 +1622,7 @@ function majEcoute() {
   $$('#defile .ec-btn').forEach(b => { const [, l, c] = b.dataset.act.match(/^ecouter-(.+)-(\d+)$/); b.outerHTML = boutonEcoute(l, +c); });
   if (!EC.l) { p?.remove(); return; }
   if (!p) { p = document.createElement('div'); p.id = 'ecoute'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Écoute de la Bible');
-    p.innerHTML = `<button class="ec-play" data-act="ec-bascule"></button><div class="ec-m"><div class="ec-l"><button class="ec-t" data-act="ec-ouvrir"></button><span class="ec-temps"></span></div><input type="range" min="0" max="1000" value="0" aria-label="Avancer dans le chapitre"><a href="https://www.tresorsonore.com" target="_blank" rel="noopener">www.tresorsonore.com</a></div><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17"/>', 18)}</button>`;
+    p.innerHTML = `<button class="ec-play" data-act="ec-bascule"></button><div class="ec-m"><div class="ec-l"><button class="ec-t" data-act="ec-ouvrir"></button><span class="ec-temps"></span></div><input type="range" min="0" max="1000" value="0" aria-label="Avancer dans le chapitre"></div><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17"/>', 18)}</button>`;
     $('input', p).addEventListener('input', e => { const a = EC.audio; if (a.duration) a.currentTime = e.target.value / 1000 * a.duration; e.target.style.setProperty('--p', e.target.value / 10 + '%'); });
     app.appendChild(p); }
   p.hidden = !!(PAGES[route.nom] || {}).plein; p.classList.toggle('charge', EC.charge);
@@ -2778,6 +2778,8 @@ PAGES.merci = { haut: 'retour', rendre() {
     <div class="rg-g"><div class="rg-l mc-l"><span class="rg-t">Séraphin</span></div></div>
     <p class="rg-h">Sources liturgiques</p>
     <div class="rg-g">${src.map(([t, s]) => `<div class="rg-l mc-l"><span class="rg-t">${t}<small>${s}</small></span></div>`).join('')}</div>
+    <p class="rg-h">Bible audio</p>
+    <div class="rg-g"><a class="rg-l mc-l" href="https://www.tresorsonore.com" target="_blank" rel="noopener"><span class="rg-t">Trésor Sonore<small>Lecture du Nouveau Testament · www.tresorsonore.com</small></span>${ch}</a></div>
     <p class="rg-h">Merci</p>
     <div class="rg-g mc-merci">
       <p>À <b>Monseigneur Jean de Doubna</b> et à <b>nos chers pères</b>, pour leurs bénédictions, sans lesquelles rien n’aurait été entrepris.</p>
