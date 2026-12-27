@@ -1304,7 +1304,7 @@ PAGES.saint = { onglet: 'aujourdhui', haut: 'retour', image: true, rendre(id) {
   <button id="enhaut" data-fixe hidden data-act="haut" style="position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:25;height:38px;padding:0 16px;border-radius:999px;background:var(--carte);box-shadow:var(--ombre);font-weight:600;color:var(--titre);display:inline-flex;align-items:center;gap:6px">${sv('<path d="M6 15l6-6 6 6"/>', 16)}En haut</button>`;
 } };
 /* même effet que la page d'une église : l'icône reste en place, la feuille glisse dessus ; l'icône s'assombrit doucement, le nom s'efface */
-defile.addEventListener('scroll', () => { const h = route.nom === 'saint' && $('.vq'); if (h) h.style.setProperty('--s', Math.max(0, Math.min(1, defile.scrollTop / (h.offsetHeight - 90))).toFixed(3)); }, { passive: true });
+defile.addEventListener('scroll', () => { const h = (route.nom === 'saint' || route.nom === 'priere') && $('.vq'); if (h) h.style.setProperty('--s', Math.max(0, Math.min(1, defile.scrollTop / (h.offsetHeight - 90))).toFixed(3)); }, { passive: true });
 /* fine barre de progression de lecture sous la barre du haut */
 defile.addEventListener('scroll', () => { const b = $('.vi-progres i'); if (!b) return; const max = defile.scrollHeight - defile.clientHeight; b.style.transform = `scaleX(${max > 0 ? Math.min(1, defile.scrollTop / max) : 0})`; }, { passive: true });
 
@@ -2383,28 +2383,41 @@ PAGES.prieres = { onglet: 'prieres', image: true, rendre() {
     <div class="pad pr-g1" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${carte('initiales', 'v/initiales-chapelet.webp', 'Prières initiales')}${carte('psaume50', 'v/psaume50.webp', 'Psaume 50')}${carte('symbole', 'v/credo-main.webp', 'Credo')}${carte('notrePere', 'v/notre-pere.webp', 'Notre Père')}${carte('ilEstDigne', 'v/il-est-digne2.webp', 'Il est digne')}${carte('route', 'v/priere-route.webp?2', 'Prière pour la route')}${carte('jesus', 'v/ecritures-manuscrit.webp', 'Prière de Jésus')}${carte('ange', 'v/ange-gardien.webp', 'Ange gardien')}${carte('ephrem', 'v/ephrem-manuscrit.webp?2', 'Saint Éphrem')}${carte('defunts', 'v/defunts-calice.webp', 'Pour les défunts')}${carte('etude', 'v/travail-nazareth.webp?2', 'Avant l’étude')}</div>
   </div></div>`;
 } };
+/* page d'une prière (27 décembre 2026) : même présentation que la vie d'un saint (styles vq-), l'image fondue dans une couleur sombre, puis la feuille de lecture.
+   Pour chaque prière : couleur, cadrage, « bas » pour une image en largeur ou petite */
+const NUIT_PRIERE = { initiales: ['#2b2c24', '50% 100%'], psaume50: ['#23222e', '50% 0', 'bas'], notrePere: ['#33160f', '60% 0'], ilEstDigne: ['#1c2427', '50% 20%'], route: ['#0f151b', '54% 50%', 'bas'], jesus: ['#2f1d12', '0 0', 'bas'],
+  rejouisToi: ['#1d1732', '50% 20%'], ange: ['#33241a', '50% 0'], ephrem: ['#1b1928', '40% 0'], defunts: ['#25211d', '20% 40%'], etude: ['#2a231c', '50% 0'], symbole: ['#24120b', '60% 20%'],
+  matin: ['#4a2320', '70% 50%'], soir: ['#1c1a48', '70% 50%'], avantRepas: ['#10233a', '50% 0'], apresRepas: ['#2a1a1c', '50% 0'] };
 PAGES.priere = { onglet: 'prieres', haut: 'retour', image: true, rendre(id) {
-  const p = D.PRIERES[id] || D.PRIERES.initiales;
+  if (!D.PRIERES[id]) id = 'initiales';
+  const p = D.PRIERES[id], [nuit, cadre, forme] = NUIT_PRIERE[id] || ['#1b1b1e', '50% 0'];
   /* un bloc : [texte, mention rouge (« 3 fois »), 'rubrique'] ; lettrine sur la première longue prière de chaque partie */
-  /* lettrine : sur la première longue prière ; s'il n'y en a pas (prière courte), sur la première prière */
-  const partie = blocs => { const priere = blocs.filter(b => b[2] !== 'rubrique'), cible = priere.find(b => b[0].length > 80) || priere[0]; return blocs.map(b => {
+  /* lettrine ornée : sur la première longue prière de la page ; une prière courte n'en a pas */
+  let ornee = false; const uni = x => esc(x).replace(/[^\s-]+(-[^\s-]+)+/g, '<span style="white-space:nowrap">$&</span>'); /* « Saint-Esprit » jamais coupé en fin de ligne */
+  const partie = blocs => { const priere = blocs.filter(b => b[2] !== 'rubrique'), cible = ornee ? null : priere.find(b => b[0].length > 70); if (cible) ornee = true; return blocs.map(b => {
     if (b[2] === 'rubrique') return `<p class="pr-rub">${esc(b[0])}</p>`;
-    const note = b[1] ? ` <em class="pr-fois">${esc(b[1])}</em>` : '';
-    if (b === cible) { return `<p class="pr-p pr-p1">${lettrine(b[0][0])}${esc(b[0].slice(1))}${note}</p>`; }
-    return `<p class="pr-p">${esc(b[0])}${note}</p>`; }).join(''); };
-  const sep = (t) => `<div class="pr-sep" aria-hidden="true"><i></i>✣<i></i></div>${t ? `<h2 class="pr-h2">${esc(t)}</h2>` : ''}`;
+    const note = b[1] ? ` <em class="pr-fois">${esc(b[1].replace(/^\((.*)\)$/, '$1'))}</em>` : '';
+    if (b === cible) { return `<p class="pr-p pr-p1">${lettrine(b[0][0].normalize('NFD')[0], true)}${uni(b[0].slice(1))}${note}</p>`; }
+    return `<p class="pr-p">${uni(b[0])}${note}</p>`; }).join(''); };
+  const sep = (t) => `<h2 class="pr-h2">${esc(t)}</h2>`;
   const sections = [];
   if (p.ouverture) sections.push(partie(p.ouverture));
   if (p.suite) sections.push(sep(D.PRIERES[p.suite].titre) + partie(D.PRIERES[p.suite].blocs.filter(b => !(p.ouverture && b[0].startsWith('Au nom du Père')))));
   sections.push((p.suite ? sep(p.titre) : '') + partie(p.blocs));
-  return `${p.image ? `<div class="pr-heros"><img src="${p.image}" alt=""></div>` : '<div style="height:96px"></div>'}
-  <div class="pr-tete pad">
-    <p class="pr-sur">${esc(p.sous || 'Prière')}</p>
-    <h1 class="pr-titre">${esc(p.titre)}</h1>
+  const autres = Object.keys(D.PRIERES).filter(k => k !== id && k !== p.suite), i0 = Object.keys(D.PRIERES).indexOf(id), voir = [...autres.slice(i0), ...autres.slice(0, i0)].slice(0, 5);
+  return `<div class="vq${forme ? ' vq-' + forme : ''}" style="--nuit:${nuit}">
+    <div class="vq-im"><img src="${p.image}" alt="" style="object-position:${cadre}"></div>
+    <div class="vq-tx pad">
+      <p class="vq-honneur">${esc(p.sous || 'Prière')}</p>
+      <h1 class="vq-nom${p.titre.length > 24 ? ' long' : p.titre.length > 15 ? ' moyen' : ''}">${esc(p.titre)}</h1>
+    </div>
   </div>
-  <div class="pr-filet" aria-hidden="true"></div>
-  <div class="pad pr-texte" style="font-size:${etat.police + 2}px">${sections.join('')}</div>
-  <div class="pad pr-fin"><span class="pr-amen">Amen</span><button class="pr-retour" data-act="retour">Revenir aux prières</button></div>`;
+  <div class="vq-feuille">
+    <div class="pad pr-texte" style="font-size:${etat.police + 2}px">${sections.join('')}</div>
+    <div class="vi-fin vq-fin" aria-hidden="true"><span class="lc-croix">✣</span></div>
+    <h2 class="pad vq-h">Autres prières</h2><div class="vq-g">${voir.map(k => { const v = D.PRIERES[k], [n, c] = NUIT_PRIERE[k] || ['#1b1b1e', '50% 0']; return `<button class="vq-c" data-go="priere-${k}" style="--nuit:${n}"><img src="${v.image}" alt="" loading="lazy" style="object-position:${c}"><span><b>${esc(v.titre)}</b></span></button>`; }).join('')}</div>
+    <div style="height:34px"></div>
+  </div>`;
 } };
 
 /* « Priez les uns pour les autres » (Jacques 5, 16) : demandes de prière. Tant que intentions.js n'est pas réglé, tout reste sur le

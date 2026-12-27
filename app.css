@@ -6415,3 +6415,12 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 
 /* accueil, jour commencé aux vêpres (Réglages, « Début du jour ») */
 .salut-vepres{margin-left:8px;font-weight:500;letter-spacing:0;text-transform:none}
+
+/* page d'une prière : texte à gauche (plus d'espaces étirés ni de mots coupés), indications en petit rouge */
+.app .pr-texte{margin-top:0;font-family:var(--serif);line-height:1.58;color:var(--texte)}
+.app .pr-texte .pr-p{margin:0 0 1.05em;text-align:left;-webkit-hyphens:none;hyphens:none;text-wrap:pretty}
+.app .pr-texte .pr-fois,.app .pr-texte .pr-rub{font:500 14px/1.4 var(--sans);color:var(--rouge-fonce)}
+.app .pr-texte .pr-fois{margin-left:4px;white-space:nowrap}
+.app .pr-texte .pr-rub{margin:0 0 1em;padding:0;text-align:left}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .app .pr-texte :is(.pr-fois,.pr-rub){color:#ff8d80}
+.app .pr-texte .pr-h2{margin:44px 0 18px;text-align:left;font:700 24px/1.15 var(--sans);letter-spacing:-.03em;color:var(--titre)}

@@ -201,6 +201,7 @@ window.EN = { t: {
   'obligatoire': 'required',
   'Où est l’erreur, et que faudrait-il lire ?': 'Where is the error, and what should it say?',
   'Début de semaine': 'Week starts on',
+  'Autres prières': 'Other prayers',
   'Début du jour': 'Day starts', 'À minuit': 'At midnight', 'Aux vêpres (18 h)': 'At Vespers (6 pm)', 'depuis les vêpres': 'since Vespers',
   'Lundi': 'Monday',
   'Dimanche': 'Sunday',
