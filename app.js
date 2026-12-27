@@ -1621,7 +1621,7 @@ const ecouteDispo = l => (LIVRES_AUDIO.includes(l) || LIVRES_AUDIO_AT.includes(l
 const urlEcoute = (l, c) => `https://archive.org/download/LSG_201807/LSG_B${String(LIVRES_AUDIO_AT.includes(l) ? 1 + LIVRES_AUDIO_AT.indexOf(l) : 40 + LIVRES_AUDIO.indexOf(l)).padStart(2, '0')}C${String(c).padStart(3, '0')}.mp3`;
 const EC_ICO = { joue: '<g fill="currentColor" stroke="none"><rect x="6" y="4.5" width="4.4" height="15" rx="1.6"/><rect x="13.6" y="4.5" width="4.4" height="15" rx="1.6"/></g>', pause: '<path d="M8.2 5.6v12.8L18.6 12z" fill="currentColor" stroke-width="2.4"/>' };
 const boutonEcoute = (l, c) => { const ici = EC.l === l && EC.c === c && EC.joue; return `<button class="ec-btn" data-act="ecouter-${l}-${c}">${sv(ici ? EC_ICO.joue : EC_ICO.pause, 17)}<span>${ici ? 'Mettre en pause' : 'Écouter le chapitre'}</span></button>`; };
-const tempsEc = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
 /* écran verrouillé : la référence, le titre du chapitre et son icône ; pas d'adresse de site (consigne), la source reste citée dans les Remerciements.
    L'icône est recadrée en carré et donnée en JPEG, le format le plus sûr pour l'iPhone */
 function ecranVerrou(l, c) {
@@ -1639,7 +1639,7 @@ function ecouter(l, c) {
     a.addEventListener('playing', () => { EC.joue = true; EC.charge = false; majEcoute(); });
     a.addEventListener('waiting', () => { EC.charge = true; majEcoute(); });
     a.addEventListener('pause', () => { EC.joue = EC.charge = false; majEcoute(); });
-    a.addEventListener('timeupdate', majTempsEc); a.addEventListener('timeupdate', suivreEc); a.addEventListener('seeked', suivreEc); a.addEventListener('loadedmetadata', majTempsEc);
+    a.addEventListener('timeupdate', suivreEc); a.addEventListener('seeked', suivreEc);
     a.addEventListener('error', () => { if (!EC.l) return; ecouteFermer(); dire('Écoute impossible : vérifiez la connexion'); });
     a.addEventListener('ended', () => { const { l, c } = EC, [vl, vc] = lieuBible(), suit = route.nom === 'bible' && vl === l && vc === c && !etat.continue && !$('#fe') && etat.verset == null;
       if (c >= livreDe(l).n) { ecouteFermer(); return dire("Fin du livre"); }
@@ -1650,15 +1650,11 @@ function ecouter(l, c) {
   EC.l = l; EC.c = c; EC.joue = EC.charge = true;
   EC.audio.src = urlEcoute(l, c); EC.audio.defaultPlaybackRate = EC.audio.playbackRate = EC.vit; lancerEc();
   ecranVerrou(l, c);
-  EC.libre = false; chargerReperes(l); majEcoute(); majTempsEc();
+  EC.libre = false; chargerReperes(l); majEcoute();
 }
 const lancerEc = () => EC.audio.play().catch(e => { if (e.name === 'NotAllowedError') { EC.joue = EC.charge = false; majEcoute(); } });
 function ecouteBascule() { if (!EC.audio.paused) return EC.audio.pause(); if (RADIO.joue) radioBasculer(); EC.joue = true; lancerEc(); majEcoute(); }
 function ecouteFermer() { EC.l = ''; EC.c = 0; EC.joue = EC.charge = false; if (EC.audio) { EC.audio.pause(); EC.audio.removeAttribute('src'); EC.audio.load(); } majEcoute(); }
-function majTempsEc() {
-  const p = $('#ecoute'), a = EC.audio; if (!p || !a) return; const d = a.duration || 0, i = $('input', p);
-  if (!i.matches(':active')) i.value = d ? a.currentTime / d * 1000 : 0; i.style.setProperty('--p', i.value / 10 + '%'); $('.ec-ici', p).textContent = tempsEc(a.currentTime || 0); $('.ec-reste', p).textContent = d ? '-' + tempsEc(d - a.currentTime) : '';
-}
 /* le texte suit la voix : le verset lu est mis en valeur, les autres s'atténuent, la page avance avec lui.
    Débuts des versets : bible/reperes/<livre>.js (outils/bible-audio-reperes.py) ; un livre sans repères s'écoute comme avant.
    En pause, ou pendant qu'un verset est choisi, le texte redevient normal. Si la personne fait défiler la page (EC.libre), celle-ci
@@ -1691,8 +1687,7 @@ function majEcoute() {
   $$('#defile .ec-btn').forEach(b => { const [, l, c] = b.dataset.act.match(/^ecouter-(.+)-(\d+)$/); b.outerHTML = boutonEcoute(l, +c); });
   if (!EC.l) { p?.remove(); return; }
   if (!p) { p = document.createElement('div'); p.id = 'ecoute'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Écoute de la Bible');
-    p.innerHTML = `<div class="ec-haut"><button class="ec-t" data-act="ec-ouvrir"><span class="ec-im"></span><span class="ec-tx"><b></b><small></small></span></button><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-play" data-act="ec-bascule"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17" stroke-width="2.4"/>', 16)}</button></div><div class="ec-bas"><span class="ec-temps ec-ici"></span><input type="range" min="0" max="1000" value="0" aria-label="Avancer dans le chapitre"><span class="ec-temps ec-reste"></span></div>`;
-    $('input', p).addEventListener('input', e => { const a = EC.audio; if (a.duration) a.currentTime = e.target.value / 1000 * a.duration; e.target.style.setProperty('--p', e.target.value / 10 + '%'); });
+    p.innerHTML = `<div class="ec-haut"><button class="ec-t" data-act="ec-ouvrir"><span class="ec-im"></span><span class="ec-tx"><b></b><small></small></span></button><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-play" data-act="ec-bascule"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17" stroke-width="2.4"/>', 16)}</button></div>`;
     app.appendChild(p); }
   p.hidden = !!(PAGES[route.nom] || {}).plein; p.classList.toggle('charge', EC.charge);
   const b = $('.ec-play', p); b.innerHTML = sv(EC.joue ? EC_ICO.joue : EC_ICO.pause, 24); b.setAttribute('aria-label', EC.joue ? 'Mettre en pause' : 'Écouter');
