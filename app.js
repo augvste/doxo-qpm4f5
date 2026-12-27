@@ -2190,13 +2190,13 @@ function feuillePartage(o) {
   });
 }
 const BLOCS_ACC = [['verset', 'Verset du jour'], ['cal', 'Prochaine fête'], ['fetes', 'Fêtés ce jour'], ['priere', 'Prière de l’heure'], ['radio', 'Radio'], ['lectures', 'Lectures du jour'], ['videos', 'Nos vidéos'], ['carte', 'Églises et reliques'], ['saints', 'Vies des saints'], ['gaules', 'Saints des Gaules']];
-const ACC_DEFAUT = ['verset', 'cal', 'radio', 'fetes', 'lectures', 'priere', 'gaules', 'videos'];
+const ACC_DEFAUT = ['verset', 'cal', 'fetes', 'radio', 'lectures', 'priere', 'gaules', 'videos'];
 /* blocs toujours présents sur l'accueil : on peut les déplacer, pas les retirer */
 const ACC_FIXES = ['fetes', 'lectures'];
 const ordreAcc = () => {
   const s = lire('accueil', null); 
   /* accueil jamais personnalisé : l'ordre par défaut est à jour, les ajustements ci-dessous n'auront pas à passer plus tard sur ses propres choix */
-  if (!Array.isArray(s)) { ['accGaules', 'accVerset', 'accRadio', 'accFetes', 'accSaints', 'accVersetHaut', 'accRadioHaut'].forEach(k => { if (!lire(k, false)) ecrire(k, true); }); return ACC_DEFAUT.slice(); }
+  if (!Array.isArray(s)) { ['accGaules', 'accVerset', 'accRadio', 'accFetes', 'accSaints', 'accVersetHaut', 'accRadioSaints'].forEach(k => { if (!lire(k, false)) ecrire(k, true); }); return ACC_DEFAUT.slice(); }
   const o = s.filter(k => BLOCS_ACC.some(b => b[0] === k));
   ACC_FIXES.forEach(k => { if (!o.includes(k)) o.push(k); });
   /* nouveau bloc « Saints des Gaules » : ajouté une fois (après les lectures) pour ceux qui avaient déjà personnalisé l'accueil */
@@ -2211,8 +2211,8 @@ const ordreAcc = () => {
   if (!lire('accSaints', false)) { ecrire('accSaints', true); if (o.includes('cal')) { o.splice(o.indexOf('fetes'), 1); o.splice(o.indexOf('cal') + 1, 0, 'fetes'); ecrire('accueil', o); } }
   /* verset du jour, prochaine fête, puis saints du jour (une fois, de même) */
   if (!lire('accVersetHaut', false)) { ecrire('accVersetHaut', true); const c = o.indexOf('cal'), v = o.indexOf('verset'); if (c >= 0 && v > c) { o[c] = 'verset'; o[v] = 'cal'; ecrire('accueil', o); } }
-  /* la radio, devenue compacte, passe juste sous « Prochaine fête » (une fois, de même) */
-  if (!lire('accRadioHaut', false)) { ecrire('accRadioHaut', true); if (o.includes('radio') && o.includes('cal')) { o.splice(o.indexOf('radio'), 1); o.splice(o.indexOf('cal') + 1, 0, 'radio'); ecrire('accueil', o); } }
+  /* la radio, devenue compacte, passe juste sous « Fêtés ce jour » (une fois, de même) */
+  if (!lire('accRadioSaints', false)) { ecrire('accRadioSaints', true); if (o.includes('radio')) { o.splice(o.indexOf('radio'), 1); o.splice(o.indexOf('fetes') + 1, 0, 'radio'); ecrire('accueil', o); } }
   return o; };
 function blocsAccueil(B) { return ordreAcc().map(k => B[k] ? B[k]() : '').join('\n'); }
 function listePerso() {
