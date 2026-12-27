@@ -974,14 +974,17 @@ radioTitre(); setInterval(() => { if (RADIO.joue || $('.radio')) radioTitre(); }
 /* Bible : bibliothèque des livres et chapitres (maquettes « Lire » et « Chapitres » du canevas) */
 const LIVRES = [{"t":"Livres mosaïques","m":"Pentateuque · 5 livres","l":[["Genèse",50,"genese"],["Exode",40,"exode"],["Lévitique",27,"levitique"],["Nombres",36,"nombres"],["Deutéronome",34,"deuteronome"]],"nt":false},{"t":"Livres historiques","m":"De Josué aux Maccabées · 19 livres","l":[["Josué",24,"josue"],["Juges",21,"juges"],["Ruth",4,"ruth"],["1 Rois",31,"1regnes"],["2 Rois",24,"2regnes"],["3 Rois",22,"3regnes"],["4 Rois",25,"4regnes"],["1 Paralipomènes",29,"1paralipomenes"],["2 Paralipomènes",36,"2paralipomenes"],["1 Esdras",9,"1esdras"],["Esdras",10,"esdras"],["Néhémie",13,"nehemie"],["Esther",10,"esther"],["Judith",16,"judith"],["Tobie",14,"tobie"],["1 Maccabées",16,"1maccabees"],["2 Maccabées",15,"2maccabees"],["3 Maccabées",7,"3maccabees"],["4 Maccabées",18,"4maccabees"]],"nt":false},{"t":"Livres poétiques et sapientiaux","m":"Psautier et Sagesse · 9 livres","l":[["Psautier",151,"psautier"],["Proverbes",31,"proverbes"],["Ecclésiaste",12,"ecclesiaste"],["Cantique des cantiques",8,"cantiquedescantiques"],["Job",42,"job"],["Sagesse de Salomon",19,"sagessedesalomon"],["Sagesse de Sirac",51,"sagessedesirac"],["Psaumes de Salomon",18,"psaumesdesalomon"],["Prière de Manassé",1,"prieredemanasse"]],"nt":false},{"t":"Livres prophétiques","m":"Petits et grands prophètes · 21 livres","l":[["Osée",14,"osee"],["Amos",9,"amos"],["Michée",7,"michee"],["Joël",3,"joel"],["Abdias",1,"abdias"],["Jonas",4,"jonas"],["Nahum",3,"nahum"],["Habacuc",3,"habacuc"],["Sophonie",3,"sophonie"],["Aggée",2,"aggee"],["Zacharie",14,"zacharie"],["Malachie",4,"malachie"],["Isaïe",66,"isaie"],["Jérémie",52,"jeremie"],["Baruch",5,"baruch"],["Lamentations",5,"lamentations"],["Lettre de Jérémie",1,"lettredejeremie"],["Ézéchiel",48,"ezechiel"],["Suzanne",1,"suzanne"],["Daniel",12,"daniel"],["Bel et le dragon",1,"bel"]],"nt":false},{"t":"Évangiles et Actes","m":"Nouveau Testament · 5 livres","l":[["Matthieu",28,"matthieu"],["Marc",16,"marc"],["Luc",24,"luc"],["Jean",21,"jean"],["Actes des Apôtres",28,"actesdesapotres"]],"nt":true},{"t":"Épîtres et Apocalypse","m":"Saint Paul, épîtres catholiques, Apocalypse · 22 livres","l":[["Romains",16,"romains"],["1 Corinthiens",16,"1corinthiens"],["2 Corinthiens",13,"2corinthiens"],["Galates",6,"galates"],["Éphésiens",6,"ephesiens"],["Philippiens",4,"philippiens"],["Colossiens",4,"colossiens"],["1 Thessaloniciens",5,"1thessaloniciens"],["2 Thessaloniciens",3,"2thessaloniciens"],["1 Timothée",6,"1timothee"],["2 Timothée",4,"2timothee"],["Tite",3,"tite"],["Philémon",1,"philemon"],["Hébreux",13,"hebreux"],["Jacques",5,"jacques"],["1 Pierre",5,"1pierre"],["2 Pierre",3,"2pierre"],["1 Jean",5,"1jean"],["2 Jean",1,"2jean"],["3 Jean",1,"3jean"],["Jude",1,"jude"],["Apocalypse",22,"apocalypse"]],"nt":true}];
 const COUV = { genese: 'v/livres/genese.webp', psautier: 'v/livres/psautier.webp', matthieu: 'v/bible/matthieu-hilandar.webp', marc: 'v/bible/marc-tzanes.webp', luc: 'v/bible/luc-hilandar.webp', jean: 'v/bible/jean-silence.webp' };
-const livreDe = id => { for (const g of LIVRES) for (const l of g.l) if (l[2] === id) return { nom: l[0], n: l[1], id, groupe: g }; return null; };
+/* Ancien Testament dans la Segond 1910, au choix à côté de la Septante : chaque livre y a son propre identifiant (« ls_genese »), car les chapitres et les
+   versets n'ont pas toujours les mêmes numéros (Psaumes, Jérémie…). Notes, surlignages et progression restent donc attachés à la traduction lue. */
+function baseDe(id) { return String(id).startsWith('ls_') ? id.slice(3) : id; }
+const livreDe = id => { const b = baseDe(id), S = b !== id && BI.segondAT.livres[b]; for (const g of LIVRES) for (const l of g.l) if (l[2] === b) return { nom: S ? l[0] + ' (Segond)' : l[0], n: S ? S.n : l[1], id, groupe: g }; return null; };
 /* couverture : image si on l'a, sinon couverture typographique (couleur selon le groupe) */
 const couverture = (l, k) => COUV[l[2]] ? `<span class="couv"><img src="${COUV[l[2]]}" alt=""></span>`
   : `<span class="couv couv-t couv-${k % 6}"><span>${esc(l[0])}</span></span>`;
 let filtreLivres = 'tout';
 PAGES.livres = { onglet: 'bible', haut: 'retour', image: true, rechercheHaut: true, rendre() {
   /* Tous les livres : même style que la fenêtre « Les livres » (cartes blanches, listes, pas de doré) ; un livre ouvre ses chapitres */
-  const R = reprise(), couv = COUV[R.l] || COUV.jean; if (!R.texte) chargerTexte(R.l);
+  const R = reprise(), couv = COUV[baseDe(R.l)] || COUV.jean, lu = baseDe(R.l); if (!R.texte) chargerTexte(R.l);
   const abrev = n => { const m = n.match(/^(\d)\s+(.*)$/), b = (m ? m[2] : n).normalize('NFD').replace(/[̀-ͯ]/g, ''); return (m ? m[1] : '') + b[0].toUpperCase() + b[1]; };
   const simple = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const fl = sv('<path d="M9 6l6 6-6 6"/>', 16);
@@ -1004,7 +1007,7 @@ PAGES.livres = { onglet: 'bible', haut: 'retour', image: true, rechercheHaut: tr
       <div class="lv-grille lv-intro"><button class="fl-nom lv-l" data-go="introduction-ecritures"><i class="lv-livre" aria-hidden="true"></i><span class="fl-n">Introduction aux Écritures<small>Avant de lire</small></span></button></div>
       ${filtreLivres === 'at' ? '' : `<section class="lv-ev"><h2>Les Évangiles</h2><div class="lv-ev-p" data-glisse>${['matthieu', 'marc', 'luc', 'jean'].map(l => `<button data-ton="${tonDe(l)}" data-go="evangile-${l}"><img src="${COUV[l]}" alt=""><span><small>saint</small>${nomLivre(l)}</span></button>`).join('')}</div></section>`}
       <div class="lv-liste">${groupes.map(g => `<section class="lv-g"><div class="lv-gt"><span class="lv-figs">${[...new Set(g.l.map(l => ICONE_LIVRE[l[2]]).filter(Boolean))].slice(0, 3).map(f => `<img src="v/livres/${f}.webp" alt="" decoding="async">`).join('')}</span><h2>${esc(g.t)}</h2><small>${g.l.length} livre${g.l.length > 1 ? 's' : ''}</small></div>
-        <div class="lv-grille">${g.l.map(l => `<button class="fl-nom lv-l${l[2] === R.l ? ' actuel' : ''}" data-ton="${tonDe(l[2])}" data-go="${pageLivre(l[2])}" data-n="${esc(simple(l[0]))}"><span class="fl-n">${esc(l[0])}<small>${l[2] === R.l ? 'En cours' : `${l[1]} ${l[0] === 'Psautier' ? 'psaumes' : l[1] > 1 ? 'chapitres' : 'chapitre'}`}</small></span></button>`).join('')}</div></section>`).join('')}
+        <div class="lv-grille">${g.l.map(l => `<button class="fl-nom lv-l${l[2] === lu ? ' actuel' : ''}" data-ton="${tonDe(l[2])}" data-go="${pageLivre(l[2])}" data-n="${esc(simple(l[0]))}"><span class="fl-n">${esc(l[0])}<small>${l[2] === lu ? 'En cours' : `${livreDe(prefTrad(l[2])).n} ${l[0] === 'Psautier' ? 'psaumes' : l[1] > 1 ? 'chapitres' : 'chapitre'}`}</small></span></button>`).join('')}</div></section>`).join('')}
         <p class="fl-aucun lv-aucun" hidden>Aucun livre ne correspond.</p></div>
     </div>
   </div>`;
@@ -1024,12 +1027,12 @@ document.addEventListener('input', e => {
 document.addEventListener('focusout', e => { if (e.target.id === 'lv-q2') setTimeout(() => { $('#defile .lv')?.classList.remove('lv-haut'); livresDefilement(); }, 150); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && /^lv-q2?$/.test(e.target.id)) e.target.blur(); });
 PAGES.chapitres = { onglet: 'bible', haut: 'retour', image: true, rendre(id) {
-  const L = livreDe(id) || livreDe('jean'), R = reprise(), jean = L.id === R.l, titres = !!(editionDe(L.id) || {}).parties, k = LIVRES.indexOf(L.groupe);
-  const psaumes = L.nom === 'Psautier', unite = psaumes ? 'psaumes' : L.n > 1 ? 'chapitres' : 'chapitre';
+  const L = livreDe(prefTrad(id)) || livreDe('jean'), R = reprise(), jean = L.id === R.l, titres = !!(editionDe(L.id) || {}).parties, k = LIVRES.indexOf(L.groupe);
+  const psaumes = baseDe(L.id) === 'psautier', unite = psaumes ? 'psaumes' : L.n > 1 ? 'chapitres' : 'chapitre';
   const v = R.v, lus = chapLus(L.id).length, pct = jean ? R.pct : 0;
   chargerTexte(L.id, jean && !R.texte ? () => { if (route.nom === 'chapitres') rendre(); } : null);
   /* image du livre : sa couverture si on l'a, sinon l'icône byzantine de son auteur (comme dans la liste des livres) */
-  const IMG = COUV[L.id] || (ICONE_LIVRE[L.id] ? `v/livres/${ICONE_LIVRE[L.id]}.webp` : null);
+  const IMG = COUV[baseDe(L.id)] || (ICONE_LIVRE[L.id] ? `v/livres/${ICONE_LIVRE[L.id]}.webp` : null);
   const fl = sv('<path d="M9 6l6 6-6 6"/>', 16);
   const jouer = sv('<path d="M7 4.8v14.4a.9.9 0 001.4.8l11.3-7.2a.9.9 0 000-1.6L8.4 4a.9.9 0 00-1.4.8z" fill="currentColor" stroke="none"/>', 15);
   /* anneau de progression : part du livre déjà lue */
@@ -1513,17 +1516,30 @@ PAGES.videos = { onglet: 'aujourdhui', haut: 'fermer', cinema: true, rendre() {
 const BI = window.BIBLE; BI.textes.jean = { 1: D.JEAN1 };
 /* tous les livres sont lisibles : ceux que bible.js ne décrit pas viennent de bible/fr/<livre>.js (français seul) */
 LIVRES.forEach(g => g.l.forEach(([, n, id]) => { if (!BI.livres[id]) BI.livres[id] = { chapitres: n, fichier: `bible/fr/${id}.js?v=${BI.versionFr}`, textes: [].concat(BI.sourceFr[id] || (g.nt ? 'segond1910' : 'giguet')) }; }));
+const SEG = BI.segondAT.livres;
+for (const l in SEG) BI.livres['ls_' + l] = { chapitres: SEG[l].n, fichier: `bible/fr-segond/${l}.js?v=${BI.segondAT.version}`, textes: ['segond1910'] };
+/* même passage dans l'autre traduction : [chapitres de la Segond (texte hébreu) → chapitres de la Septante]. Psaumes et Jérémie changent de numéros ; 3 Rois 20 et 21 sont inversés */
+const versSeptante = (b, c) => b === 'psautier' ? (c < 10 || c > 147 ? c : c < 114 ? c - 1 : c === 114 || c === 115 ? 113 : c === 116 ? 114 : c === 147 ? 146 : c - 1)
+  : b === 'jeremie' ? (c < 26 || c > 51 ? c : c < 45 ? c + 7 : { 45: 51, 46: 26, 47: 29, 48: 31, 49: 30, 50: 27, 51: 28 }[c]) : b === '3regnes' && (c === 20 || c === 21) ? 41 - c : c;
+const versSegond = (b, c) => { if (b === 'psautier') return c === 151 ? 0 : c === 115 ? 116 : c === 147 ? 147 : Array.from({ length: 150 }, (_, i) => i + 1).find(x => versSeptante(b, x) === c); if (b === 'jeremie') return c === 32 ? 25 : Array.from({ length: 52 }, (_, i) => i + 1).find(x => versSeptante(b, x) === c); return versSeptante(b, c); };
+etat.tradAT = lire('tradAT', 'giguet');
+/* le livre dans la traduction choisie pour l'Ancien Testament */
+const prefTrad = l => { const b = baseDe(l); return SEG[b] && etat.tradAT === 'segond' && etat.langue1 !== 'en' ? 'ls_' + b : b; };
 /* Jean 1 (cinq langues, commentaires) est toujours là ; les chapitres 2 à 21 se chargent à la demande */
-const fichierEn = l => l === 'matthieu' ? null : `bible/en/${l}.js?v=${BI.versionEn}`; /* Matthieu a déjà l'anglais dans son fichier */
+const fichierEn = l => l === 'matthieu' || baseDe(l) !== l ? null : `bible/en/${l}.js?v=${BI.versionEn}`; /* Matthieu a déjà l'anglais dans son fichier */
 const enPret = {}; /* livres dont le texte anglais est chargé (ou introuvable) */
 const livreCharge = l => !!BI.textes[l] && (l !== 'jean' || !!BI.textes.jean[2]) && (etat.langue1 !== 'en' || !fichierEn(l) || !!enPret[l]);
 const nomLivre = l => (livreDe(l) || livreDe('jean')).nom;
-const nomLu = l => enLangue(nomLivre(l)); /* nom affiché ; nomLivre reste en français : il sert de clé aux notes et aux surlignages */
+const nomLu = l => baseDe(l) === l ? enLangue(nomLivre(l)) : enLangue(nomLivre(baseDe(l))) + ' (Segond)'; /* nom affiché ; nomLivre reste en français : il sert de clé aux notes et aux surlignages */
 const lisible = (l, c) => !!BI.livres[l] && c >= 1 && c <= BI.livres[l].chapitres;
-const editionDe = (l, c) => { const E = BI.edition[l]; return c == null ? E : E && E.chapitres[c]; };
+const editionDe = (l, c) => { const b = baseDe(l), E = BI.edition[b]; if (c == null || !E || b === l) return c == null ? E : E && E.chapitres[c];
+  /* Segond : nos intertitres suivent la Septante ; ils ne servent que là où les versets tombent pareil. Psaumes : un seul titre, en tête */
+  const X = E.chapitres[versSeptante(b, c)]; if (!X || !X.sections) return X;
+  return { ...X, sections: b === 'psautier' ? ([10, 114, 115, 116, 147].includes(c) ? [] : [[1, X.sections[0][1]]]) : SEG[b].memes.includes(c) ? X.sections : [] }; };
 const pageLivre = l => (editionDe(l) || {}).icone ? 'evangile-' + l : 'chapitres-' + l;
 /* textes traditionnels (bible/introductions.js) : {n} appelle une note, **gras** et *italique* */
-const ANC = BI.anciens, ancienDe = l => ANC.livres[l] || {};
+const ANC = BI.anciens; for (const l in SEG) if (ANC.synopses[l]) ANC.synopses['ls_' + l] = ANC.synopses[l];
+const ancienDe = l => ANC.livres[l] || {};
 const riche = t => ty(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\{(\d+)\}/g, '<sup class="be-ap">$1</sup>');
 /* phrase sous le titre d'un chapitre : les premières entrées du sommaire traditionnel */
 function resumeDe(l, c) {
@@ -1534,12 +1550,14 @@ function resumeDe(l, c) {
   return r;
 }
 etat.lieu = lire('lieu', ['jean', 1]); if (!Array.isArray(etat.lieu) || !lisible(...etat.lieu)) etat.lieu = ['jean', 1];
+const lieuLu = (l, c) => etat.langue1 === 'en' && baseDe(l) !== l ? [baseDe(l), versSeptante(baseDe(l), c)] : [l, c]; /* la Segond est en français : en anglais, on revient au même passage de la Septante */
+etat.lieu = lieuLu(...etat.lieu);
 /* « 1 Règnes » s'appelle désormais « 1 Rois » : notes, surlignages, signets et favoris déjà enregistrés suivent */
 for (const k of ['surl', 'notes', 'signets', 'favoris']) { const t = JSON.stringify(etat[k]); if (/[1-4] Règnes/.test(t)) ecrire(k, etat[k] = JSON.parse(t.replace(/([1-4]) Règnes/g, '$1 Rois'))); }
 /* signets : anciens numéros (Jean 1) remplacés par la référence complète */
 etat.signets = etat.signets.map(x => typeof x === 'number' ? 'Jean 1, ' + (x + 1) : x);
 /* le chapitre affiché : celui de l'adresse (#bible-matthieu-5), sinon le dernier lu */
-function lieuBible() { const m = route.nom === 'bible' && route.p && route.p.match(/^(.+)-(\d+)$/); return m && lisible(m[1], +m[2]) ? [m[1], +m[2]] : etat.lieu; }
+function lieuBible() { const m = route.nom === 'bible' && route.p && route.p.match(/^(.+)-(\d+)$/); return lieuLu(...(m && lisible(m[1], +m[2]) ? [m[1], +m[2]] : etat.lieu)); }
 const prefRef = (l, c) => `${nomLivre(l)} ${c}, `;
 const prefIci = () => prefRef(...lieuBible());
 const texteChap = (l, c) => (BI.textes[l] || {})[c];
@@ -1582,11 +1600,13 @@ function allerVerset(l, c, k) {
 function surJean1() { if (lieuBible()[0] === 'jean') return; etat.lieu = ['jean', 1]; ecrire('lieu', etat.lieu); ecrire('lecture', 0); history.replaceState(history.state, '', '#bible'); route = lireHash(); }
 /* Écouter le Nouveau Testament : enregistrement de Trésor Sonore (Segond 1910, le texte même de l'app), lu à la demande depuis archive.org ; rien n'est copié dans l'app.
    Conditions de www.tresorsonore.com (mentions légales, lues le 27 décembre 2026) : diffusion permise si la source est affichée et cliquable (lien dans les Remerciements), aucun commerce.
-   L'Ancien Testament n'y est pas : l'app affiche la Septante, l'enregistrement lit la Segond. Un livre = son numéro dans l'enregistrement (40 à 66) */
+   Un livre = son numéro dans l'enregistrement (Nouveau Testament : 40 à 66) */
 const LIVRES_AUDIO = 'matthieu marc luc jean actesdesapotres romains 1corinthiens 2corinthiens galates ephesiens philippiens colossiens 1thessaloniciens 2thessaloniciens 1timothee 2timothee tite philemon hebreux jacques 1pierre 2pierre 1jean 2jean 3jean jude apocalypse'.split(' ');
+/* Ancien Testament : seulement quand on lit la Segond 1910, le texte de l'enregistrement (livres 1 à 39, dans l'ordre de bible/segond-ancien.js) */
+const LIVRES_AUDIO_AT = Object.keys(SEG).map(l => 'ls_' + l);
 const EC = { audio: null, l: '', c: 0, joue: false, charge: false, vit: lire('ecVitesse', 1) };
-const ecouteDispo = l => LIVRES_AUDIO.includes(l) && etat.langue1 !== 'en' && !etat.latinSeul;
-const urlEcoute = (l, c) => `https://archive.org/download/LSG_201807/LSG_B${40 + LIVRES_AUDIO.indexOf(l)}C${String(c).padStart(3, '0')}.mp3`;
+const ecouteDispo = l => (LIVRES_AUDIO.includes(l) || LIVRES_AUDIO_AT.includes(l)) && etat.langue1 !== 'en' && !etat.latinSeul;
+const urlEcoute = (l, c) => `https://archive.org/download/LSG_201807/LSG_B${String(LIVRES_AUDIO_AT.includes(l) ? 1 + LIVRES_AUDIO_AT.indexOf(l) : 40 + LIVRES_AUDIO.indexOf(l)).padStart(2, '0')}C${String(c).padStart(3, '0')}.mp3`;
 const EC_ICO = { joue: '<path d="M8.5 5.5v13M15.5 5.5v13"/>', pause: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>' };
 const boutonEcoute = (l, c) => { const ici = EC.l === l && EC.c === c && EC.joue; return `<button class="ec-btn" data-act="ecouter-${l}-${c}">${sv(ici ? EC_ICO.joue : EC_ICO.pause, 17)}<span>${ici ? 'Mettre en pause' : 'Écouter le chapitre'}</span></button>`; };
 const tempsEc = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -1606,7 +1626,7 @@ function ecouter(l, c) {
   if (RADIO.joue) radioBasculer();
   EC.l = l; EC.c = c; EC.joue = EC.charge = true;
   EC.audio.src = urlEcoute(l, c); EC.audio.defaultPlaybackRate = EC.audio.playbackRate = EC.vit; lancerEc();
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: enLangue(nomLivre(l)) + ' ' + c, artist: 'www.tresorsonore.com', album: 'Louis Segond 1910' }); } catch (e) {}
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: enLangue(nomLivre(baseDe(l))) + ' ' + c, artist: 'www.tresorsonore.com', album: 'Louis Segond 1910' }); } catch (e) {}
   majEcoute(); majTempsEc();
 }
 const lancerEc = () => EC.audio.play().catch(e => { if (e.name === 'NotAllowedError') { EC.joue = EC.charge = false; majEcoute(); } });
@@ -1627,7 +1647,7 @@ function majEcoute() {
     app.appendChild(p); }
   p.hidden = !!(PAGES[route.nom] || {}).plein; p.classList.toggle('charge', EC.charge);
   const b = $('.ec-play', p); b.innerHTML = sv(EC.joue ? EC_ICO.joue : EC_ICO.pause, 22); b.setAttribute('aria-label', EC.joue ? 'Mettre en pause' : 'Écouter');
-  $('.ec-t', p).textContent = nomLivre(EC.l) + ' ' + EC.c; $('.ec-v', p).textContent = String(EC.vit).replace('.', anglais() ? '.' : ',') + '×';
+  $('.ec-t', p).textContent = nomLivre(baseDe(EC.l)) + ' ' + EC.c; $('.ec-v', p).textContent = String(EC.vit).replace('.', anglais() ? '.' : ',') + '×';
 }
 function chapVoisin(sens) {
   const [l, c] = lieuBible(), n = c + sens;
@@ -1638,7 +1658,7 @@ function chapVoisin(sens) {
 /* texte éditorial : espaces insécables devant la ponctuation haute et dans les guillemets */
 const ty = t => anglais() ? esc(t).replace(/«\s*/g, '“').replace(/\s*»/g, '”') : esc(t).replace(/« /g, '«\u00a0').replace(/ ([»:;?!])/g, '\u00a0$1');
 /* l'icône d'un chapitre, et la couleur de chaque livre (tirée de son icône ; les teintes sont dans app.css) */
-const sceneDe = (l, c) => { const n = (BI.illustrations[l] || {})[c]; return n ? { src: `v/bible/scenes/${n}.webp`, ...BI.scenes[n] } : null; };
+const sceneDe = (l, c) => { const b = baseDe(l), n = (BI.illustrations[b] || {})[b === l ? c : versSeptante(b, c)]; return n ? { src: `v/bible/scenes/${n}.webp`, ...BI.scenes[n] } : null; };
 /* une couleur par Évangile, et une par catégorie de livres (dans l'ordre de LIVRES) pour tous les autres */
 const TONS_LIVRE = { matthieu: 'ocre', marc: 'vermillon', luc: 'vert', jean: 'prune' }, TONS_GROUPE = ['bleu', 'olive', 'violet', 'grenat', 'ardoise', 'cyan'];
 const tonDe = l => { const L = livreDe(l); return TONS_LIVRE[l] || (L ? TONS_GROUPE[LIVRES.indexOf(L.groupe)] : 'rouge'); };
@@ -1664,22 +1684,25 @@ function sourcesDe(l) { const L = BI.livres[l] || {}, E = editionDe(l) || {};
    Pour en ajouter une : son texte dans bible/, sa source dans BIBLE.sources, son nom court ici */
 const NOMS_TRAD = { segond1910: ['Louis Segond', '1910'], giguet: ['Pierre Giguet', 'Septante, 1872'], viteau: ['Joseph Viteau', '1911'], libre: ['Bible libre pour le monde', 'Traduction provisoire'], manasse: ['Doxologie', 'Traduit du grec, à relire'],
   brenton: ['Brenton', 'Septante, 1851'], webc: ['World English Bible', 'Édition classique'], gray: ['G. Buchanan Gray', '1913'] };
-const traductionsDe = (l, c) => { const F = (BI.livres[l] || {}).textes || [], fr = l === 'psautier' && c === 151 ? 'libre' : F[0], en = l === 'psaumesdesalomon' ? 'gray' : livreDe(l).groupe.nt ? 'webc' : 'brenton';
-  return [['fr', fr], ['en', en]].filter(([, k]) => NOMS_TRAD[k]).map(([g, k]) => ({ g, nom: NOMS_TRAD[k][0], sous: NOMS_TRAD[k][1] })); };
-const boutonTrad = (l, c) => { const T = traductionsDe(l, c), t = T.find(x => x.g === etat.langue1) || T[0]; return t ? `<button class="trad-b" data-act="traductions" aria-label="Changer de traduction">${esc(t.nom)}${sv('<path d="M8 10l4 4 4-4"/>', 14)}</button>` : ''; };
+const traductionsDe = (l, c) => { const b = baseDe(l), c7 = b === l ? c : versSeptante(b, c), F = (BI.livres[b] || {}).textes || [], fr = b === 'psautier' && c7 === 151 ? 'libre' : F[0], en = b === 'psaumesdesalomon' ? 'gray' : livreDe(b).groupe.nt ? 'webc' : 'brenton';
+  return [['fr', fr, b, c7], ...(SEG[b] && fr !== 'libre' ? [['fr', 'segond1910', 'ls_' + b, b === l ? versSegond(b, c) : c]] : []), ['en', en, b, c7]].filter(([, k]) => NOMS_TRAD[k]).map(([g, k, l, c]) => ({ g, k, l, c, nom: NOMS_TRAD[k][0], sous: NOMS_TRAD[k][1] })); };
+const tradLue = (l, c) => { const T = traductionsDe(l, c), G = T.filter(x => x.g === etat.langue1); return G.find(x => x.l === l) || G[0] || T[0]; };
+const boutonTrad = (l, c) => { const t = tradLue(l, c); return t ? `<button class="trad-b" data-act="traductions" aria-label="Changer de traduction">${esc(t.nom)}${sv('<path d="M8 10l4 4 4-4"/>', 14)}</button>` : ''; };
 /* page de lecture : seulement les traductions du livre dans la langue choisie ; la langue se change dans les réglages de la Bible */
 function feuilleTraductions() {
-  const [l, c] = lieuBible(), T = traductionsDe(l, c), g = T.some(t => t.g === etat.langue1) ? etat.langue1 : (T[0] || {}).g;
-  feuille(`${teteFeuille(esc(nomLivre(l)), 'Traduction', '')}<div class="trad-l" role="radiogroup" aria-label="Traduction">${T.filter(t => t.g === g).map(t => `<button role="radio" aria-checked="true" data-act="traduction-${t.g}"><span><b>${esc(t.nom)}</b><small>${t.sous}</small></span>${sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20)}</button>`).join('')}</div>`);
+  const [l, c] = lieuBible(), T = traductionsDe(l, c), ici = tradLue(l, c) || {}, g = ici.g;
+  feuille(`${teteFeuille(esc(nomLivre(baseDe(l))), 'Traduction', '')}<div class="trad-l" role="radiogroup" aria-label="Traduction">${T.filter(t => t.g === g).map(t => `<button role="radio" aria-checked="${t === T.find(x => x.k === ici.k)}" data-act="${t.g === 'fr' && SEG[baseDe(l)] ? `tradat-${t.l}-${t.c}` : 'traduction-' + t.g}"><span><b>${esc(t.nom)}</b><small>${t.sous}</small></span>${t.k === ici.k ? sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20) : ''}</button>`).join('')}</div>`);
 }
-const nomTrad = () => (traductionsDe(...lieuBible()).find(t => t.g === etat.langue1) || {}).nom || '';
+const nomTrad = () => (tradLue(...lieuBible()) || {}).nom || '';
+/* Ancien Testament : Giguet ou Segond ; on reste sur le même passage, et le choix vaut pour tous les livres */
+function choisirTradAT(l, c) { etat.tradAT = baseDe(l) === l ? 'giguet' : 'segond'; ecrire('tradAT', etat.tradAT); etat.verset = null; etat.plus = []; etat.suite = 0; history.replaceState(history.state, '', `#bible-${l}-${c}`); route = lireHash(); rendre(true); defile.scrollTop = 0; }
 function choisirTraduction(g) {
   if (!LANGUES1[g]) return; etat.langue1 = g; ecrire('langue1', g); poserLangueBible();
   const l = lieuBible()[0]; if (!livreCharge(l)) chargerTexte(l, () => { if (route.nom === 'bible') rendre(); });
   rendre();
 }
 function feuilleSources(l) {
-  const S = sourcesDe(l), E = editionDe(l) || {};
+  const S = sourcesDe(l), E = editionDe(l) || {}; l = baseDe(l);
   pageBible(`${teteFeuille(esc(nomLivre(l)), 'Sources', '')}<div class="be-sources be-nt">${NATURES.map(([n, t]) => { const g = S.filter(s => s.nature === n); if (!g.length) return '';
     return `<h3>${t}</h3>${g.map(s => `<p><b>${esc(s.auteur ? s.auteur + ', ' : '')}${esc(s.titre)}</b>${[s.edition, s.traduction, s.statut && (s.langue === 'en' ? 'Text ' : 'Texte ') + s.statut, s.droits].filter(Boolean).map(x => `<span>${ty(x[0].toUpperCase() + x.slice(1))}</span>`).join('')}</p>`).join('')}`; }).join('')}
     ${E.icone ? `<h3>Icône</h3><p><b>${ty(E.icone.credit)}</b><span>${esc(E.icone.droits)}</span></p>` : ''}${BI.illustrations[l] ? `<h3>Icônes des chapitres</h3>${Object.entries(BI.illustrations[l]).map(([c, n]) => `<p><b>${c}. ${ty(BI.scenes[n].credit)}</b><span>${esc(BI.scenes[n].droits)}, image recadrée</span></p>`).join('')}` : ''}</div>`);
@@ -1693,7 +1716,7 @@ const pli = html => `<div class="be-pli">${html}</div><button class="be-lien be-
 const enCarte = lien => lien.replace(/<button class="be-lien"([^>]*)>/, `<button class="be-lien be-carte"$1><span>`).replace(FLECHE, `</span>${sv('<path d="M9 6l6 6-6 6"/>', 18)}`);
 PAGES.evangile = { onglet: 'bible', haut: 'retour', image: true, rendre(l) {
   const E = editionDe(l), A = ancienDe(l), AT = E && E.ancien, EP = E && E.apotre; if (!E || !E.icone) return PAGES.chapitres.rendre(l); /* AT : livre de l'Ancien Testament, introduit par les synopses ; EP : Actes, épîtres et Apocalypse, introduits par l'argument traditionnel */
-  chargerTexte(l);
+  l = prefTrad(l); chargerTexte(l);
   const L = livreDe(l), R = reprise(), cours = R.l === l && R.c <= (BI.livres[l] || {}).chapitres, intro = ANC.textes[AT ? (ANC.synopses[l] || [])[0] : EP ? l : l + '-introduction'];
   const auteur = t => t.auteur ? `<p class="be-auteur">${ty(t.auteur)}</p>` : '';
   const debut = intro ? intro.blocs.find(b => b[0] === 'p')[1] : '', court = debut.length > 300 ? debut.slice(0, debut.lastIndexOf('. ', 300) + 1) || debut.slice(0, debut.indexOf('. ') + 1) : debut;
@@ -1702,7 +1725,7 @@ PAGES.evangile = { onglet: 'bible', haut: 'retour', image: true, rendre(l) {
     <p class="vi-honneur">${esc(E.titre)}</p>
     <h1 class="vi-nom">${esc(E.nom)}</h1>
     <p class="be-chapeau">${ty(E.chapeau)}${E.chapeauRef ? `<small>${esc(E.chapeauRef)}</small>` : ''}</p>
-    <div class="vi-actions">${lisible(l, 1) ? `<button class="vi-b be-lire" data-act="ouvrir-chap" data-livre="${l}" data-chap="${cours ? R.c : 1}">${cours ? `Lire le chapitre ${R.c}` : 'Commencer la lecture'}</button>` : ''}<button class="vi-b" data-go="chapitres-${l}">${L.n} ${l === 'psautier' ? 'psaumes' : L.n > 1 ? 'chapitres' : 'chapitre'}</button></div>
+    <div class="vi-actions">${lisible(l, 1) ? `<button class="vi-b be-lire" data-act="ouvrir-chap" data-livre="${l}" data-chap="${cours ? R.c : 1}">${cours ? `Lire le chapitre ${R.c}` : 'Commencer la lecture'}</button>` : ''}<button class="vi-b" data-go="chapitres-${l}">${L.n} ${baseDe(l) === 'psautier' ? 'psaumes' : L.n > 1 ? 'chapitres' : 'chapitre'}</button></div>
   </div>
   <div class="pad be-pres be-nt">
     ${intro ? `<section class="be-pere"><h2>Introduction</h2>${auteur(intro)}<blockquote>${court[0] === 'L' ? '<img class="be-fleurie" src="v/lettrine-fleurie-L.webp" alt="L">' : `<span class="be-init">${esc(court[0])}</span>`}${riche(court.slice(1).replace(/\{\d+\}/g, ''))}</blockquote>${lienTexte(AT || EP ? l : l + '-introduction', 'Lire l’introduction')}</section>` : ''}
@@ -1742,7 +1765,7 @@ PAGES.sommaire = { onglet: 'bible', haut: 'retour', rendre(l) {
 /* premier chapitre d'un livre : toujours une image en haut. La scène du chapitre s'il y en a une, sinon l'icône du livre (son auteur ou un passage).
    CADRE1 : cadrage en largeur, pour les icônes dont le visage serait coupé */
 const CADRE1 = {"philemon": "50% 6%", "nombres": "50% 45%", "josue": "50% 25%", "esdras": "50% 69%", "esther": "50% 45%", "judith": "50% 25%", "prieredemanasse": "50% 45%", "sagessedesirac": "50% 30%", "galates": "50% 23%", "exode": "50% 18%", "abdias": "50% 8%", "jean": "96% 40%", "1pierre": "50% 28%", "1thessaloniciens": "50% 25%", "2pierre": "50% 21%", "apocalypse": "50% 19%", "1esdras": "50% 18%", "nehemie": "50% 40%", "4regnes": "50% 25%", "sagessedesalomon": "50% 25%", "job": "50% 22%", "colossiens": "50% 24%", "romains": "50% 16%", "michee": "50% 18%", "luc": "50% 10%", "matthieu": "50% 10%", "1regnes": "50% 9%"};
-const imageUn = l => { const i = (editionDe(l) || {}).icone; return i ? { src: i.src, cadre: CADRE1[l] || i.cadre || '50% 0%' } : null; };
+const imageUn = l => { const i = (editionDe(l) || {}).icone; return i ? { src: i.src, cadre: CADRE1[baseDe(l)] || i.cadre || '50% 0%' } : null; };
 /* essai du 24 décembre 2026 : dans les quatre Évangiles, les titres du sommaire traditionnel (bible/introductions.js) remplacent nos intertitres.
    Réglages de la Bible → « Titres traditionnels » pour revenir aux nôtres. Le sommaire donne parfois plusieurs versets (« 12, 17 ») : on garde le premier ;
    plusieurs titres au même verset sont réunis. Renvoie [[verset, titre]…], ou null si le livre n'a pas de sommaire */
@@ -1756,7 +1779,7 @@ function sectionsTrad(l, c) {
 function blocChapitre(l, c, o) {
   const B = texteChap(l, c), X = editionDe(l, c) || {}, trad = sectionsTrad(l, c), S = new Map((trad || X.sections || []).filter(([v, t]) => v > 1 || t !== X.t).map(([v, t]) => [v - 1, t])), pre = prefRef(l, c), jean1 = l === 'jean' && c === 1;
   const kAvant = S.has(-1) ? -1 : 0, tAvant = B.avant ? S.get(kAvant) : ''; if (tAvant) S.delete(kAvant); /* suscription ou prologue : l'intertitre passe au-dessus */
-  const L2 = B[etat.langue2] || B.la || null, n = B.fr.length, seul = etat.latinSeul && L2, u = l === 'psautier' ? 'Psaume' : 'Chapitre'; /* L2 absent : livre en français seul */
+  const L2 = B[etat.langue2] || B.la || null, n = B.fr.length, seul = etat.latinSeul && L2, u = baseDe(l) === 'psautier' ? 'Psaume' : 'Chapitre'; /* L2 absent : livre en français seul */
   const vs = B.fr.map((t, k) => {
     if (!t) return ''; /* numéro absent de la source */
     const cle = pre + (k + 1), coul = etat.surl[cle], texte = (seul ? L2[k] : etat.langue1 === 'en' && B.en ? B.en[k] : t) || t, orne = !k && (X.t || !jean1);
@@ -1766,7 +1789,7 @@ function blocChapitre(l, c, o) {
     return (!k || h ? h + '<p class="bp">' : '') + v + (k + 1 === n || S.has(k + 1) ? '</p>' : ' ');
   }).join('');
   const Z = sceneDe(l, c) || (c === 1 && imageUn(l)), ecoute = !o.suite && ecouteDispo(l) ? boutonEcoute(l, c) : '';
-  return `${Z ? `<div class="be-scene"><img src="${Z.src}" alt="${esc(X.t || nomLivre(l))}"${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}></div>` : ''}${X.t ? `<header class="pad be-tete be-nt${(editionDe(l) || {}).apotre ? ' be-trad' : ''}"><p><span>Chapitre ${c}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${ty(X.t)}</h1>${ecoute}</header>` : jean1 ? '' : `<header class="pad be-tete be-nt"><p><span>${esc(nomLivre(l))}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${u} ${c}</h1>${ecoute}</header>`}
+  return `${Z ? `<div class="be-scene"><img src="${Z.src}" alt="${esc(X.t || nomLivre(l))}"${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}></div>` : ''}${X.t ? `<header class="pad be-tete be-nt${(editionDe(l) || {}).apotre ? ' be-trad' : ''}"><p><span>Chapitre ${c}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${ty(X.t)}</h1>${ecoute}</header>` : jean1 ? '' : `<header class="pad be-tete be-nt"><p><span>${esc(nomLivre(baseDe(l)))}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${u} ${c}</h1>${ecoute}</header>`}
   <div class="pad versets bib-texte${o.para ? ' bib-para' : ''}${o.continu ? ' bib-continu' : ''}${trad ? ' bib-trad' : ''}" style="font-size:${etat.police + 2}px">${tAvant ? `<h3 class="be-inter">${ty(tAvant)}</h3>` : ''}${B.avant ? `<p class="bib-avant">${esc(B.avant)}</p>` : ''}${vs}</div>`;
 }
 /* Bible */
@@ -1786,7 +1809,7 @@ PAGES.bible = { onglet: 'bible', rendre() {
   const barre = sel == null
     ? `
        <span style="flex:1"></span>
-       <div class="bib-bt bib-ref-btn"><button class="bib-livres" data-act="choisir-livre" aria-label="Les livres de la Bible">${sv('<path d="M12 6.6C10.2 5.2 7.6 4.6 4.6 4.7a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c3-.1 5.6.5 7.4 1.9 1.8-1.4 4.4-2 7.4-1.9a1 1 0 0 0 1-1V5.700a1 1 0 0 0-1-1c-3-.1-5.600.5-7.400 1.900z"/><path d="M12 6.6v13.600"/>', 22)}</button><button data-act="choisir-livre" aria-label="Choisir un livre">${esc(nomLivre(liv))}</button><button data-act="choisir-chap" aria-label="Choisir un chapitre">${ch}${sv('<path d="M8 10l4 4 4-4"/>', 14)}</button></div>
+       <div class="bib-bt bib-ref-btn"><button class="bib-livres" data-act="choisir-livre" aria-label="Les livres de la Bible">${sv('<path d="M12 6.6C10.2 5.2 7.6 4.6 4.6 4.7a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c3-.1 5.6.5 7.4 1.9 1.8-1.4 4.4-2 7.4-1.9a1 1 0 0 0 1-1V5.700a1 1 0 0 0-1-1c-3-.1-5.600.5-7.400 1.900z"/><path d="M12 6.6v13.600"/>', 22)}</button><button data-act="choisir-livre" aria-label="Choisir un livre">${esc(nomLivre(baseDe(liv)))}</button><button data-act="choisir-chap" aria-label="Choisir un chapitre">${ch}${sv('<path d="M8 10l4 4 4-4"/>', 14)}</button></div>
        <span style="flex:1"></span>
        <div class="bib-bt bib-outils bib-droite">
          <button data-act="cherche-bible" aria-label="Rechercher dans la Bible">${sv('<circle cx="10.8" cy="10.8" r="6.8"/><path d="M20.200 20.200l-4.500-4.500"/>', 22)}</button>
@@ -1806,7 +1829,7 @@ PAGES.bible = { onglet: 'bible', rendre() {
   ${etat.continue && sel == null ? `<div class="pad bib-cont"><span class="bib-cont-p">${sv('<path d="M7 4.8v14.4a.9.9 0 001.4.8l11.3-7.2a.9.9 0 000-1.6L8.4 4a.9.9 0 00-1.4.8z" fill="currentColor" stroke="none"/>', 12)}Lecture continue · ${esc(nomLivre(liv))}</span><button data-act="continu-off" aria-label="Arrêter la lecture continue">Arrêter</button></div>` : ''}
   ${B ? blocChapitre(liv, ch, o) : '<p class="pad be-attente" role="status">Chargement du texte…</p>'}
   ${B ? Array.from({ length: der - ch }, (_, i) => blocChapitre(liv, ch + 1 + i, { ...o, sel: [], suite: true })).join('') : ''}
-  <div class="pad bib-fin bib-fin0${!B || (etat.continue && der < BI.livres[liv].chapitres) ? ' cache' : ''}"><p class="eb">Fin du ${liv === 'psautier' ? 'psaume' : 'chapitre'} ${der}</p>${der < livreDe(liv).n ? `<button class="bib-suivant" data-act="chap-suivant"><span><small>${liv === 'psautier' ? 'Psaume' : 'Chapitre'} suivant</small><b>${esc((editionDe(liv, der + 1) || {}).t || nomLivre(liv) + ' ' + (der + 1))}</b></span>${I.droite}</button><p class="bib-geste">Ou glissez la page vers la gauche</p>` : ''}<div class="bib-fin-b"><button data-go="chapitres-${liv}">Chapitres</button><button data-go="livres">Tous les livres</button></div>${sourcesDe(liv).length ? `<button class="be-src" data-act="sources-bible" data-livre="${liv}">Sources et traductions</button>` : ''}</div>
+  <div class="pad bib-fin bib-fin0${!B || (etat.continue && der < BI.livres[liv].chapitres) ? ' cache' : ''}"><p class="eb">Fin du ${baseDe(liv) === 'psautier' ? 'psaume' : 'chapitre'} ${der}</p>${der < livreDe(liv).n ? `<button class="bib-suivant" data-act="chap-suivant"><span><small>${baseDe(liv) === 'psautier' ? 'Psaume' : 'Chapitre'} suivant</small><b>${esc((editionDe(liv, der + 1) || {}).t || nomLivre(liv) + ' ' + (der + 1))}</b></span>${I.droite}</button><p class="bib-geste">Ou glissez la page vers la gauche</p>` : ''}<div class="bib-fin-b"><button data-go="chapitres-${liv}">Chapitres</button><button data-go="livres">Tous les livres</button></div>${sourcesDe(liv).length ? `<button class="be-src" data-act="sources-bible" data-livre="${liv}">Sources et traductions</button>` : ''}</div>
   ${sel == null ? ''
   : `<div data-fixe class="bib-sel${anim ? ' anim' : ''}">
       ${L2 && selL.every(k => L2[k]) ? `<div class="bib-sel-latin"><p class="bib-sur" style="margin:0 0 6px">${nomL2}</p><p lang="${etat.langue2}">${selL.map(k => `<sup>${k + 1}</sup>${esc(L2[k])}`).join(' ')}</p></div>` : ''}
@@ -2779,7 +2802,7 @@ PAGES.merci = { haut: 'retour', rendre() {
     <p class="rg-h">Sources liturgiques</p>
     <div class="rg-g">${src.map(([t, s]) => `<div class="rg-l mc-l"><span class="rg-t">${t}<small>${s}</small></span></div>`).join('')}</div>
     <p class="rg-h">Bible audio</p>
-    <div class="rg-g"><a class="rg-l mc-l" href="https://www.tresorsonore.com" target="_blank" rel="noopener"><span class="rg-t">Trésor Sonore<small>Lecture du Nouveau Testament · www.tresorsonore.com</small></span>${ch}</a></div>
+    <div class="rg-g"><a class="rg-l mc-l" href="https://www.tresorsonore.com" target="_blank" rel="noopener"><span class="rg-t">Trésor Sonore<small>Lecture de la Bible · www.tresorsonore.com</small></span>${ch}</a></div>
     <p class="rg-h">Merci</p>
     <div class="rg-g mc-merci">
       <p>À <b>Monseigneur Jean de Doubna</b> et à <b>nos chers pères</b>, pour leurs bénédictions, sans lesquelles rien n’aurait été entrepris.</p>
@@ -4418,7 +4441,8 @@ function lireReference(q) {
   const m = q.replace(/^(\d)([a-z])/, '$1 $2').match(/^((?:\d )?[a-z][a-z ]*?)(?: ?(\d+))?(?: (\d+))?$/); if (!m) return null;
   const n = m[1].trim(), c = +m[2] || 0, v = +m[3] || 0, ids = LIVRES.flatMap(g => g.l.map(x => x[2]));
   const exact = ids.filter(l => pliBible(nomLivre(l)) === n || pliBible(nomLu(l)) === n || aliasDe(l).includes(n) || (anglais() && aliasEn(l).includes(n)));
-  const livres = exact.length ? exact : n.length < 3 ? [] : ids.filter(l => { const p = pliBible(nomLu(l)); return p.startsWith(n) || (' ' + p).includes(' ' + n) || aliasDe(l).some(a => a.length > 3 && a.startsWith(n)); });
+  let livres = exact.length ? exact : n.length < 3 ? [] : ids.filter(l => { const p = pliBible(nomLu(l)); return p.startsWith(n) || (' ' + p).includes(' ' + n) || aliasDe(l).some(a => a.length > 3 && a.startsWith(n)); });
+  livres = livres.map(prefTrad); /* la recherche suit la traduction choisie pour l'Ancien Testament */
   const ouverts = livres.filter(l => !c || lisible(l, c)); /* chapitre qui n'existe pas (« Jean 40 ») : on propose le livre */
   return ouverts.length ? { livres: ouverts.slice(0, 3), c, v } : livres.length ? { livres: livres.slice(0, 3), c: 0, v: 0 } : null;
 }
@@ -4447,7 +4471,7 @@ function bibleChercheOuvrir() {
   const croix = sv('<path d="M6 6l12 12M18 6L6 18"/>', 13), loupe = sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', 19), fleche = sv('<path d="M9 6l6 6-6 6"/>', 16);
   barre.insertAdjacentHTML('beforeend', `<div class="bc"><div class="bc-tete"><label class="bc-champ">${loupe}<input id="bc-q" type="search" placeholder="Un mot ou Jean 3, 16" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Rechercher dans la Bible"><button type="button" class="bc-vider" aria-label="Effacer" hidden>${croix}</button></label><button class="bc-fin" data-act="bible-cherche-fermer">Annuler</button></div>
     <div class="bc-res" id="bc-res"></div></div>`);
-  const q = $('#bc-q'), box = $('#bc-res'), livresIci = LIVRES.flatMap(g => g.l.map(x => x[2])); let portee = 'tout', attente = 0, reste = 0, combien = 40;
+  const q = $('#bc-q'), box = $('#bc-res'), livresIci = LIVRES.flatMap(g => g.l.map(x => prefTrad(x[2]))); let portee = 'tout', attente = 0, reste = 0, combien = 40;
   box.style.height = Math.max(200, defile.getBoundingClientRect().bottom - box.getBoundingClientRect().top) + 'px';
   /* petite image du livre, sinon ses initiales sur sa couleur */
   const image = (l, src) => { src = src || (ICONE_LIVRE[l] ? `v/livres/${ICONE_LIVRE[l]}.webp` : ''); const m = nomLu(l).match(/^(\d)?\s*(.{2})/); return `<span class="bc-im">${esc((m[1] || '') + m[2])}${src ? `<img src="${src}" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`; };
@@ -4599,15 +4623,16 @@ const ICONE_LIVRE = (() => { const m = {}, p = (fig, ids) => ids.split(' ').forE
   p('maccabees', '1maccabees 2maccabees 3maccabees 4maccabees'); p('sirac', 'sagessedesirac'); p('manasse', 'prieredemanasse');
   /* pas d'icône byzantine trouvée pour ces figures : l'abréviation reste */
   for (const k in m) if (['esdras', 'tobie', 'sirac', 'manasse'].includes(m[k])) delete m[k];
+  for (const l in SEG) if (m[l]) m['ls_' + l] = m[l];
   return m; })();
 function feuilleLivres(deplier) {
   let test = lire('testament', 'tout'), q = '';
   const abrev = n => { const m = n.match(/^(\d)\s+(.*)$/), b = (m ? m[2] : n).normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return (m ? m[1] : '') + b[0].toUpperCase() + b[1]; };
   const simple = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const livre = l => `<div class="fl-livre${l[2] === etat.lieu[0] ? ' actuel' : ''}${l[2] === deplier ? ' ouvert' : ''}" data-l="${l[2]}">
+  const livre = ([nom, , b]) => { const p = prefTrad(b), l = [nom, livreDe(p).n, p]; return `<div class="fl-livre${l[2] === etat.lieu[0] ? ' actuel' : ''}${l[2] === deplier ? ' ouvert' : ''}" data-l="${l[2]}">
       <button class="fl-nom" data-fl="${l[2]}" aria-expanded="${l[2] === deplier}"><span class="fl-ab">${abrev(l[0])}${ICONE_LIVRE[l[2]] ? `<img src="v/livres/${ICONE_LIVRE[l[2]]}.webp" alt="" decoding="async" onerror="this.remove()">` : ''}</span><span class="fl-n">${esc(l[0])}${l[2] === etat.lieu[0] ? '<em>En cours</em>' : ''}</span><small>${l[1]}</small><span class="fl-fl">${sv('<path d="M8 10l4 4 4-4"/>', 16)}</span></button>
       <div class="fl-ch"><div class="fl-grille">${Array.from({ length: l[1] }, (_, i) => `<button data-act="livre-chap" data-livre="${l[2]}" data-chap="${i + 1}"${l[2] === etat.lieu[0] && i + 1 === etat.lieu[1] ? ' class="en-cours"' : ''}>${i + 1}</button>`).join('')}</div></div>
-    </div>`;
+    </div>`; };
   const liste = () => { const h = LIVRES.filter(g => test === 'tout' || (test === 'nt') === g.nt).map(g => { const l = g.l.filter(x => !q || simple(x[0]).includes(q)); return l.length ? `<p class="fl-groupe">${esc(g.t)}<span>${l.length}</span></p><div class="fl-carte">${l.map(livre).join('')}</div>` : ''; }).join('');
     return h || `<p class="fl-aucun">Aucun livre ne correspond.</p>`; };
   feuille(`${teteFeuille('La Bible', 'Les livres', '')}
@@ -4651,7 +4676,7 @@ function feuilleLivres(deplier) {
 }
 /* Choisir un chapitre du livre en cours : grille propre, chapitre en cours mis en avant */
 function feuilleChapitres(id) {
-  const L = livreDe(id) || livreDe('jean'), R = reprise(), jean = L.id === R.l, titres = !!(editionDe(L.id) || {}).parties, ps = L.nom === 'Psautier';
+  const L = livreDe(id) || livreDe('jean'), R = reprise(), jean = L.id === R.l, titres = !!(editionDe(L.id) || {}).parties, ps = baseDe(L.id) === 'psautier';
   const v = R.v, pc = Math.round(100 * R.part);
   pageBible(`${teteFeuille(esc(L.groupe.t), esc(L.nom), '')}
     <p class="fc-sous">${L.n} ${ps ? 'psaumes' : L.n > 1 ? 'chapitres' : 'chapitre'}${jean ? ` · en cours : ${ps ? 'psaume' : 'chapitre'} ${R.c}, verset ${v + 1}` : ''}</p>
@@ -5004,13 +5029,14 @@ function action(a, el) {
   if (a.startsWith('sauv-onglet-')) { etat.ongletSauv = a.slice(12); return majSauv(); }
   if (a.startsWith('sauv-')) { const f = a.slice(5); if (f === 'favoris') return dire('Favoris : bientôt'); etat.filtreSauv = f; return $('#fe .sv-liste') ? majSauv() : feuilleSauvegardes(); }
   if (a === 'bible-cherche-fermer') return bibleChercheFermer();
-  if (a.startsWith('bible-cherche-chap-')) { const x = a.slice(19).split('-'); bibleChercheFermer(true); return ouvrirChap(x[0], +x[1]); }
+  if (a.startsWith('bible-cherche-chap-')) { const x = a.slice(19).split('-'); bibleChercheFermer(true); const p = prefTrad(x[0]), c = p !== x[0] && versSegond(x[0], +x[1]); return c ? ouvrirChap(p, c) : ouvrirChap(x[0], +x[1]); }
   if (a.startsWith('bible-cherche-livre-')) { const l = a.slice(20); bibleChercheFermer(true); return aller(pageLivre(l)); }
   if (a.startsWith('bible-cherche-aller-')) { const x = a.slice(20); bibleChercheFermer(true); return action('aller-ref-' + x); }
   if (a === 'cherche-bible') return bibleChercheOuvrir();
   if (a === 'affichage') return feuilleAffichage();
   if (a === 'reglages-bible') return feuilleReglagesBible();
   if (a === 'traductions') return feuilleTraductions();
+  if (a.startsWith('tradat-')) { const [, l, c] = a.match(/^tradat-(.+)-(\d+)$/); fermerFeuille(true); return choisirTradAT(l, +c); }
   if (a.startsWith('traduction-')) { fermerFeuille(true); return choisirTraduction(a.slice(11)); }
   if (a.startsWith('langue1-')) { choisirTraduction(a.slice(8)); const ap = $('#fe #apercu'); if (ap) ap.textContent = APERCU[etat.langue1]; const n = $('#fe #rb-trad'); if (n) n.textContent = nomTrad(); return; }
   if (a.startsWith('liturg-')) { const l = a.slice(7); etat.bilingue = !!LANGUES2[l]; if (LANGUES2[l]) { etat.langue2 = l; ecrire('langue2', l); } else { etat.latinSeul = false; ecrire('latinSeul', false); } ecrire('bilingue', etat.bilingue); rendre(); majReglagesBible(); return; }
