@@ -950,6 +950,7 @@ function feuilleRadio() {
     <button class="rd-direct" data-rd-direct><span class="radio-direct"><span class="point"></span>Direct</span><span>Revenir au direct</span>${sv('<path d="M9 5l7 7-7 7"/>', 14)}</button>
     <div class="seg2 rd-onglets">${RADIO.listes.map((x, k) => `<button data-rd-onglet="${k}" aria-pressed="${k === ongletRadio}">${x.titre}</button>`).join('')}</div>
     ${RADIO.bloque ? '<p class="rd-note">Ici, seuls les chants marqués d’une note se lisent ; tous seront disponibles dans l’app.</p>' : ''}
+    <details class="rd-latin" hidden><summary>Pourquoi le latin ?${sv('<path d="M6 9l6 6 6-6"/>', 14)}</summary><p>Les chants de cette liste s’enracinent dans la tradition antique de l’Église latine. Ce sont des psaumes et des hymnes au Christ, à la Mère de Dieu ou pour les fêtes.</p></details>
     <ol class="rd-liste"></ol>`, f => {
     f.classList.add('feuille-radio');
     f.addEventListener('click', e => {
@@ -965,6 +966,7 @@ function majListeRadio() {
   $('#fe [data-rd-direct]').hidden = RADIO.joue && !RADIO.dem; /* déjà en direct : inutile de le proposer */
   $('#fe .rv').classList.toggle('va', RADIO.joue);
   const x = RADIO.listes[ongletRadio];
+  $('#fe .rd-latin').hidden = x.id !== 'latins';
   ol.innerHTML = x.chants.map((c, i) => { const ici = RADIO.dem && RADIO.dem.l === ongletRadio && RADIO.dem.i === i, ok = !RADIO.bloque || c.l;
     return `<li><button data-rd-chant="${i}" class="${ici ? 'on' : ''}${ok ? '' : ' off'}"${ok ? '' : ' disabled'}><span class="n">${ici && RADIO.joue ? egaliseur : String(i + 1).padStart(2, '0')}</span><span class="tx">${(() => { const fr = /[\u0400-\u04FF]/.test(c.t) && RADIO.titresFr[c.t]; return fr ? `<span class="t">${esc(fr)}</span><span class="a o">${esc(c.t)}</span>` : `<span class="t">${esc(c.t)}</span>`; })()}${c.a ? `<span class="a">${esc(c.a)}</span>` : ''}</span>${RADIO.bloque && c.l ? sv('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', 15) : ''}</button></li>`; }).join('');
 }

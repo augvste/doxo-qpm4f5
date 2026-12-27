@@ -6489,3 +6489,12 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .feuille-radio .rd-liste button.on{background:rgba(255,255,255,.12);border-radius:14px;border-color:transparent}
 /* petite fenêtre posée sur la page : verre plus opaque, le texte du dessous ne doit pas gêner la lecture */
 :root[data-dx] .app .rm-pop .rc{background:linear-gradient(180deg,rgba(62,62,67,.95),rgba(32,32,35,.96) 52%,rgba(25,25,28,.97))}
+/* catégorie Latin : « Pourquoi le latin ? », en gris, se déplie */
+.rd-latin{flex:none;margin:2px 4px 8px;color:rgba(255,255,255,.62);font-size:14px;line-height:1.45}
+.rd-latin[hidden]{display:none}
+.rd-latin summary{display:flex;align-items:center;gap:6px;min-height:36px;list-style:none;cursor:pointer;font-weight:500}
+.rd-latin summary::-webkit-details-marker{display:none}
+.rd-latin summary svg{flex:none;transition:transform .25s}
+.rd-latin[open] summary svg{transform:rotate(180deg)}
+.rd-latin p{margin:0 0 6px}
+.rd-latin[open] p{animation:fond .3s both}
