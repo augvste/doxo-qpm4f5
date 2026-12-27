@@ -6386,22 +6386,32 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .im-mouv.im-mouv.im-mouv{-webkit-mask-image:linear-gradient(#000 74%,transparent)!important;mask-image:linear-gradient(#000 74%,transparent)!important}
 /* Écouter la Bible : bouton sous le titre du chapitre, et petit lecteur en verre au-dessus du menu */
 .app .ec-btn{display:inline-flex;align-items:center;gap:8px;height:42px;margin-top:14px;padding:0 18px 0 14px;border-radius:999px;background:var(--gris);color:var(--titre);font:600 15px/1 var(--sans)}
-#ecoute{position:absolute;left:12px;right:12px;bottom:calc(var(--bas) + 76px);z-index:30;display:flex;align-items:center;gap:8px;padding:8px;border-radius:31px;background:color-mix(in srgb,var(--carte) 84%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--trait);box-shadow:0 18px 44px -18px rgba(0,0,0,.45);color:var(--titre);animation:sel-monte .5s cubic-bezier(.32,.72,0,1) backwards;transition:bottom .42s cubic-bezier(.3,.9,.3,1),opacity .25s}
+#ecoute{position:absolute;left:12px;right:12px;bottom:calc(var(--bas) + 76px);z-index:30;padding:10px 10px 6px;border-radius:26px;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--acp,#8e1b1b) 58%,#0c0a0b);box-shadow:0 20px 44px -16px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;animation:sel-monte .5s cubic-bezier(.32,.72,0,1) backwards;transition:bottom .42s cubic-bezier(.3,.9,.3,1),opacity .25s}
 #ecoute[hidden]{display:none}
-:root[data-dx="sombre"] #ecoute,:root[data-dx="profond"] #ecoute{background:rgba(44,44,47,.88);border-color:rgba(255,255,255,.14)}
-#ecoute button{flex:none;display:flex;align-items:center;justify-content:center;color:var(--titre)}
-#ecoute .ec-play{width:46px;height:46px;border-radius:50%;background:var(--titre);color:var(--fond)}
+.ec-fond{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ec-fond img{width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.3);transform:scale(1.5);opacity:.55}
+.ec-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--acp,#8e1b1b) 50%,rgba(12,10,11,.55)),color-mix(in srgb,var(--acp,#8e1b1b) 42%,rgba(12,10,11,.82)))}
+#ecoute button{flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.ec-haut{display:flex;align-items:center;gap:4px}
+#ecoute .ec-t{flex:1;min-width:0;justify-content:flex-start;gap:12px;text-align:left}
+.ec-im{flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.16);box-shadow:0 4px 12px -4px rgba(0,0,0,.5)}
+.ec-im img{width:100%;height:100%;object-fit:cover}
+.ec-tx{min-width:0;display:block}
+.ec-tx :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-tx b{font:600 16px/1.25 var(--sans);letter-spacing:-.01em;color:#fff}
+.ec-tx small{margin-top:2px;font:500 13px/1.25 var(--sans);color:rgba(255,255,255,.78)}
+#ecoute .ec-play{width:46px;height:46px;border-radius:50%;background:#fff;color:#141414}
+#ecoute .ec-play:active{transform:scale(.95)}
 #ecoute.charge .ec-play svg{animation:ec-attend 1s ease-in-out infinite alternate}
 @keyframes ec-attend{to{opacity:.3}}
-.ec-m{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch}
-.ec-l{display:flex;align-items:baseline;gap:8px;min-width:0}
-#ecoute .ec-t{flex:1;min-width:0;display:block;text-align:left;font:600 15px/1.25 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ec-temps{font:500 12px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--doux)}
-.ec-m input{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:0;background:none;cursor:pointer}
-.ec-m input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--titre) var(--p,0%),color-mix(in srgb,var(--titre) 18%,transparent) 0)}
-.ec-m input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:var(--titre)}
 #ecoute .ec-v{min-width:44px;height:44px;font:600 14px/1 var(--sans)}
-#ecoute .ec-x{width:34px;height:44px;color:var(--doux)}
+#ecoute .ec-x{width:34px;height:44px;color:rgba(255,255,255,.72)}
+.ec-bas{display:flex;align-items:center;gap:10px;margin-top:4px;padding:0 4px}
+.ec-temps{flex:none;min-width:32px;font:500 11.5px/1 var(--sans);font-variant-numeric:tabular-nums;color:rgba(255,255,255,.78)}
+.ec-reste{text-align:right}
+.ec-bas input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:26px;margin:0;background:none;cursor:pointer}
+.ec-bas input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),rgba(255,255,255,.28) 0)}
+.ec-bas input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 :root.bib-cache[data-route="bible"]:not(.en-bas) #ecoute{bottom:calc(var(--bas) + 12px)}
 .app:has(.bib-sel) #ecoute,.app:has(.rm-pop) #ecoute{opacity:0;pointer-events:none}
 /* le texte suit la voix : verset lu en valeur, le reste atténué */
@@ -6411,7 +6421,7 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .bib-texte .verset.ec-lu{background-color:color-mix(in srgb,var(--ac,var(--rouge)) 11%,transparent)}
 :root:is([data-dx="sombre"],[data-dx="profond"]) .app .bib-texte .verset.ec-lu{background-color:color-mix(in srgb,var(--ac,var(--rouge)) 22%,transparent)}
 .app.en-ecoute .bib-fl{display:none}
-.app.en-ecoute .bulle{bottom:calc(var(--bas) + 162px)}
+.app.en-ecoute .bulle{bottom:calc(var(--bas) + 190px)}
 
 .app a.mc-l{color:inherit;text-decoration:none}
 

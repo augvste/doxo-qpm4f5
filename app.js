@@ -1646,7 +1646,7 @@ function ecouteBascule() { if (!EC.audio.paused) return EC.audio.pause(); if (RA
 function ecouteFermer() { EC.l = ''; EC.c = 0; EC.joue = EC.charge = false; if (EC.audio) { EC.audio.pause(); EC.audio.removeAttribute('src'); EC.audio.load(); } majEcoute(); }
 function majTempsEc() {
   const p = $('#ecoute'), a = EC.audio; if (!p || !a) return; const d = a.duration || 0, i = $('input', p);
-  if (!i.matches(':active')) i.value = d ? a.currentTime / d * 1000 : 0; i.style.setProperty('--p', i.value / 10 + '%'); $('.ec-temps', p).textContent = d ? '-' + tempsEc(d - a.currentTime) : '';
+  if (!i.matches(':active')) i.value = d ? a.currentTime / d * 1000 : 0; i.style.setProperty('--p', i.value / 10 + '%'); $('.ec-ici', p).textContent = tempsEc(a.currentTime || 0); $('.ec-reste', p).textContent = d ? '-' + tempsEc(d - a.currentTime) : '';
 }
 /* le texte suit la voix : le verset lu est mis en valeur, les autres s'atténuent, la page avance avec lui.
    Débuts des versets : bible/reperes/<livre>.js (outils/bible-audio-reperes.py) ; un livre sans repères s'écoute comme avant.
@@ -1680,12 +1680,17 @@ function majEcoute() {
   $$('#defile .ec-btn').forEach(b => { const [, l, c] = b.dataset.act.match(/^ecouter-(.+)-(\d+)$/); b.outerHTML = boutonEcoute(l, +c); });
   if (!EC.l) { p?.remove(); return; }
   if (!p) { p = document.createElement('div'); p.id = 'ecoute'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Écoute de la Bible');
-    p.innerHTML = `<button class="ec-play" data-act="ec-bascule"></button><div class="ec-m"><div class="ec-l"><button class="ec-t" data-act="ec-ouvrir"></button><span class="ec-temps"></span></div><input type="range" min="0" max="1000" value="0" aria-label="Avancer dans le chapitre"></div><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17"/>', 18)}</button>`;
+    p.innerHTML = `<div class="ec-fond" aria-hidden="true"></div><div class="ec-haut"><button class="ec-t" data-act="ec-ouvrir"><span class="ec-im"></span><span class="ec-tx"><b></b><small></small></span></button><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-play" data-act="ec-bascule"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17"/>', 18)}</button></div><div class="ec-bas"><span class="ec-temps ec-ici"></span><input type="range" min="0" max="1000" value="0" aria-label="Avancer dans le chapitre"><span class="ec-temps ec-reste"></span></div>`;
     $('input', p).addEventListener('input', e => { const a = EC.audio; if (a.duration) a.currentTime = e.target.value / 1000 * a.duration; e.target.style.setProperty('--p', e.target.value / 10 + '%'); });
     app.appendChild(p); }
   p.hidden = !!(PAGES[route.nom] || {}).plein; p.classList.toggle('charge', EC.charge);
   const b = $('.ec-play', p); b.innerHTML = sv(EC.joue ? EC_ICO.joue : EC_ICO.pause, 22); b.setAttribute('aria-label', EC.joue ? 'Mettre en pause' : 'Écouter');
-  $('.ec-t', p).textContent = nomLivre(baseDe(EC.l)) + ' ' + EC.c; $('.ec-v', p).textContent = String(EC.vit).replace('.', anglais() ? '.' : ',') + '×';
+  /* carte à la couleur du livre : l'icône du chapitre (ou du livre) en vignette, et la même, floutée, en fond */
+  const cle = EC.l + '-' + EC.c; if (p.dataset.chap !== cle) { p.dataset.chap = cle; p.dataset.ton = tonDe(baseDe(EC.l));
+    const Z = sceneDe(EC.l, EC.c) || imageUn(EC.l), im = Z ? `<img src="${Z.src}" alt=""${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}>` : '', nom = nomLivre(baseDe(EC.l)) + ' ' + EC.c, t = (editionDe(EC.l, EC.c) || {}).t;
+    $('.ec-im', p).innerHTML = im || sv(EC_ICO.pause, 20); $('.ec-fond', p).innerHTML = im; const court = t && t.length < 23; /* titre long : la référence d'abord, elle n'est jamais coupée */
+    $('.ec-tx b', p).textContent = court ? t : nom; $('.ec-tx small', p).textContent = court ? nom : t || 'Bible audio'; }
+  $('.ec-v', p).textContent = String(EC.vit).replace('.', anglais() ? '.' : ',') + '×';
 }
 function chapVoisin(sens) {
   const [l, c] = lieuBible(), n = c + sens;
