@@ -6402,6 +6402,12 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 #ecoute .ec-x{width:34px;height:44px;color:var(--doux)}
 :root.bib-cache[data-route="bible"]:not(.en-bas) #ecoute{bottom:calc(var(--bas) + 12px)}
 .app:has(.bib-sel) #ecoute,.app:has(.rm-pop) #ecoute{opacity:0;pointer-events:none}
+/* le texte suit la voix : verset lu en valeur, le reste atténué */
+.app .bib-texte .verset{transition:opacity .5s ease,background-color .5s ease}
+.bib-texte.ec-suit :is(.verset:not(.ec-lu),.be-inter,.bib-avant){opacity:.3}
+.bib-texte .be-inter{transition:opacity .5s ease}
+.app .bib-texte .verset.ec-lu{background-color:color-mix(in srgb,var(--ac,var(--rouge)) 11%,transparent)}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .app .bib-texte .verset.ec-lu{background-color:color-mix(in srgb,var(--ac,var(--rouge)) 22%,transparent)}
 .app.en-ecoute .bib-fl{display:none}
 .app.en-ecoute .bulle{bottom:calc(var(--bas) + 162px)}
 
