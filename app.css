@@ -2947,8 +2947,8 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 .haut .ib svg,.haut .ib svg *{stroke-width:1.6px}
 /* ouverture de l'app : le texte du premier saint apparaît dès que son image a fini d'apparaître (fondu de 0,45 s + 1,4 s) (« Saint » ne précède plus le fond) */
 .app.heros-ouverture .heros2 .pile-blocs>.bloc.on .h-saint{animation-delay:1.2s}
-.app.heros-ouverture .heros2 .pile-blocs>.bloc.on h1 em{animation-delay:1.45s}
-.app.heros-ouverture .heros2 .pile-blocs>.bloc.on .corps{animation-delay:1.85s}
+.app.heros-ouverture .heros2 .pile-blocs>.bloc.on h1 em{animation-delay:1.2s}
+.app.heros-ouverture .heros2 .pile-blocs>.bloc.on .corps{animation-delay:1.2s}
 /* ---------- Page d'une église (depuis la carte ou la liste) ---------- */
 .egl{padding-bottom:150px}
 .egl-heros{position:relative;height:460px;overflow:hidden}
@@ -3132,9 +3132,9 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 .heros2-imgs > img:not(.heros2-ancien):not(.on){transition:opacity .01s linear 1.6s}
 .heros2 .pile-blocs>.bloc{transition:opacity .7s cubic-bezier(.4,0,.2,1),visibility 0s .7s}
 .heros2 .pile-blocs>.bloc.on{transition:opacity .01s linear .65s,visibility 0s}
-.heros2 .pile-blocs>.bloc.on .h-saint{animation:hs-doux 1s cubic-bezier(.25,.1,.25,1) .65s backwards}
-.heros2 .pile-blocs>.bloc.on h1 em{animation:hs-doux 1.4s cubic-bezier(.25,.1,.25,1) 1.05s backwards}
-.heros2 .pile-blocs>.bloc.on .corps{animation:hs-doux 1.8s cubic-bezier(.25,.1,.25,1) 1.7s backwards}
+.heros2 .pile-blocs>.bloc.on .h-saint{animation:hs-doux 1.2s cubic-bezier(.25,.1,.25,1) .65s backwards}
+.heros2 .pile-blocs>.bloc.on h1 em{animation:hs-doux 1.2s cubic-bezier(.25,.1,.25,1) .65s backwards}
+.heros2 .pile-blocs>.bloc.on .corps{animation:hs-doux 1.2s cubic-bezier(.25,.1,.25,1) .65s backwards}
 .heros2-points i{transition:width .55s ease,background .55s ease}
 @media (prefers-reduced-motion:reduce){.heros2 .pile-blocs>.bloc.on .h-saint,.heros2 .pile-blocs>.bloc.on h1 em,.heros2 .pile-blocs>.bloc.on .corps{animation-name:hs-fade}}
 
@@ -3326,7 +3326,7 @@ details>summary{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-
 /* mention « Votre fête » au-dessus du nom du saint patron dans le héros */
 .heros2 .h-votre-fete{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .heros2 .h-votre-fete svg{fill:#fff;stroke:#fff}
-.heros2 .pile-blocs>.bloc.on .h-votre-fete{animation:hs-fade .7s .3s both}
+.heros2 .pile-blocs>.bloc.on .h-votre-fete{animation:hs-fade 1.2s .65s both}
 
 /* Commentaires patristiques : pages complètes */
 .pc-tete{padding-top:6px}
