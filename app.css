@@ -6463,3 +6463,40 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .rc .rc-p{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.1)}
 .rc-im{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .sec-ronds+.sec.sec-rc{margin-top:22px}
+/* vignette de la radio : logo et ondes */
+.rv{position:relative;flex:none;display:block;width:52px;height:52px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.rv img,.app .rm-carre .rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+:is(.rc.joue,.radio-mini,.rv.va) .rv path,.rv.va path{animation:rv-onde 1.6s ease-in-out infinite}
+:is(.rc.joue,.radio-mini) .rv path:nth-of-type(2),.rv.va path:nth-of-type(2){animation-delay:.28s}
+@keyframes rv-onde{0%,100%{opacity:1}50%{opacity:.28}}
+@media (prefers-reduced-motion:reduce){.app .rv path{animation:none!important}}
+.rm-carre .rv{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.rm-carre::after{display:none}
+.rc::before{background:radial-gradient(150px 90px at 34px 60%,rgba(165,30,30,.42),transparent 72%),radial-gradient(170px 60px at 88% 0,rgba(255,255,255,.17),transparent 70%)}
+/* petite fenêtre de la radio : le même verre fumé noir que sur l'accueil */
+.app .rm-pop{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.app .rc .rc-x{background:none;box-shadow:none;width:30px;color:rgba(255,255,255,.7)}
+/* fenêtres « À la demande » et « Paroles » : noires dans les deux thèmes */
+:root[data-dx] .app .feuille:is(.feuille-radio,.feuille-paroles){--titre:#fff;--texte:#fff;--doux:rgba(255,255,255,.68);--pale:rgba(255,255,255,.5);--trait:rgba(255,255,255,.11);--gris:rgba(255,255,255,.1);--carte:rgba(255,255,255,.08);--fond:#1a1a1c;--tete-f:#232326;color:#fff;background:linear-gradient(180deg,rgba(48,48,53,.93),rgba(22,22,24,.95) 45%,rgba(18,18,20,.96))!important;-webkit-backdrop-filter:blur(34px) saturate(170%)!important;backdrop-filter:blur(34px) saturate(170%)!important;border-top:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 -14px 44px -12px rgba(0,0,0,.6)!important}
+.app .feuille:is(.feuille-radio,.feuille-paroles) .poignee{background:rgba(255,255,255,.32)}
+.app .feuille:is(.feuille-radio,.feuille-paroles) .fermer{background:rgba(255,255,255,.14);color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.feuille-radio .tete{align-items:center;gap:13px}
+.feuille-radio .tete>div{flex:1;min-width:0}
+.app .feuille-radio .tete h2{margin-top:3px}
+.app .feuille-radio .rd-direct[hidden]{display:none}
+.app .feuille-radio .rd-direct .radio-direct{border:0;padding:0;background:none}
+.app .feuille-radio .rd-onglets button[aria-pressed="true"]{background:#fff;color:#141414}
+.app .feuille-radio .rd-liste{margin:0 -4px}
+.app .feuille-radio .rd-liste button{padding:11px 8px}
+.app .feuille-radio .rd-liste button.on{background:rgba(255,255,255,.12);border-radius:14px;border-color:transparent}
+/* petite fenêtre posée sur la page : verre plus opaque, le texte du dessous ne doit pas gêner la lecture */
+:root[data-dx] .app .rm-pop .rc{background:linear-gradient(180deg,rgba(62,62,67,.95),rgba(32,32,35,.96) 52%,rgba(25,25,28,.97))}
+/* vignette : fond blanc et logo rouge en clair, fond noir et logo blanc en sombre (consigne du 27 décembre 2026) */
+.rv{background:#fff;color:#890000;box-shadow:none}
+.rv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .rv{background:#000;color:#fff}
+:root:is([data-dx="sombre"],[data-dx="profond"]) .rv::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.rv i{position:absolute;inset:0;background:currentColor;-webkit-mask:url(v/radio-logo.svg) center/100% 100% no-repeat;mask:url(v/radio-logo.svg) center/100% 100% no-repeat}
+.rv svg{stroke:currentColor}
+.rc::before{background:radial-gradient(170px 60px at 88% 0,rgba(255,255,255,.17),transparent 70%)}
