@@ -873,7 +873,7 @@ async function radioTitre() {
     if (s && s.title) { const d = document.createElement('textarea'); d.innerHTML = s.title; RADIO.titre = d.value.replace(' — ', ' · '); radioMaj(); } } catch (e) { RADIO.bloque = true; }
 }
 function radioBasculer() {
-  radioAudio();
+  radioAudio(); if (!RADIO.joue && EC.joue) EC.audio.pause();
   if (RADIO.joue) { RADIO.audio.pause(); RADIO.audio.src = ''; RADIO.joue = RADIO.charge = false; }
   else if (RADIO.dem) return radioDemande(RADIO.dem.l, RADIO.dem.i);
   else radioDirect(true);
@@ -881,6 +881,7 @@ function radioBasculer() {
 }
 /* écouter un chant choisi ; à la fin, le suivant de la même liste */
 function radioDemande(l, i) {
+  if (EC.joue) EC.audio.pause();
   radioAudio();
   const ch = RADIO.listes[l].chants; i = ((i % ch.length) + ch.length) % ch.length;
   /* site bloqué : on saute au prochain chant joint à l'app */
@@ -1579,6 +1580,55 @@ function allerVerset(l, c, k) {
   chargerTexte(l, () => { if (ici) return montrer(); aller(`bible-${l}-${c}`); setTimeout(montrer, 60); });
 }
 function surJean1() { if (lieuBible()[0] === 'jean') return; etat.lieu = ['jean', 1]; ecrire('lieu', etat.lieu); ecrire('lecture', 0); history.replaceState(history.state, '', '#bible'); route = lireHash(); }
+/* Écouter le Nouveau Testament : enregistrement de Trésor Sonore (Segond 1910, le texte même de l'app), lu à la demande depuis archive.org ; rien n'est copié dans l'app.
+   Conditions de www.tresorsonore.com (mentions légales, lues le 27 décembre 2026) : diffusion permise si la source est affichée et cliquable, aucun commerce.
+   L'Ancien Testament n'y est pas : l'app affiche la Septante, l'enregistrement lit la Segond. Un livre = son numéro dans l'enregistrement (40 à 66) */
+const LIVRES_AUDIO = 'matthieu marc luc jean actesdesapotres romains 1corinthiens 2corinthiens galates ephesiens philippiens colossiens 1thessaloniciens 2thessaloniciens 1timothee 2timothee tite philemon hebreux jacques 1pierre 2pierre 1jean 2jean 3jean jude apocalypse'.split(' ');
+const EC = { audio: null, l: '', c: 0, joue: false, charge: false, vit: lire('ecVitesse', 1) };
+const ecouteDispo = l => LIVRES_AUDIO.includes(l) && etat.langue1 !== 'en' && !etat.latinSeul;
+const urlEcoute = (l, c) => `https://archive.org/download/LSG_201807/LSG_B${40 + LIVRES_AUDIO.indexOf(l)}C${String(c).padStart(3, '0')}.mp3`;
+const EC_ICO = { joue: '<path d="M8.5 5.5v13M15.5 5.5v13"/>', pause: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>' };
+const boutonEcoute = (l, c) => { const ici = EC.l === l && EC.c === c && EC.joue; return `<button class="ec-btn" data-act="ecouter-${l}-${c}">${sv(ici ? EC_ICO.joue : EC_ICO.pause, 17)}<span>${ici ? 'Mettre en pause' : 'Écouter le chapitre'}</span></button>`; };
+const tempsEc = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+function ecouter(l, c) {
+  if (EC.l === l && EC.c === c && EC.audio) return ecouteBascule();
+  if (!EC.audio) { const a = EC.audio = new Audio(); a.preload = 'metadata';
+    a.addEventListener('playing', () => { EC.joue = true; EC.charge = false; majEcoute(); });
+    a.addEventListener('waiting', () => { EC.charge = true; majEcoute(); });
+    a.addEventListener('pause', () => { EC.joue = EC.charge = false; majEcoute(); });
+    a.addEventListener('timeupdate', majTempsEc); a.addEventListener('loadedmetadata', majTempsEc);
+    a.addEventListener('error', () => { if (!EC.l) return; ecouteFermer(); dire('Écoute impossible : vérifiez la connexion'); });
+    a.addEventListener('ended', () => { const { l, c } = EC, [vl, vc] = lieuBible(), suit = route.nom === 'bible' && vl === l && vc === c && !etat.continue && !$('#fe') && etat.verset == null;
+      if (c >= livreDe(l).n) { ecouteFermer(); return dire("Fin du livre"); }
+      ecouter(l, c + 1); if (suit) chapVoisin(1); }); /* chapitre suivant ; la page suit si on lisait celui-ci */
+    if (navigator.mediaSession) { const s = (n, f) => { try { navigator.mediaSession.setActionHandler(n, f); } catch (e) {} };
+      s('play', () => EC.l && ecouteBascule()); s('pause', () => EC.l && a.pause()); s('nexttrack', () => EC.l && EC.c < livreDe(EC.l).n && ecouter(EC.l, EC.c + 1)); s('previoustrack', () => EC.l && EC.c > 1 && ecouter(EC.l, EC.c - 1)); } }
+  if (RADIO.joue) radioBasculer();
+  EC.l = l; EC.c = c; EC.joue = EC.charge = true;
+  EC.audio.src = urlEcoute(l, c); EC.audio.defaultPlaybackRate = EC.audio.playbackRate = EC.vit; lancerEc();
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: enLangue(nomLivre(l)) + ' ' + c, artist: 'www.tresorsonore.com', album: 'Louis Segond 1910' }); } catch (e) {}
+  majEcoute(); majTempsEc();
+}
+const lancerEc = () => EC.audio.play().catch(e => { if (e.name === 'NotAllowedError') { EC.joue = EC.charge = false; majEcoute(); } });
+function ecouteBascule() { if (!EC.audio.paused) return EC.audio.pause(); if (RADIO.joue) radioBasculer(); EC.joue = true; lancerEc(); majEcoute(); }
+function ecouteFermer() { EC.l = ''; EC.c = 0; EC.joue = EC.charge = false; if (EC.audio) { EC.audio.pause(); EC.audio.removeAttribute('src'); EC.audio.load(); } majEcoute(); }
+function majTempsEc() {
+  const p = $('#ecoute'), a = EC.audio; if (!p || !a) return; const d = a.duration || 0, i = $('input', p);
+  if (!i.matches(':active')) i.value = d ? a.currentTime / d * 1000 : 0; i.style.setProperty('--p', i.value / 10 + '%'); $('.ec-temps', p).textContent = d ? '-' + tempsEc(d - a.currentTime) : '';
+}
+/* le petit lecteur, au-dessus du menu, et le bouton sous le titre du chapitre */
+function majEcoute() {
+  let p = $('#ecoute'); app.classList.toggle('en-ecoute', !!EC.l);
+  $$('#defile .ec-btn').forEach(b => { const [, l, c] = b.dataset.act.match(/^ecouter-(.+)-(\d+)$/); b.outerHTML = boutonEcoute(l, +c); });
+  if (!EC.l) { p?.remove(); return; }
+  if (!p) { p = document.createElement('div'); p.id = 'ecoute'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Écoute de la Bible');
+    p.innerHTML = `<button class="ec-play" data-act="ec-bascule"></button><div class="ec-m"><div class="ec-l"><button class="ec-t" data-act="ec-ouvrir"></button><span class="ec-temps"></span></div><input type="range" min="0" max="1000" value="0" aria-label="Avancer dans le chapitre"><a href="https://www.tresorsonore.com" target="_blank" rel="noopener">www.tresorsonore.com</a></div><button class="ec-v" data-act="ec-vitesse" aria-label="Vitesse de lecture"></button><button class="ec-x" data-act="ec-fermer" aria-label="Fermer">${sv('<path d="M7 7l10 10M17 7L7 17"/>', 18)}</button>`;
+    $('input', p).addEventListener('input', e => { const a = EC.audio; if (a.duration) a.currentTime = e.target.value / 1000 * a.duration; e.target.style.setProperty('--p', e.target.value / 10 + '%'); });
+    app.appendChild(p); }
+  p.hidden = !!(PAGES[route.nom] || {}).plein; p.classList.toggle('charge', EC.charge);
+  const b = $('.ec-play', p); b.innerHTML = sv(EC.joue ? EC_ICO.joue : EC_ICO.pause, 22); b.setAttribute('aria-label', EC.joue ? 'Mettre en pause' : 'Écouter');
+  $('.ec-t', p).textContent = nomLivre(EC.l) + ' ' + EC.c; $('.ec-v', p).textContent = String(EC.vit).replace('.', anglais() ? '.' : ',') + '×';
+}
 function chapVoisin(sens) {
   const [l, c] = lieuBible(), n = c + sens;
   if (sens > 0) marquerLu(l, c);
@@ -1715,8 +1765,8 @@ function blocChapitre(l, c, o) {
     if (!o.para) return h + v;
     return (!k || h ? h + '<p class="bp">' : '') + v + (k + 1 === n || S.has(k + 1) ? '</p>' : ' ');
   }).join('');
-  const Z = sceneDe(l, c) || (c === 1 && imageUn(l));
-  return `${Z ? `<div class="be-scene"><img src="${Z.src}" alt="${esc(X.t || nomLivre(l))}"${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}></div>` : ''}${X.t ? `<header class="pad be-tete be-nt${(editionDe(l) || {}).apotre ? ' be-trad' : ''}"><p><span>Chapitre ${c}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${ty(X.t)}</h1></header>` : jean1 ? '' : `<header class="pad be-tete be-nt"><p><span>${esc(nomLivre(l))}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${u} ${c}</h1></header>`}
+  const Z = sceneDe(l, c) || (c === 1 && imageUn(l)), ecoute = !o.suite && ecouteDispo(l) ? boutonEcoute(l, c) : '';
+  return `${Z ? `<div class="be-scene"><img src="${Z.src}" alt="${esc(X.t || nomLivre(l))}"${Z.cadre ? ` style="object-position:${Z.cadre}"` : ''}></div>` : ''}${X.t ? `<header class="pad be-tete be-nt${(editionDe(l) || {}).apotre ? ' be-trad' : ''}"><p><span>Chapitre ${c}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${ty(X.t)}</h1>${ecoute}</header>` : jean1 ? '' : `<header class="pad be-tete be-nt"><p><span>${esc(nomLivre(l))}</span>${o.suite ? '' : boutonTrad(l, c)}</p><h1>${u} ${c}</h1>${ecoute}</header>`}
   <div class="pad versets bib-texte${o.para ? ' bib-para' : ''}${o.continu ? ' bib-continu' : ''}${trad ? ' bib-trad' : ''}" style="font-size:${etat.police + 2}px">${tAvant ? `<h3 class="be-inter">${ty(tAvant)}</h3>` : ''}${B.avant ? `<p class="bib-avant">${esc(B.avant)}</p>` : ''}${vs}</div>`;
 }
 /* Bible */
@@ -4981,6 +5031,11 @@ function action(a, el) {
     copierTexte(t).then(ok => dire(ok ? 'Partage indisponible ici : texte copié' : 'Partage indisponible ici')); return; }
   if (a.startsWith('com-plein-')) { const [v, i] = a.slice(10).split('-').map(Number); return aller(`commentaire-${v}-${i}`); }
   if (a.startsWith('com-')) { etat.comSel = 0; etat.comFiltre = null; return aller('commentaires-' + a.slice(4)); }
+  if (a.startsWith('ecouter-')) { const [, l, c] = a.match(/^ecouter-(.+)-(\d+)$/); return ecouter(l, +c); }
+  if (a === 'ec-bascule') return ecouteBascule();
+  if (a === 'ec-fermer') return ecouteFermer();
+  if (a === 'ec-ouvrir') return ouvrirChap(EC.l, EC.c);
+  if (a === 'ec-vitesse') { const V = [1, 1.25, 1.5, .75]; EC.vit = V[(V.indexOf(EC.vit) + 1) % V.length]; ecrire('ecVitesse', EC.vit); EC.audio.defaultPlaybackRate = EC.audio.playbackRate = EC.vit; return majEcoute(); }
   if (a === 'chap-suivant') return chapVoisin(1);
   if (a.startsWith('vieph-')) { const S = etat.vieSel, i = S.indexOf(a); if (i < 0) S.push(a); else S.splice(i, 1); vieY = defile.scrollTop; $('#defile .vq-aide')?.remove(); return majVie(); }
   if (a.startsWith('viesurl-')) { const c = a.slice(8), l = vieSels(), tous = l.every(x => annVie(route.p, x.dataset.k).c === c); l.forEach(x => ecrireVie(x.dataset.k, 'c', tous ? '' : c)); return finVie(); }
@@ -5325,6 +5380,7 @@ function continuerVie(s, nv, c, retourArr) {
   feuille.animate([{ transform: `translateY(${Math.max(120, H - feuille.offsetTop + 40)}px)` }, { transform: 'none' }], { duration: D, easing: doux, fill: 'backwards' }).onfinish = fini;
 }
 function rendre(nouvellePage) {
+  if (EC.l) queueMicrotask(majEcoute);
   /* une page encore en train de s'effacer (retour très rapide) : retirée tout de suite, sinon la nouvelle carte se dessinerait dans l'ancienne */
   if (nouvellePage) { $$('.page-sortie, .zoom-ombre').forEach(x => x.remove()); defile.style.backgroundColor = ''; }
   if (nouvellePage) { document.documentElement.classList.remove('bib-cache', 'bib-cherche-on', 'haut-cache'); $('#bc-voile')?.remove(); }
