@@ -951,7 +951,7 @@ function feuilleRadio() {
     <button class="rd-direct" data-rd-direct><span class="radio-direct"><span class="point"></span>Direct</span><span>Revenir au direct</span>${sv('<path d="M9 5l7 7-7 7"/>', 14)}</button>
     <div class="seg2 rd-onglets">${RADIO.listes.map((x, k) => `<button data-rd-onglet="${k}" aria-pressed="${k === ongletRadio}">${x.titre}</button>`).join('')}</div>
     ${RADIO.bloque ? '<p class="rd-note">Ici, seuls les chants marqués d’une note se lisent ; tous seront disponibles dans l’app.</p>' : ''}
-    <details class="rd-latin" hidden><summary>Pourquoi le latin ?${sv('<path d="M6 9l6 6 6-6"/>', 14)}</summary><p>Issu de l’époque où l’Occident priait en latin en pleine communion avec l’Église orthodoxe, ce répertoire rassemble des textes datés des premiers siècles et souvent tirés des psaumes avec des mélodies surtout du haut Moyen Âge dédiés au Christ, à la Mère de Dieu, aux saints. Avec quelques prières plus tardives comme l’Ave Maria retenues pour leur proximité avec la tradition occidentale et leur compatibilité avec l’orthodoxie.</p></details>
+    <details class="rd-latin" hidden><summary>Pourquoi le latin ?${sv('<path d="M6 9l6 6 6-6"/>', 14)}</summary><p>Issu de l’époque où l’Occident priait en latin en pleine communion avec l’Église orthodoxe, ce répertoire rassemble des textes datés des premiers siècles et souvent tirés des psaumes avec des mélodies surtout du haut Moyen Âge dédiés au Christ, à la Mère de Dieu, aux saints. S’y ajoutent quelques prières plus tardives, comme l’Ave Maria, retenues pour leur proximité avec la tradition occidentale et leur compatibilité avec l’orthodoxie.</p></details>
     <ol class="rd-liste"></ol>`, f => {
     f.classList.add('feuille-radio');
     f.addEventListener('click', e => {
