@@ -781,19 +781,17 @@ function radioPiste() {
   RADIO.titre = c.titre; RADIO.audio.src = c.src; RADIO.audio.play().catch(() => {}); radioMaj();
 }
 const egaliseur = '<span class="eg" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+/* bloc radio de l'accueil (27 décembre 2026) : une seule ligne, dans le même style que la barre de la Bible audio (noir charbon).
+   Toucher l'image ou le titre ouvre la liste des chants */
+const RC_NOTE = '<path d="M4 6h9M4 10h9M4 14h6M17 4.5v11M17 4.5l3.5-1M17 15.5a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5"/>';
 function carteRadio() {
-  /* onde : barres de hauteurs variées, qui s'animent pendant l'écoute */
-  /* onde en miroir : plus haute au centre, chaque barre a son propre rythme (aspect plus organique) */
-  const onde = Array.from({ length: 44 }, (_, i) => { const c = Math.sin(Math.PI * (i + .5) / 44), b = .35 + .65 * Math.abs(Math.sin(i * 2.3) * Math.cos(i * .7));
-    return `<i style="--h:${(18 + 82 * c * b).toFixed(0)}%;--d:${(-(i * 173) % 1300) / 1000}s;--t:${(.9 + ((i * 37) % 9) / 10).toFixed(1)}s"></i>`; }).join('');
-  return `<div class="radio${RADIO.joue ? ' joue' : ''}${RADIO.charge ? ' charge' : ''}">
-    <img class="radio-fond" src="v/radio-ange.webp" alt="">
-    <div class="radio-haut"><span class="radio-direct${RADIO.dem ? ' dem' : ''}"><span class="point"></span>${RADIO.dem ? 'À la demande' : 'Direct'}</span><button class="radio-choisir" data-act="radio-demande">${sv('<path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15.5v-9l4 1.5"/><circle cx="15.5" cy="16.5" r="2"/>', 16)}Choisir un chant</button></div>
-    <p class="radio-titre">${esc(radioTitreFr())}</p>
-    <div class="radio-bas"><span class="radio-onde" aria-hidden="true">${onde}</span>
-      <button class="radio-paroles" data-act="paroles" aria-label="Paroles du chant">${sv('<path d="M4 6h9M4 10h9M4 14h6M17 4.5v11M17 4.5l3.5-1M17 15.5a2.5 2.5 0 1 1-2.5-2.5 2.5 2.5 0 0 1 2.5 2.5"/>', 17)}</button>
-      <button class="radio-play" data-act="radio" aria-label="${RADIO.joue ? 'Mettre en pause' : 'Écouter le direct'}">${RADIO.joue ? sv('<path d="M8.5 5v14M15.5 5v14"/>', 24) : sv('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', 24)}</button></div>
-  </div>`;
+  return `<div class="rc"><button class="rc-l" data-act="radio-demande" aria-label="Choisir un chant"><span class="rc-im"><img src="v/radio-ange.webp" alt="">${egaliseur}</span><span class="rc-tx"><small></small><b></b></span></button><button class="rc-p" data-act="paroles" aria-label="Paroles du chant">${sv(RC_NOTE, 17)}</button><button class="rc-b" data-act="radio"></button></div>`;
+}
+function majCarteRadio(r) {
+  r.classList.toggle('joue', RADIO.joue && !RADIO.charge); r.classList.toggle('charge', RADIO.charge); r.classList.toggle('dem', !!RADIO.dem);
+  const poser = (e, x) => { if (e.dataset.x !== x) { e.dataset.x = x; e.textContent = x; } }; /* seulement si le texte change (sinon la traduction clignoterait) */
+  poser($('small', r), RADIO.dem ? 'À la demande' : 'Radio en direct'); poser($('b', r), radioTitreFr());
+  const b = $('.rc-b', r); b.setAttribute('aria-label', RADIO.joue ? 'Mettre en pause' : 'Écouter le direct'); b.innerHTML = sv(RADIO.joue ? EC_ICO.joue : EC_ICO.pause, 23);
 }
 function radioPop() {
   if ($('#radio-pop')) return fermerRadioPop();
@@ -821,8 +819,9 @@ function radioMaj() {
     const p = $('.radio-direct', r); p.classList.toggle('dem', !!RADIO.dem); p.lastChild.textContent = RADIO.dem ? 'À la demande' : 'Direct';
     b.setAttribute('aria-label', RADIO.joue ? 'Mettre en pause' : 'Écouter le direct');
     b.innerHTML = RADIO.joue ? sv('<path d="M8.5 5v14M15.5 5v14"/>', 24) : sv('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>', 24); });
+  $$('.rc').forEach(majCarteRadio);
   let m = $('#radio-mini');
-  if (RADIO.joue && !$('#defile .radio')) {   /* (la page qui s'efface ne compte pas) */
+  if (RADIO.joue && !$('#defile .rc')) {   /* (la page qui s'efface ne compte pas) */
     if (!m) { m = document.createElement('div'); m.id = 'radio-mini'; app.appendChild(m); }
     m.className = 'radio-mini rm-' + lire('radioCoin', 'bg'); m.innerHTML = `<button class="rm-carre" data-act="radio-pop" aria-label="Radio Doxologie" aria-expanded="${!!$('#radio-pop')}"><img src="v/radio-ange.webp" alt="">${egaliseur}</button>`;
   } else if (m) m.remove();
@@ -977,7 +976,7 @@ function majListeRadio() {
   ol.innerHTML = x.chants.map((c, i) => { const ici = RADIO.dem && RADIO.dem.l === ongletRadio && RADIO.dem.i === i, ok = !RADIO.bloque || c.l;
     return `<li><button data-rd-chant="${i}" class="${ici ? 'on' : ''}${ok ? '' : ' off'}"${ok ? '' : ' disabled'}><span class="n">${ici && RADIO.joue ? egaliseur : String(i + 1).padStart(2, '0')}</span><span class="tx">${(() => { const fr = /[\u0400-\u04FF]/.test(c.t) && RADIO.titresFr[c.t]; return fr ? `<span class="t">${esc(fr)}</span><span class="a o">${esc(c.t)}</span>` : `<span class="t">${esc(c.t)}</span>`; })()}${c.a ? `<span class="a">${esc(c.a)}</span>` : ''}</span>${RADIO.bloque && c.l ? sv('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', 15) : ''}</button></li>`; }).join('');
 }
-radioTitre(); setInterval(() => { if (RADIO.joue || $('.radio')) radioTitre(); }, 20000);
+radioTitre(); setInterval(() => { if (RADIO.joue || $('.rc')) radioTitre(); }, 20000);
 
 /* Bible : bibliothèque des livres et chapitres (maquettes « Lire » et « Chapitres » du canevas) */
 const LIVRES = [{"t":"Livres mosaïques","m":"Pentateuque · 5 livres","l":[["Genèse",50,"genese"],["Exode",40,"exode"],["Lévitique",27,"levitique"],["Nombres",36,"nombres"],["Deutéronome",34,"deuteronome"]],"nt":false},{"t":"Livres historiques","m":"De Josué aux Maccabées · 19 livres","l":[["Josué",24,"josue"],["Juges",21,"juges"],["Ruth",4,"ruth"],["1 Rois",31,"1regnes"],["2 Rois",24,"2regnes"],["3 Rois",22,"3regnes"],["4 Rois",25,"4regnes"],["1 Paralipomènes",29,"1paralipomenes"],["2 Paralipomènes",36,"2paralipomenes"],["1 Esdras",9,"1esdras"],["Esdras",10,"esdras"],["Néhémie",13,"nehemie"],["Esther",10,"esther"],["Judith",16,"judith"],["Tobie",14,"tobie"],["1 Maccabées",16,"1maccabees"],["2 Maccabées",15,"2maccabees"],["3 Maccabées",7,"3maccabees"],["4 Maccabées",18,"4maccabees"]],"nt":false},{"t":"Livres poétiques et sapientiaux","m":"Psautier et Sagesse · 9 livres","l":[["Psautier",151,"psautier"],["Proverbes",31,"proverbes"],["Ecclésiaste",12,"ecclesiaste"],["Cantique des cantiques",8,"cantiquedescantiques"],["Job",42,"job"],["Sagesse de Salomon",19,"sagessedesalomon"],["Sagesse de Sirac",51,"sagessedesirac"],["Psaumes de Salomon",18,"psaumesdesalomon"],["Prière de Manassé",1,"prieredemanasse"]],"nt":false},{"t":"Livres prophétiques","m":"Petits et grands prophètes · 21 livres","l":[["Osée",14,"osee"],["Amos",9,"amos"],["Michée",7,"michee"],["Joël",3,"joel"],["Abdias",1,"abdias"],["Jonas",4,"jonas"],["Nahum",3,"nahum"],["Habacuc",3,"habacuc"],["Sophonie",3,"sophonie"],["Aggée",2,"aggee"],["Zacharie",14,"zacharie"],["Malachie",4,"malachie"],["Isaïe",66,"isaie"],["Jérémie",52,"jeremie"],["Baruch",5,"baruch"],["Lamentations",5,"lamentations"],["Lettre de Jérémie",1,"lettredejeremie"],["Ézéchiel",48,"ezechiel"],["Suzanne",1,"suzanne"],["Daniel",12,"daniel"],["Bel et le dragon",1,"bel"]],"nt":false},{"t":"Évangiles et Actes","m":"Nouveau Testament · 5 livres","l":[["Matthieu",28,"matthieu"],["Marc",16,"marc"],["Luc",24,"luc"],["Jean",21,"jean"],["Actes des Apôtres",28,"actesdesapotres"]],"nt":true},{"t":"Épîtres et Apocalypse","m":"Saint Paul, épîtres catholiques, Apocalypse · 22 livres","l":[["Romains",16,"romains"],["1 Corinthiens",16,"1corinthiens"],["2 Corinthiens",13,"2corinthiens"],["Galates",6,"galates"],["Éphésiens",6,"ephesiens"],["Philippiens",4,"philippiens"],["Colossiens",4,"colossiens"],["1 Thessaloniciens",5,"1thessaloniciens"],["2 Thessaloniciens",3,"2thessaloniciens"],["1 Timothée",6,"1timothee"],["2 Timothée",4,"2timothee"],["Tite",3,"tite"],["Philémon",1,"philemon"],["Hébreux",13,"hebreux"],["Jacques",5,"jacques"],["1 Pierre",5,"1pierre"],["2 Pierre",3,"2pierre"],["1 Jean",5,"1jean"],["2 Jean",1,"2jean"],["3 Jean",1,"3jean"],["Jude",1,"jude"],["Apocalypse",22,"apocalypse"]],"nt":true}];
@@ -1138,10 +1137,7 @@ PAGES.aujourdhui = { onglet: 'aujourdhui', image: true, rendre() {
     </div>
   </section>`,
     radio: () => `
-  <section class="sec sec-radio-t">
-    <div class="sec-tete"><div><h2 class="h2">Radio</h2></div></div>
-    <div class="sec-radio pad">${carteRadio()}</div>
-  </section>`,
+  <section class="sec sec-rc">${carteRadio()}</section>`,
     lectures: () => `
   <section class="sec">
     <div class="sec-tete"><div><h2 class="h2">Lectures du jour</h2></div></div>
@@ -2194,13 +2190,13 @@ function feuillePartage(o) {
   });
 }
 const BLOCS_ACC = [['verset', 'Verset du jour'], ['cal', 'Prochaine fête'], ['fetes', 'Fêtés ce jour'], ['priere', 'Prière de l’heure'], ['radio', 'Radio'], ['lectures', 'Lectures du jour'], ['videos', 'Nos vidéos'], ['carte', 'Églises et reliques'], ['saints', 'Vies des saints'], ['gaules', 'Saints des Gaules']];
-const ACC_DEFAUT = ['verset', 'cal', 'fetes', 'lectures', 'priere', 'radio', 'gaules', 'videos'];
+const ACC_DEFAUT = ['verset', 'cal', 'radio', 'fetes', 'lectures', 'priere', 'gaules', 'videos'];
 /* blocs toujours présents sur l'accueil : on peut les déplacer, pas les retirer */
 const ACC_FIXES = ['fetes', 'lectures'];
 const ordreAcc = () => {
   const s = lire('accueil', null); 
   /* accueil jamais personnalisé : l'ordre par défaut est à jour, les ajustements ci-dessous n'auront pas à passer plus tard sur ses propres choix */
-  if (!Array.isArray(s)) { ['accGaules', 'accVerset', 'accRadio', 'accFetes', 'accSaints', 'accVersetHaut'].forEach(k => { if (!lire(k, false)) ecrire(k, true); }); return ACC_DEFAUT.slice(); }
+  if (!Array.isArray(s)) { ['accGaules', 'accVerset', 'accRadio', 'accFetes', 'accSaints', 'accVersetHaut', 'accRadioHaut'].forEach(k => { if (!lire(k, false)) ecrire(k, true); }); return ACC_DEFAUT.slice(); }
   const o = s.filter(k => BLOCS_ACC.some(b => b[0] === k));
   ACC_FIXES.forEach(k => { if (!o.includes(k)) o.push(k); });
   /* nouveau bloc « Saints des Gaules » : ajouté une fois (après les lectures) pour ceux qui avaient déjà personnalisé l'accueil */
@@ -2215,6 +2211,8 @@ const ordreAcc = () => {
   if (!lire('accSaints', false)) { ecrire('accSaints', true); if (o.includes('cal')) { o.splice(o.indexOf('fetes'), 1); o.splice(o.indexOf('cal') + 1, 0, 'fetes'); ecrire('accueil', o); } }
   /* verset du jour, prochaine fête, puis saints du jour (une fois, de même) */
   if (!lire('accVersetHaut', false)) { ecrire('accVersetHaut', true); const c = o.indexOf('cal'), v = o.indexOf('verset'); if (c >= 0 && v > c) { o[c] = 'verset'; o[v] = 'cal'; ecrire('accueil', o); } }
+  /* la radio, devenue compacte, passe juste sous « Prochaine fête » (une fois, de même) */
+  if (!lire('accRadioHaut', false)) { ecrire('accRadioHaut', true); if (o.includes('radio') && o.includes('cal')) { o.splice(o.indexOf('radio'), 1); o.splice(o.indexOf('cal') + 1, 0, 'radio'); ecrire('accueil', o); } }
   return o; };
 function blocsAccueil(B) { return ordreAcc().map(k => B[k] ? B[k]() : '').join('\n'); }
 function listePerso() {
