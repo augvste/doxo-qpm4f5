@@ -6386,11 +6386,9 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app .im-mouv.im-mouv.im-mouv{-webkit-mask-image:linear-gradient(#000 74%,transparent)!important;mask-image:linear-gradient(#000 74%,transparent)!important}
 /* Écouter la Bible : bouton sous le titre du chapitre, et petit lecteur en verre au-dessus du menu */
 .app .ec-btn{display:inline-flex;align-items:center;gap:8px;height:42px;margin-top:14px;padding:0 18px 0 14px;border-radius:999px;background:var(--gris);color:var(--titre);font:600 15px/1 var(--sans)}
-#ecoute{position:absolute;left:12px;right:12px;bottom:calc(var(--bas) + 76px);z-index:30;padding:10px 10px 6px;border-radius:26px;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--acp,#8e1b1b) 58%,#0c0a0b);box-shadow:0 20px 44px -16px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;animation:sel-monte .5s cubic-bezier(.32,.72,0,1) backwards;transition:bottom .42s cubic-bezier(.3,.9,.3,1),opacity .25s}
+#ecoute{position:absolute;left:12px;right:12px;bottom:calc(var(--bas) + 76px);z-index:30;padding:10px 10px 6px;border-radius:26px;overflow:hidden;isolation:isolate;background:#1d1d1f;box-shadow:0 20px 44px -16px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;animation:sel-monte .5s cubic-bezier(.32,.72,0,1) backwards;transition:bottom .42s cubic-bezier(.3,.9,.3,1),opacity .25s}
 #ecoute[hidden]{display:none}
-.ec-fond{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.ec-fond img{width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.3);transform:scale(1.5);opacity:.55}
-.ec-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--acp,#8e1b1b) 50%,rgba(12,10,11,.55)),color-mix(in srgb,var(--acp,#8e1b1b) 42%,rgba(12,10,11,.82)))}
+:root:is([data-dx="sombre"],[data-dx="profond"]) #ecoute{background:#29292c}
 #ecoute button{flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
 .ec-haut{display:flex;align-items:center;gap:4px}
 #ecoute .ec-t{flex:1;min-width:0;justify-content:flex-start;gap:12px;text-align:left}
