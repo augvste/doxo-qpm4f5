@@ -6414,6 +6414,8 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .bib-texte .be-inter{transition:opacity .5s ease}
 .app .bib-texte .verset.ec-lu{background-color:color-mix(in srgb,var(--ac,var(--rouge)) 11%,transparent)}
 :root:is([data-dx="sombre"],[data-dx="profond"]) .app .bib-texte .verset.ec-lu{background-color:color-mix(in srgb,var(--ac,var(--rouge)) 22%,transparent)}
+@keyframes ec-touche{25%{background-color:color-mix(in srgb,var(--titre) 14%,transparent)}}
+.app .bib-texte .verset.ec-touche{animation:ec-touche 1.2s ease}
 .app.en-ecoute .bib-fl{display:none}
 .app.en-ecoute .bulle{bottom:calc(var(--bas) + 164px)}
 

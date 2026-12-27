@@ -1636,7 +1636,7 @@ function ecranVerrou(l, c) {
 function ecouter(l, c) {
   if (EC.l === l && EC.c === c && EC.audio) return ecouteBascule();
   if (!EC.audio) { const a = EC.audio = new Audio(); a.preload = 'metadata';
-    a.addEventListener('playing', () => { EC.joue = true; EC.charge = false; majEcoute(); });
+    a.addEventListener('playing', () => { EC.joue = true; EC.charge = false; majEcoute(); if (!lire('ecAide', false) && route.nom === 'bible') { ecrire('ecAide', true); dire('Touchez un verset pour l’écouter'); } });
     a.addEventListener('waiting', () => { EC.charge = true; majEcoute(); });
     a.addEventListener('pause', () => { EC.joue = EC.charge = false; majEcoute(); });
     a.addEventListener('timeupdate', suivreEc); a.addEventListener('seeked', suivreEc);
@@ -1654,6 +1654,16 @@ function ecouter(l, c) {
 }
 const lancerEc = () => EC.audio.play().catch(e => { if (e.name === 'NotAllowedError') { EC.joue = EC.charge = false; majEcoute(); } });
 function ecouteBascule() { if (!EC.audio.paused) return EC.audio.pause(); if (RADIO.joue) radioBasculer(); EC.joue = true; lancerEc(); majEcoute(); }
+/* pendant l'écoute, toucher un verset fait aller la voix jusqu'à lui (en pause, le toucher le choisit comme d'habitude).
+   Livre sans repères : le moment est estimé d'après la longueur des versets (essayé sur Jean : 1,5 s d'écart en général), et visé une seconde plus tôt */
+function ecouterVerset(k) {
+  const a = EC.audio, [l, c] = lieuBible(); if (route.nom !== 'bible' || !a || a.paused || EC.l !== l || EC.c !== c) return false;
+  const T = ((BI.reperes || {})[l] || {})[c]; let t = T && T[k];
+  if (t == null) { if (!a.duration) return true; const w = texteChap(l, c).fr.map(x => x ? x.length + 8 : 0), som = x => x.reduce((s, v) => s + v, 0); t = k ? Math.max(0, 1.2 + (a.duration - 3.2) * som(w.slice(0, k)) / som(w)) : 0; }
+  a.currentTime = t; EC.libre = false; EC.doigt = 0;
+  const v = $(`#defile .verset[data-act="verset-${k}"]`); if (v) { v.classList.remove('ec-touche'); void v.offsetWidth; v.classList.add('ec-touche'); setTimeout(() => v.classList.remove('ec-touche'), 1300); }
+  return true;
+}
 function ecouteFermer() { EC.l = ''; EC.c = 0; EC.joue = EC.charge = false; if (EC.audio) { EC.audio.pause(); EC.audio.removeAttribute('src'); EC.audio.load(); } majEcoute(); }
 /* le texte suit la voix : le verset lu est mis en valeur, les autres s'atténuent, la page avance avec lui.
    Débuts des versets : bible/reperes/<livre>.js (outils/bible-audio-reperes.py) ; un livre sans repères s'écoute comme avant.
@@ -5081,6 +5091,7 @@ function action(a, el) {
       setTimeout(() => { z.style.minHeight = ''; }, 900); }, 280); return; }
   /* Bible */
   if (a.startsWith('verset-')) { const k = +a.slice(7); ecrire('lecture', k);
+    if (etat.verset == null && ecouterVerset(k)) return;
     /* menu ouvert : toucher un autre verset l'ajoute à la sélection, toucher un verset choisi le retire */
     if (etat.verset != null) { const l = selV();
       if (l.includes(k)) { if (l.length === 1) return fermerVerset(); const r = l.filter(x => x !== k); etat.verset = r[0]; etat.plus = r.slice(1); }
