@@ -1647,7 +1647,7 @@ img[src*="logo-couleur"]{border-radius:0!important}
 
 /* Bas de l'écran : une seule hauteur de référence (menu, mini lecteur, boutons de la carte) */
 :root{--bas:16px}
-.onglets{bottom:var(--bas)!important}
+.onglets{bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
 .flottant{bottom:calc(var(--bas) + 80px)}
 /* Mini lecteur radio : pastille en verre, pochette, titre et état, bouton pause */
 .radio-mini{left:12px;right:12px;bottom:calc(var(--bas) + 74px);transform:none;max-width:none;height:56px;padding:6px 6px 6px 6px;gap:8px;border:0;border-radius:20px;background:color-mix(in srgb,var(--carte) 80%,transparent);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 14px 34px -16px rgba(0,0,0,.45),inset 0 0 0 1px var(--trait);animation:rm-entre .35s cubic-bezier(.2,1.2,.4,1) both}
@@ -6498,6 +6498,14 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .rd-latin[open] summary svg{transform:rotate(180deg)}
 .rd-latin p{margin:0 0 6px}
 .rd-latin[open] p{animation:fond .3s both}
+/* chants de la radio : cœur à droite de chaque chant (favoris) */
+.app .feuille-radio .rd-liste li{display:flex;align-items:center}
+.app .feuille-radio .rd-liste li>button:not(.rd-fav){flex:1;min-width:0;width:auto}
+.app .feuille-radio .rd-liste li>.rd-fav{flex:none;width:40px;height:40px;padding:0;margin-right:-6px;justify-content:center;border:0;border-radius:50%;color:rgba(255,255,255,.6);background:none}
+.app .feuille-radio .rd-liste li+li .rd-fav{border-top:0}
+.app .feuille-radio .rd-liste li>.rd-fav[aria-pressed="true"]{color:#fff}
+.app .feuille-radio .rd-liste li>.rd-fav[aria-pressed="true"] svg{fill:currentColor}
+.app .feuille-radio .rd-liste .rd-vide{display:block;padding:18px 8px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.62)}
 /* paroles : traduction dans la police habituelle de l'app */
 .pa-strophe .pa-f{font:400 15px/1.4 var(--sans);margin:2px 0 11px}
 .pa-texte:not(.or) p{font:400 17px/1.55 var(--sans)}

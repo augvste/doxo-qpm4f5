@@ -25,7 +25,7 @@ const etat = {
   theme: lire('theme', 'auto'), calendrier: lire('calendrier', 'revise'), bibAff: lire('bibAff', 'versets'), titresTrad: lire('titresTrad', true), semaine: lire('semaine', 'lundi'), usage: lire('usage', 'slave'),
   police: lire('police', 18), bilingue: lire('bilingue', false), latinSeul: lire('latinSeul', false), langue2: lire('langue2', 'grc'), langue1: lire('langue1', 'fr'), fondBible: lire('fondBible', 'auto'), continue: lire('continue', false),
   nfVidees: lire('nfVidees', false), nfLues: lire('nfLues', []), badges: lire('badgesRel', {}), badgesPhoto: lire('badgesPhoto', {}), favs: lire('favs', {}), journal: lire('journal', {}), pels: lire('pels', null), ctrlPlie: true,
-  surl: lire('surl', {}), notes: lire('notes', {}), favoris: lire('favoris', []), signets: lire('signets', []),
+  surl: lire('surl', {}), notes: lire('notes', {}), favoris: lire('favoris', []), favRadio: lire('favRadio', []), signets: lire('signets', []),
   notifs: Object.assign({ matin: true, verset: true, lectures: true, soir: true, jeunes: true, fetes: true, patron: true, annonces: true }, lire('notifs', {})),
   /* heures des notifications, au choix ; celles du matin et du soir règlent aussi la carte « À cette heure » (prière du matin / du soir) */
   heures: Object.assign({ matin: '06:00', verset: '07:00', soir: '18:00', fetes: '08:00' }, lire('heures', {})),
@@ -949,14 +949,15 @@ function feuilleRadio() {
   if (RADIO.dem) ongletRadio = RADIO.dem.l;
   feuille(teteFeuille('Radio Doxologie', 'À la', 'demande').replace('<div class="tete">', '<div class="tete">' + vignetteRadio) + `
     <button class="rd-direct" data-rd-direct><span class="radio-direct"><span class="point"></span>Direct</span><span>Revenir au direct</span>${sv('<path d="M9 5l7 7-7 7"/>', 14)}</button>
-    <div class="seg2 rd-onglets">${RADIO.listes.map((x, k) => `<button data-rd-onglet="${k}" aria-pressed="${k === ongletRadio}">${x.titre}</button>`).join('')}</div>
+    <div class="seg2 rd-onglets">${RADIO.listes.map((x, k) => `<button data-rd-onglet="${k}" aria-pressed="${k === ongletRadio}">${x.titre}</button>`).join('')}<button data-rd-onglet="fav" aria-pressed="${ongletRadio === 'fav'}">Favoris</button></div>
     ${RADIO.bloque ? '<p class="rd-note">Ici, seuls les chants marqués d’une note se lisent ; tous seront disponibles dans l’app.</p>' : ''}
     <details class="rd-latin" hidden><summary>Pourquoi le latin ?${sv('<path d="M6 9l6 6 6-6"/>', 14)}</summary><p>Issu de l’époque où l’Occident priait en latin en pleine communion avec l’Église orthodoxe, ce répertoire rassemble des textes datés des premiers siècles et souvent tirés des psaumes avec des mélodies surtout du haut Moyen Âge dédiés au Christ, à la Mère de Dieu, aux saints. S’y ajoutent quelques prières plus tardives, comme l’Ave Maria, retenues pour leur proximité avec la tradition occidentale et leur compatibilité avec l’orthodoxie.</p></details>
     <ol class="rd-liste"></ol>`, f => {
     f.classList.add('feuille-radio');
     f.addEventListener('click', e => {
-      const o = e.target.closest('[data-rd-onglet]'); if (o) { ongletRadio = +o.dataset.rdOnglet; $$('[data-rd-onglet]', f).forEach(b => b.setAttribute('aria-pressed', b === o)); return majListeRadio(); }
-      const c = e.target.closest('[data-rd-chant]'); if (c) return radioDemande(ongletRadio, +c.dataset.rdChant);
+      const o = e.target.closest('[data-rd-onglet]'); if (o) { ongletRadio = o.dataset.rdOnglet === 'fav' ? 'fav' : +o.dataset.rdOnglet; $$('[data-rd-onglet]', f).forEach(b => b.setAttribute('aria-pressed', b === o)); return majListeRadio(); }
+      const fv = e.target.closest('[data-rd-fav]'); if (fv) { basculerFavRadio(fv.dataset.rdFav); dire(etat.favRadio.includes(fv.dataset.rdFav) ? 'Ajouté à vos favoris' : 'Retiré de vos favoris'); return majListeRadio(); }
+      const c = e.target.closest('[data-rd-chant]'); if (c) return radioDemande(+c.dataset.rdL, +c.dataset.rdChant);
       if (e.target.closest('[data-rd-direct]')) { radioDirect(); fermerFeuille(); }
     });
     majListeRadio();
@@ -966,11 +967,18 @@ function majListeRadio() {
   const ol = $('#fe .rd-liste'); if (!ol) return;
   $('#fe [data-rd-direct]').hidden = RADIO.joue && !RADIO.dem; /* déjà en direct : inutile de le proposer */
   $('#fe .rv').classList.toggle('va', RADIO.joue);
-  const x = RADIO.listes[ongletRadio];
-  $('#fe .rd-latin').hidden = x.id !== 'latins';
-  ol.innerHTML = x.chants.map((c, i) => { const ici = RADIO.dem && RADIO.dem.l === ongletRadio && RADIO.dem.i === i, ok = !RADIO.bloque || c.l;
-    return `<li><button data-rd-chant="${i}" class="${ici ? 'on' : ''}${ok ? '' : ' off'}"${ok ? '' : ' disabled'}><span class="n">${ici && RADIO.joue ? egaliseur : String(i + 1).padStart(2, '0')}</span><span class="tx">${(() => { const fr = /[\u0400-\u04FF]/.test(c.t) && RADIO.titresFr[c.t]; return fr ? `<span class="t">${esc(fr)}</span><span class="a o">${esc(c.t)}</span>` : `<span class="t">${esc(c.t)}</span>`; })()}${c.a ? `<span class="a">${esc(c.a)}</span>` : ''}</span>${RADIO.bloque && c.l ? sv('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', 15) : ''}</button></li>`; }).join('');
+  const fav = ongletRadio === 'fav';
+  $('#fe .rd-latin').hidden = fav || RADIO.listes[ongletRadio].id !== 'latins';
+  /* « Favoris » : les chants marqués de toutes les listes, avec leur place dans la liste d'origine (l, i) */
+  const items = fav ? RADIO.listes.flatMap((x, l) => x.chants.map((c, i) => ({ c, l, i }))).filter(o => etat.favRadio.includes(o.c.k))
+    : RADIO.listes[ongletRadio].chants.map((c, i) => ({ c, l: ongletRadio, i }));
+  ol.innerHTML = items.length ? items.map(({ c, l, i }) => { const ici = RADIO.dem && RADIO.dem.l === l && RADIO.dem.i === i, ok = !RADIO.bloque || c.l, on = etat.favRadio.includes(c.k);
+    return `<li><button data-rd-chant="${i}" data-rd-l="${l}" class="${ici ? 'on' : ''}${ok ? '' : ' off'}"${ok ? '' : ' disabled'}><span class="n">${ici && RADIO.joue ? egaliseur : String(i + 1).padStart(2, '0')}</span><span class="tx">${(() => { const fr = /[\u0400-\u04FF]/.test(c.t) && RADIO.titresFr[c.t]; return fr ? `<span class="t">${esc(fr)}</span><span class="a o">${esc(c.t)}</span>` : `<span class="t">${esc(c.t)}</span>`; })()}${c.a ? `<span class="a">${esc(c.a)}</span>` : ''}</span>${RADIO.bloque && c.l ? sv('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', 15) : ''}</button>` +
+      `<button class="rd-fav" data-rd-fav="${esc(c.k)}" aria-pressed="${on}" aria-label="${on ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${sv(ICO_COEUR, 18)}</button></li>`; }).join('')
+    : `<li class="rd-vide">Touchez le cœur d’un chant pour le retrouver ici.</li>`;
 }
+/* chants de la radio en favoris (gardés sur le téléphone, par identifiant du chant) */
+function basculerFavRadio(k) { const i = etat.favRadio.indexOf(k); if (i < 0) etat.favRadio.push(k); else etat.favRadio.splice(i, 1); ecrire('favRadio', etat.favRadio); }
 radioTitre(); setInterval(() => { if (RADIO.joue || $('.rc')) radioTitre(); }, 20000);
 
 /* Bible : bibliothèque des livres et chapitres (maquettes « Lire » et « Chapitres » du canevas) */
@@ -3125,7 +3133,6 @@ PAGES.carte = { onglet: 'carte', plein: true, rendre(mode) {
     <div class="ti-corps"><div class="ti-corps-in"><div class="ti-onglets" style="--to:${Object.keys(MODES).indexOf(mode)};--from:${window._ti == null ? Object.keys(MODES).indexOf(mode) : window._ti}"><span class="ti-ind ti-ind-${mode}"></span>${Object.entries(MODES).map(([k, [l]]) => `<button data-act="mode-${k}" aria-pressed="${k === mode ? 'true' : 'false'}"><span class="ti-i">${ICO_MODE[k]}</span><span class="ti-l">${l}</span></button>`).join('')}</div><div class="ti-outils"><button class="ti-o" data-act="journal" aria-label="Journal de voyage">${sv(ICO_JOURNAL, 21)}<span>Journal</span></button><button class="ti-o" data-act="favoris" aria-label="Favoris">${sv(ICO_COEUR, 21)}<span>Favoris</span></button><button class="ti-o" data-go="liste-${mode}" aria-label="Liste">${I.liste}<span>Liste</span></button><button class="ti-o" data-act="ma-position" aria-label="Ma position">${I.position}<span>Position</span></button></div>${(window._ti = Object.keys(MODES).indexOf(mode), '')}
     <div class="ti-fw">    <div class="ti-filtres">${filtres.map(f => `<button class="ti-f" data-act="${f === 'Juridiction' ? 'juridiction' : 'filtre-liste'}">${f === 'Juridiction' && etat.filtreJur ? esc(etat.filtreJur) : f}${I.bas}</button>`).join('')}</div></div>
   </div></div></div>
-  <div class="carte-pills">${mode === 'reliques' ? pastilleBadges() + pastilleProches('reliques') : mode === 'paroisses' ? pastilleParoisse() + pastilleProches('paroisses') : pastillePatron() + pastilleSaints()}${pastillePelerinages()}</div>
   <div id="fiche-epingle"></div>`;
 }, apres(mode) { dessinerCarte(MODES[mode] ? mode : 'paroisses'); } };
 
@@ -3256,7 +3263,8 @@ function majCheminLeaflet() {
 }
 function selLeaflet(i) { LM.sel = i; LM.marq.forEach((mk, k) => mk.setIcon(iconeBadge(D.RELIQUES[k], k))); if (i >= 0) LM.marq[i].setZIndexOffset(1000); }
 
-document.addEventListener('pointerdown', e => { const p = e.target.closest && e.target.closest('.ti-poignee'); if (!p) return; const y0 = e.clientY; const fin = ev => { removeEventListener('pointerup', fin); const dy = ev.clientY - y0; if (Math.abs(dy) > 24) { etat.tiroir = dy < 0; $('.carte-tiroir')?.classList.toggle('ouvert', etat.tiroir); p.dataset.glisse = '1'; setTimeout(() => delete p.dataset.glisse, 50); } }; addEventListener('pointerup', fin); });
+/* panneau de la carte : on le fait glisser du doigt (poignée ou tout le bloc, sauf les boutons) */
+document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('.carte-tiroir'); if (!t) return; const p = e.target.closest('.ti-poignee'); if (!p && e.target.closest('button,input,select,textarea,a')) return; const y0 = e.clientY; const fin = ev => { removeEventListener('pointerup', fin); const dy = ev.clientY - y0; if (Math.abs(dy) > 24) { if (etat.tiroirPlie) { if (dy < 0) { etat.tiroirPlie = false; t.classList.remove('plie'); } } else { etat.tiroir = dy < 0; t.classList.toggle('ouvert', etat.tiroir); } if (p) { p.dataset.glisse = '1'; setTimeout(() => delete p.dataset.glisse, 50); } } }; addEventListener('pointerup', fin); });
 document.addEventListener('click', e => { const p = e.target.closest && e.target.closest('.ti-poignee'); if (p && p.dataset.glisse) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 /* ---------- Reliques : badges à collectionner, fiche en bas de la carte, page complète ---------- */
 const BLOB = (() => { let d = ''; for (let k = 0; k < 90; k++) { const t = k / 90 * Math.PI * 2, r = 39 + 2.1 * Math.sin(t * 9); d += (k ? 'L' : 'M') + (50 + r * Math.cos(t)).toFixed(1) + ' ' + (50 + r * Math.sin(t)).toFixed(1); } return d + 'Z'; })();
