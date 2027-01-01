@@ -6354,7 +6354,7 @@ a.dp-envoi{display:grid;place-items:center;text-decoration:none}
 .app #defile .vp p{margin:12px 4px 0;font-family:var(--sans);font-size:21px;font-weight:600;line-height:1.25;letter-spacing:-.028em;color:#fff;text-wrap:pretty}
 .app #defile .vp p.vp-court{font-size:25px;line-height:1.18}
 .app #defile .vp p.vp-long{font-size:18px;line-height:1.32;letter-spacing:-.02em}
-.vp>b{margin:6px 4px 0;font-size:14px;font-weight:500;color:rgba(255,255,255,.86)}
+.vp>b{margin:6px 4px auto;font-size:14px;font-weight:500;color:rgba(255,255,255,.86)}
 .vp-go{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;margin-top:12px;border-radius:999px;background:#fff;color:#111;font-size:15px;font-weight:600;transition:transform .3s cubic-bezier(.3,1.3,.4,1)}
 .vp-go:active{transform:scale(.97)}
 .vp-go i{display:grid}.vp-go i svg{stroke-width:2.4}
